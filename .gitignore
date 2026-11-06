@@ -26,3 +26,7 @@ __pycache__/
 .env.*
 *.keystore
 *.jks
+# Compilation native Android (CMake)
+.cxx/
+# Outillage local Android / SDK / CMake
+/toolchain/
