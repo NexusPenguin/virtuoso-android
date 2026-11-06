@@ -6200,6 +6200,11 @@ body.virt-900.fp-album-view .virt-unified-plus-divider{display:none!important}
    belongs to the SAME persistent navbar; no duplicated toolbar. */
 .virt-unified-plus{display:none;align-items:center;justify-content:center;flex:none;min-height:43px;padding:8px 16px;border:1px solid #855270;border-radius:999px;background:#2b1b2c;color:#f7e9ef;font:inherit;font-weight:650;white-space:nowrap;cursor:pointer}
 body.virt-900.fp-library-navigation .virt-unified-plus{display:inline-flex}
+/* 0.932 — Plus remains a common, far-right control in Lecture as well. */
+body.virt-900.fp-album-view .virt-unified-plus{display:inline-flex;margin-left:auto}
+body.virt-900.fp-album-view .virt-unified-extra-row:not([hidden]){display:flex;align-items:center;justify-content:flex-end}
+body.virt-900.fp-album-view .virt-unified-library-stats{display:none}
+body.virt-900.fp-album-view.virt-unified-plus-open .wrap{padding-top:127px!important}
 .virt-unified-plus:focus-visible{outline:2px solid #d57aa1;outline-offset:3px}
 .virt-unified-plus-chevron{display:inline-block;font-size:.85em;margin-left:7px}
 .virt-unified-plus[aria-expanded="true"] .virt-unified-plus-chevron{transform:rotate(180deg)}
@@ -6300,7 +6305,7 @@ function virtToggleUnifiedPlus(){
  row.hidden=!expanded;
  btn.setAttribute('aria-expanded',String(expanded));
  document.body.classList.toggle('virt-unified-plus-open',expanded);
- if(expanded)void virtUpdateStats();
+ if(expanded&&document.body.classList.contains('fp-library-navigation'))void virtUpdateStats();
 }
 function virtToggleVisual(){virtVisualOpen=!virtVisualOpen;virtSyncVisualPanels()}
 function virtSyncVisualPanels(){document.querySelectorAll('.virt-visual-pop').forEach(p=>{p.hidden=!virtVisualOpen;const r=p.querySelector('#virtCoverRange, #virtUnifiedCoverRange');if(r)r.value=virtCoverSize();const ratio=p.querySelector('#virtRatioRange, #virtUnifiedRatioRange');if(ratio)ratio.value=Math.round(virtCoverRatio()*100)});const trigger=document.querySelector('.virt-unified-aspect-trigger');if(trigger)trigger.setAttribute('aria-expanded',String(virtVisualOpen))}
