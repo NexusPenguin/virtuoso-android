@@ -6188,6 +6188,11 @@ body.virt-900.fp-library-navigation .virt-unified-aspect{display:block}
 .virt-unified-aspect-panel label{font-size:.85rem;display:block;margin:4px 0 7px}
 .virt-unified-aspect-panel input[type=range]{display:block;width:100%;accent-color:#de75a9;cursor:pointer;touch-action:pan-y}
 .virt-unified-aspect-panel .virt-visual-ratio{margin-top:16px}
+/* 0.932 — Vertical alignment of contextual pill labels (Aspect / Plus).
+   Keep their geometry and all behavior unchanged. */
+.virt-unified-aspect-trigger,
+.virt-unified-plus{line-height:1;box-sizing:border-box}
+.virt-unified-plus-chevron{line-height:1}
 /* 0.932 — The divider before Plus belongs to Pochettes only.
    In Lecture, no separator remains after the shared Search icon. */
 body.virt-900.fp-album-view .virt-unified-plus-divider{display:none!important}
