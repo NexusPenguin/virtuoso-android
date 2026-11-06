@@ -1,0 +1,70 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+def releaseProperties = new Properties()
+file('../version.properties').withInputStream { releaseProperties.load(it) }
+def androidVersion = releaseProperties.getProperty('androidVersion')
+def productSeries = releaseProperties.getProperty('productSeries')
+def buildCode = Integer.parseInt(releaseProperties.getProperty('versionCode'))
+
+tasks.register('syncVersion', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'python3', 'tools/sync_version.py', '--sync'
+}
+tasks.named('preBuild') { dependsOn('syncVersion') }
+
+android {
+    namespace 'fr.fredbottaro.ultimateaudio'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'fr.fredbottaro.ultimateaudio'
+        minSdk 26
+        targetSdk 36
+        versionCode buildCode
+        versionName "Beta${productSeries}-APK_${androidVersion}"
+
+        ndk {
+            // Python 3.11 keeps compatibility with both 32-bit and 64-bit ARM.
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    externalNativeBuild {
+        cmake { path "src/main/cpp/CMakeLists.txt" }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.11'
+        // The build host currently has Python 3.14. Keep the sources in the
+        // APK and let Chaquopy compile them on the Android device instead of
+        // requiring a second host Python installation only for .pyc files.
+        pyc {
+            src = false
+        }
+    }
+}
+
+
+// Keep APK filenames explicit so test builds cannot be confused with one another.
+android.applicationVariants.all { variant ->
+    variant.outputs.all { output ->
+        if (variant.buildType.name == 'debug') {
+            outputFileName = "MP3FD_Beta${productSeries}_APK_${androidVersion}.apk"
+        }
+    }
+}
+
+
+dependencies {
+    implementation 'eu.agno3.jcifs:jcifs-ng:2.1.10'
+}

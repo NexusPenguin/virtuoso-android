@@ -1,0 +1,1 @@
+Virtuoso Android 0.883: conserve la duree des pistes dans la file du Renderer DLNA et l affiche pendant la lecture meme si MediaPlayer ne remonte pas encore sa duree. Aucune modification du DAC ou de la sortie USB.

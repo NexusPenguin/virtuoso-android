@@ -1,0 +1,1 @@
+Virtuoso Android 0.884: reprend 0.883; bouton discret Paroles distantes lors de la lecture Renderer, lecture a la demande des tags FLAC depuis la piste DLNA HTTP en cours. Aucun service tiers. Une ressource UPnP qui refuse les lectures Range pourra ne pas exposer ses paroles. Pas de changement du moteur USB.

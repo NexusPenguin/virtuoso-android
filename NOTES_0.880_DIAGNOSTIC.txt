@@ -1,0 +1,5 @@
+Version 0.880 — Correctif diagnostic limité
+- Bandeau SAF visible dans Ma musique, navigation et Sources locales pendant scan et si erreur. Compteurs issus du scanner Java.
+- Lors d’erreurs de parcours SAF, catalogue conservé et publication marquée non complète.
+- Aucun correctif validé de la lenteur, de la veille Android ou des pochettes : ces points restent à traiter/tester.
+- Test Android réel non effectué.

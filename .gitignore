@@ -1,0 +1,28 @@
+# Configuration locale Android
+local.properties
+
+# Gradle
+.gradle/
+**/build/
+
+# Python
+__pycache__/
+*.pyc
+
+# APK et livrables
+*.apk
+*.aab
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+
+# Configuration locale des IDE
+.idea/
+*.iml
+
+# Fichiers sensibles
+.env
+.env.*
+*.keystore
+*.jks
