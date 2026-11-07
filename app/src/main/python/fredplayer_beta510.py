@@ -6466,6 +6466,8 @@ body.virt-900.fp-album-view .mini-plus-panel .virt-player-tech>span{
 }
  
 /* 0.947 — Discographie: upper navigation and read-only panels. */
+body.virt-900.fp-album-view #playerVisualShell[hidden]{display:none!important}
+
 .virt-discography-button,.virt-discography-divider{display:none}
 body.virt-900.fp-album-view .virt-discography-button{
  display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:43px;
@@ -6726,6 +6728,7 @@ async function virtDiscographySelect(item){
  virtDiscographyRenderWall();
  sideMode='playlist';virtSyncUnifiedLyrics();
  const panel=document.getElementById('sidepanel');if(!panel)return;
+ virtDiscographyResetIdle();
  panel.innerHTML='<div class="virt-discography-consult-title">'+esc(item.title||'Album')+'</div><div class="cs">Chargement des pistes…</div>';
  const request=++virtDiscographyRequest;
  try{
@@ -6736,7 +6739,7 @@ async function virtDiscographySelect(item){
   (d.tracks||[]).forEach((track,i)=>{
    const disc=Number(track.disc)||1;
    if(disc!==prevDisc){prevDisc=disc;if((d.tracks||[]).some(t=>Number(t.disc)>1))html+='<div class="virt-discography-disc">CD '+disc+'</div>'}
-   html+='<div class="virt-discography-consult-track"><span>'+esc(track.track||i+1)+'</span><span>'+esc(track.title||'Piste')+'</span><span>'+fmt(track.duration||0)+'</span></div>';
+   html+='<div class="virt-discography-consult-track"><span>'+esc(track.track||i+1)+'</span><span>'+esc(track.title||'Piste')+'</span><span>'+fmtTime(track.duration||0)+'</span></div>';
   });
   panel.innerHTML=html||'<p>Aucune piste disponible.</p>';
   panel.scrollTop=0;
