@@ -6180,7 +6180,7 @@ body.virt-900:is(.fp-library-navigation,.fp-album-view) .virt-unified-nav{
 .virt-unified-search svg{pointer-events:none}
 /* 0.930 — Aspect is contextual to Pochettes and right-aligned in the shared bar. */
 .virt-unified-aspect{display:none;position:relative;margin-left:auto;flex:none}
-body.virt-900:is(.fp-library-navigation,.fp-album-view) .virt-unified-aspect{display:block}
+body.virt-900.fp-library-navigation .virt-unified-aspect{display:block}
 .virt-unified-aspect-trigger{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:8px 17px;border:1px solid #855270;border-radius:999px;background:#2b1b2c;color:#f7e9ef;font:inherit;font-weight:650;white-space:nowrap;cursor:pointer}
 .virt-unified-aspect-trigger:focus-visible{outline:2px solid #d57aa1;outline-offset:3px}
 .virt-unified-aspect-panel{position:absolute;top:calc(100% + 7px);right:0;min-width:320px;max-width:min(85vw,390px);box-sizing:border-box;padding:15px 18px;border:1px solid #855270;border-radius:14px;background:#211923;color:#f7e9ef;box-shadow:0 12px 35px #000a;z-index:180}
