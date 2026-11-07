@@ -6535,7 +6535,8 @@ body.virt-900.fp-album-view .virt-discography-wall:not([hidden]){
 .virt-discography-empty{padding:14px;color:#c7bac4}
 .virt-discography-consult-title{font-size:1rem;font-weight:650;padding:8px 8px 14px;border-bottom:1px solid #ffffff24}
 .virt-discography-disc{padding:15px 8px 7px;opacity:.6;font-size:.8rem}
-.virt-discography-consult-track{display:grid;grid-template-columns:30px 1fr 55px;gap:8px;padding:10px 8px;border-bottom:1px solid #ffffff14;align-items:center}
+.virt-discography-consult-track{display:grid;grid-template-columns:30px 1fr 55px;gap:8px;padding:10px 8px;border:0;border-bottom:1px solid #ffffff14;align-items:center;width:100%;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;border-radius:5px}
+.virt-discography-consult-track:hover,.virt-discography-consult-track:focus-visible{background:#ffffff12;outline-color:#c17a9c}
 .virt-discography-consult-track span:first-child,.virt-discography-consult-track span:last-child{opacity:.65;font-size:.82rem}
 .virt-discography-consult-track span:last-child{text-align:right}
 /* The top-left artist panel must not become a second source selector. */
