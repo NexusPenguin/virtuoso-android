@@ -5,7 +5,7 @@ from pathlib import Path
 import fredplayer_stitch_engine_v0_3 as stitch
 
 VERSION="Beta5.11"
-ANDROID_BUILD="APK_0.956"
+ANDROID_BUILD="APK_0.957"
 CA_IP_DEFAULT=""
 SERVER_UUID="4d696e69-8398-5721-0101-0018d56fe425"
 CONTENT_PATH=f"/upnp/dev/{SERVER_UUID}/svc/upnp-org/ContentDirectory/action"
@@ -4121,6 +4121,28 @@ def next_ready(index=None):
     if ni>=len(STATE["items"]):return False
     return cache_path(ni).exists() and STATE["plan_cache"].get(ni) is not None
 
+def _copy_local_item_to_gapless_cache(index,final,part,sess=None):
+    """Copy a SAF-authorised FLAC into Stitch's existing album cache."""
+    item=STATE["items"][index]
+    uri=str(item.get("uri") or item.get("url") or "")
+    if not uri.startswith("content://"):
+        raise RuntimeError("Gapless local : URI SAF absente")
+    bridge=_android_local_bridge()
+    if bridge is None:
+        raise RuntimeError("Gapless local : pont SAF indisponible")
+    name=str(item.get("file_name") or item.get("title") or f"track-{index+1}.flac")
+    if not name.lower().endswith(".flac"):name+=".flac"
+    src=Path(str(bridge.materializeContentUri(uri,name)))
+    if sess is not None:check_session(sess)
+    if not src.is_file() or src.stat().st_size<=0:
+        raise RuntimeError(f"Gapless local : piste {index+1} illisible")
+    if src.resolve()!=final.resolve():
+        shutil.copyfile(src,part)
+        if sess is not None:check_session(sess)
+        part.replace(final)
+    print(f"[Gapless SAF] piste {index+1:02d} prête dans le cache")
+    return final
+
 def _copy_smb_item_to_gapless_cache(index,final,part,sess=None):
     item=STATE["items"][index]
     bridge=_android_smb_bridge()
@@ -4142,7 +4164,10 @@ def _download_to_cache(index):
         analyze_cached(index); ev.set(); return
     t0=time.perf_counter(); total=0
     try:
-        if str(item.get("url") or "").lower().startswith("smb://"):
+        if str(item.get("uri") or item.get("url") or "").startswith("content://"):
+            _copy_local_item_to_gapless_cache(index,final,part)
+            total=final.stat().st_size if final.exists() else 0
+        elif str(item.get("url") or "").lower().startswith("smb://"):
             _copy_smb_item_to_gapless_cache(index,final,part)
             total=final.stat().st_size if final.exists() else 0
         else:
@@ -4216,7 +4241,10 @@ def get_cached_or_download(index,sess):
         while not ev.wait(.25):check_session(sess)
         if final.exists():return final
     item=STATE["items"][index]; part=final.with_suffix(".part"); total=0; t0=time.perf_counter()
-    if str(item.get("url") or "").lower().startswith("smb://"):
+    if str(item.get("uri") or item.get("url") or "").startswith("content://"):
+        _copy_local_item_to_gapless_cache(index,final,part,sess)
+        total=final.stat().st_size if final.exists() else 0
+    elif str(item.get("url") or "").lower().startswith("smb://"):
         _copy_smb_item_to_gapless_cache(index,final,part,sess)
         total=final.stat().st_size if final.exists() else 0
     else:
@@ -4325,7 +4353,8 @@ def builder(sess,meta):
                 # not need rewriting.  This turns the advertised 8 MiB buffer
                 # into a *real* 8 MiB startup buffer on slow sources such as the
                 # CA1000T.
-                if gi==sess.start_index and not cache_path(gi).exists() and not str(items[gi].get("url") or "").lower().startswith("smb://"):
+                if (gi==sess.start_index and not cache_path(gi).exists()
+                    and str(items[gi].get("url") or "").lower().startswith(("http://","https://"))):
                     _stream_first_remote(gi,sess,out)
                     cumulative+=metas[gi][2]["total"]; out.flush(); sess.update(out.tell())
                     print(f"[Stitch streaming] piste {gi+1:02d} ajoutée — {cumulative/sr:.1f}s construits")
@@ -4501,18 +4530,11 @@ def start_track(index):
         raise RuntimeError('smb_track_not_available')
     if not STATE.get("items") or VIEW.get("album_id")!=STATE.get("album_id"):
         activate_view_for_playback()
-    # 0.955 — Restore the existing FLAC Stitch pipeline for DLNA/SMB sources
-    # played through the standard Android output. The stitched stream is served
-    # over loopback to AndroidAudioBridge; it must NOT be sent to a UPnP renderer.
-    # Keep local SAF sources on their established normal path: their content://
-    # URIs are not directly readable by the legacy stitch/download functions.
-    # Virtuoso USB Direct uses its own native queue and is handled above.
-    if STATE.get('source_type')=='local' or (
-        STATE.get('audio_output')=='android'
-        and STATE.get('source_type') not in ('upnp','smb')
-    ):
-        if STATE.get('mode')=='gapless':
-            print('[Gapless] source locale/non-prise en charge : lecture normale conservée')
+    # 0.957 — SAF local FLAC can now enter Stitch through LocalLibraryBridge.
+    # Keep unsupported sources on their established normal path. USB Direct
+    # remains independent and is handled at the beginning of this function.
+    if (STATE.get('audio_output')=='android'
+        and STATE.get('source_type') not in ('upnp','smb','local')):
         STATE['mode']='normal'
         start_normal(index)
         return {'preparing':False}
@@ -5003,6 +5025,13 @@ def ensure_track_meta(index):
     print(f"[Analyse] {index+1:02d}. {it['title']}")
     try:
         meta_url=it['url']
+        if str(meta_url).startswith('content://'):
+            bridge=_android_local_bridge()
+            if bridge is None:raise RuntimeError('Gapless local : pont SAF indisponible')
+            name=str(it.get('file_name') or it.get('title') or f"track-{index+1}.flac")
+            local_path=str(bridge.materializeContentUri(str(meta_url),name))
+            meta_url=Path(local_path).resolve().as_uri()
+            print(f"[Gapless SAF] métadonnées locales piste {index+1:02d}")
         if str(meta_url).lower().startswith('smb://'):
             bridge=_android_smb_bridge()
             if bridge is None: raise RuntimeError('Pont SMB Android indisponible')
