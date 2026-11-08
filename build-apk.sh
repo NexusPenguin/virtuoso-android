@@ -61,7 +61,7 @@ if [[ ! -x ./gradlew || ! -f gradle/wrapper/gradle-wrapper.jar ]]; then
     chmod +x "$project_dir/gradlew"
 fi
 
-python3 "$project_dir/tools/sync_version.py" --sync
+python3 "$project_dir/tools/sync_version.py" --check
 android_version="$(sed -n 's/^androidVersion=//p' "$project_dir/version.properties")"
 product_series="$(sed -n 's/^productSeries=//p' "$project_dir/version.properties")"
 apk_name="MP3FD_Beta${product_series}_APK_${android_version}.apk"
