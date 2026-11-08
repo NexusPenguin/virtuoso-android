@@ -392,8 +392,6 @@ def playlist_reorder(order):
     _sync_active_normal_playlist_queue()
 
 def activate_playlist_for_playback(start_index=0, mode="normal"):
-    if STATE.get('audio_engine')=='virtuoso' and str(mode)=='gapless':
-        raise RuntimeError('Gapless USB natif : prochaine étape')
     with PLAYLIST_LOCK:
         items=[dict(x) for x in PLAYLIST]
     if not items:
@@ -3447,6 +3445,29 @@ def _start_usb_library(index):
 
 def _usb_engine_snapshot():
     state=_usb_engine_status();running=bool(state.get('running'))
+    if STATE.get('mode')=='gapless' and STATE.get('session'):
+        sess=STATE['session']
+        items=STATE.get('items') or []
+        idx=max(0,min(current_logical_index(),len(items)-1)) if items else 0
+        item=items[idx] if items else {}
+        _,local,dur=logical_position() if items else (0,0,0)
+        preparing=STATE.get('gapless_prepare_state')=='preparing'
+        return {'active':running,'transport':('PAUSED_PLAYBACK' if state.get('paused') else
+                ('PLAYING' if running else ('TRANSITIONING' if preparing else 'STOPPED'))),
+            'index':idx,'count':len(items),'title':item.get('title',''),
+            'artist':item.get('artist',''),'albumartist':item.get('albumartist') or item.get('artist',''),
+            'album':item.get('album','') if STATE.get('album_id')=='__mp3f_playlist__' else STATE.get('album_title',''),
+            'album_id':STATE.get('album_id',''),'art':item.get('art') or STATE.get('album_art',''),
+            'mode':'gapless','pos':local,'duration':dur,
+            'next_ready':running and idx+1<len(items),
+            'audio_output':'android','audio_engine':'virtuoso','renderer_name':'DAC USB — Stitch',
+            'native_bits':state.get('bits'),'native_rate_hz':state.get('rate_hz'),
+            'usb_error':state.get('error',''),'usb_message':state.get('message',''),
+            'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),
+            'gapless_prepare_error':STATE.get('gapless_prepare_error',''),
+            'gapless_cache_ready':bool(sess.done and not sess.error),
+            'gapless_start_cached':STATE.get('gapless_start_cached',False),
+            **(tech_for_ui(idx) if items else {})}
     items=STATE.get('items',[]);idx=max(0,min(int(state.get('index') or 0),max(0,len(items)-1)))
     it=items[idx] if items else {}
     dur=duration_for_ui(idx) if items else 0
@@ -3504,6 +3525,10 @@ def _android_normal_monitor(gen,index):
         time.sleep(.25)
 
 def transport_state():
+    if (STATE.get('audio_engine')=='virtuoso' and STATE.get('audio_output')=='android'
+        and STATE.get('mode')=='gapless'):
+        status=_usb_engine_status()
+        return 'PAUSED_PLAYBACK' if status.get('paused') else ('PLAYING' if status.get('running') else 'STOPPED')
     if STATE.get('audio_output')=='android':return _android_audio_status().get('state','STOPPED')
     try:
         raw=avsoap("GetTransportInfo","<InstanceID>0</InstanceID>").decode("utf-8","replace")
@@ -3511,6 +3536,9 @@ def transport_state():
     except:return ""
 
 def position_seconds():
+    if (STATE.get('audio_engine')=='virtuoso' and STATE.get('audio_output')=='android'
+        and STATE.get('mode')=='gapless'):
+        return float(_usb_engine_status().get('pos') or 0)
     if STATE.get('audio_output')=='android':return float(_android_audio_status().get('position_ms') or 0)/1000
     try:
         raw=avsoap("GetPositionInfo","<InstanceID>0</InstanceID>").decode("utf-8","replace")
@@ -3767,7 +3795,8 @@ def playpause_ca():
             r=json.loads(str(native.pauseResumeLibraryQueue()))
             if not r.get('ok'):raise RuntimeError(r.get('error','Pause USB impossible'))
         elif STATE.get('items'):
-            _start_usb_library(int(STATE.get('selected_index') or 0))
+            if STATE.get('mode')=='gapless':start_track(int(STATE.get('selected_index') or 0))
+            else:_start_usb_library(int(STATE.get('selected_index') or 0))
         return
     # V0.812: the renderer owns the queue. Never treat the controller's
     # outdated STOPPED/index=0 state as permission to restart track one.
@@ -4449,7 +4478,47 @@ def start_gapless(index,is_navigation=False):
         check_session(sess)
         if prep_token!=STATE.get('gapless_prepare_token',0):raise Cancelled()
         if sess.error:raise RuntimeError(sess.error)
-        if STATE.get('audio_output')=='android':
+        if (STATE.get('audio_engine')=='virtuoso'
+            and STATE.get('audio_output')=='android'):
+            # 0.958: native USB currently decodes complete files, not a
+            # progressively growing FLAC. Wait for the stitched album,
+            # then give the EXISTING native decoder one loopback HTTP FLAC.
+            # Its PCM path goes directly to USB; no Android audio mixer.
+            with sess.cv:
+                while not sess.done:
+                    check_session(sess)
+                    if prep_token!=STATE.get('gapless_prepare_token',0):raise Cancelled()
+                    sess.cv.wait(.2)
+            check_session(sess)
+            if sess.error:raise RuntimeError(str(sess.error))
+            if prep_token!=STATE.get('gapless_prepare_token',0):raise Cancelled()
+            if sess.path.stat().st_size>2*1024*1024*1024:
+                raise RuntimeError('Gapless USB : FLAC cousu supérieur à 2 Gio')
+            bridge=_android_audio_bridge()
+            if bridge:bridge.stop()
+            native=_usb_engine_class()
+            if _usb_engine_status().get('running'):
+                native.stopLibraryQueue()
+                deadline=time.monotonic()+8
+                while _usb_engine_status().get('running') and time.monotonic()<deadline:
+                    check_session(sess)
+                    time.sleep(.05)
+                if _usb_engine_status().get('running'):
+                    raise RuntimeError('Le DAC termine encore la lecture précédente')
+            url=f"http://127.0.0.1:{STATE['port']}/album.flac?g={gen}"
+            ctx=_android_audio_bridge_context_0815()
+            # The native queue has only ONE physical item; its logical
+            # tracks are recovered from Stitch's sample-count metadata.
+            result=json.loads(str(native.startLibraryQueue(ctx,json.dumps(
+                [{'uri':url,'title':STATE.get('album_title') or 'Virtuoso Stitch'}],
+                ensure_ascii=False),0)))
+            if not result.get('ok'):raise RuntimeError(result.get('error') or 'USB Stitch refusé')
+            STATE['usb_stitch_start_index']=index
+            STATE['normal_index']=index
+            STATE['selected_index']=index
+            STATE['stopped']=False
+            print('[Gapless USB] FLAC cousu intégral envoyé au moteur USB natif')
+        elif STATE.get('audio_output')=='android':
             # Le flux cousu reste servi par le serveur HTTP interne de MPF3.
             # Le lecteur Android doit lire sur loopback, sans solliciter le renderer UPnP.
             url=f"http://127.0.0.1:{STATE['port']}/album.flac?g={gen}"
@@ -4520,7 +4589,22 @@ def start_track(index):
     if STATE.get('audio_engine')=='virtuoso' and STATE.get('audio_output')=='android':
         if not STATE.get('items') or VIEW.get('album_id')!=STATE.get('album_id'):
             activate_view_for_playback()
-        return _start_usb_library(int(index))
+        if STATE.get('mode')=='normal':
+            return _start_usb_library(int(index))
+        # 0.958: the same Stitch builder supplies one continuous FLAC to
+        # the native USB decoder. Full-file staging is required for this
+        # first USB prototype; Android MediaPlayer is never started.
+        STATE['selected_index']=int(index)
+        STATE['gapless_prepare_token']=STATE.get('gapless_prepare_token',0)+1
+        STATE['gapless_prepare_state']='preparing'
+        STATE['gapless_prepare_started']=time.time()
+        STATE['gapless_prepare_index']=int(index)
+        def _start_usb_stitch():
+            try:start_gapless(int(index),False)
+            except Cancelled:pass
+            except Exception as exc:print('[Gapless USB]',repr(exc))
+        threading.Thread(target=_start_usb_stitch,daemon=True,name='Virtuoso-USB-Stitch').start()
+        return {'preparing':True,'gapless':True,'usb_stitch':True,'index':int(index)}
     # APK_046 : si l'UI pointe vers un élément apparu pendant une synchro mais pas
     # encore publié dans le catalogue actif, répondre proprement au lieu de lancer
     # une préparation fantôme.
@@ -4597,6 +4681,13 @@ def listen_now_normal():
     return idx
 
 def navigate(delta):
+    if (STATE.get('audio_engine')=='virtuoso' and STATE.get('audio_output')=='android'
+        and STATE.get('mode')=='gapless'):
+        gi=current_logical_index()
+        target=max(0,min(len(STATE['items'])-1,gi+int(delta)))
+        if target!=gi:
+            start_track(target)  # New stitched session; native USB has no PCM seek yet.
+        return
     if STATE.get('audio_engine')=='virtuoso' and STATE.get('audio_output')=='android':
         r=json.loads(str(_usb_engine_class().navigateLibraryQueue(int(delta))))
         if not r.get('ok'):raise RuntimeError(r.get('error','Navigation USB refusée'))
@@ -9192,8 +9283,6 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return self.send_json({'ok':True,'count':len(PLAYLIST),'mode':('gapless' if body.get('mode')=='gapless' else 'normal')})
             if self.path=='/api/mode':
                 mode=body.get('mode','normal')
-                if mode=='gapless' and STATE.get('audio_engine')=='virtuoso' and STATE.get('audio_output')=='android':
-                    return self.send_json({'ok':False,'error':'Gapless USB natif : prochaine étape'},409)
                 if VIEW.get('loaded'):
                     VIEW['mode']=mode
                     save_mode(VIEW.get('album_id',''),mode)
