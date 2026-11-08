@@ -43,6 +43,54 @@ public final class AndroidAudioBridge {
     }
     public static Context getContext() { return context; }
     private static MediaPlayer player;
+    private static MediaPlayer queuedPlayer;
+    private static long transitionCount = 0;
+
+    private static void onFinished(MediaPlayer finished) {
+        synchronized (AndroidAudioBridge.class) {
+            // Ignore late callbacks after Stop, Seek/restart or manual navigation.
+            if (player != finished) return;
+            if (queuedPlayer != null) {
+                MediaPlayer previous = player;
+                player = queuedPlayer;
+                queuedPlayer = null;
+                transitionCount++;
+                completed = false;
+                error = "";
+                // The next player was started by Android's setNextMediaPlayer().
+                try { previous.release(); } catch (Exception ignored) {}
+            } else {
+                completed = true;
+            }
+        }
+    }
+
+    private static MediaPlayer makePlayer(String uri) throws Exception {
+        MediaPlayer p = new MediaPlayer();
+        try {
+            p.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK);
+            p.setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
+            p.setOnCompletionListener(AndroidAudioBridge::onFinished);
+            p.setOnErrorListener((mp, what, extra) -> {
+                synchronized(AndroidAudioBridge.class) {
+                    if (player == mp) {
+                        error = "MediaPlayer " + what + "/" + extra;
+                        completed = true;
+                    }
+                }
+                return true;
+            });
+            if (uri.startsWith("content://")) p.setDataSource(context, Uri.parse(uri));
+            else p.setDataSource(uri);
+            p.prepare();
+            return p;
+        } catch (Exception e) {
+            p.release();
+            throw e;
+        }
+    }
     private static boolean prepared;
     private static boolean completed;
     private static String error = "";
@@ -51,30 +99,33 @@ public final class AndroidAudioBridge {
     public static synchronized void play(String uri) throws Exception {
         stop();
         if (context == null) throw new IllegalStateException("AndroidAudioBridge non initialisé");
-        MediaPlayer next = new MediaPlayer();
+        player = makePlayer(uri);
+        prepared = true;
+        completed = false;
+        error = "";
+        player.start();
+    }
+    /** Experimental native handoff: never reset or close the active output between tracks. */
+    public static synchronized boolean prepareNext(String uri) {
+        if (context == null || !prepared || completed || player == null || queuedPlayer != null)
+            return false;
+        MediaPlayer candidate = null;
         try {
-            next.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK);
-            next.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
-            next.setOnCompletionListener(mp -> { synchronized(AndroidAudioBridge.class) { completed = true; } });
-            next.setOnErrorListener((mp, what, extra) -> {
-                synchronized(AndroidAudioBridge.class) { error = "MediaPlayer " + what + "/" + extra; completed = true; }
-                return true;
-            });
-            if (uri.startsWith("content://")) next.setDataSource(context, Uri.parse(uri));
-            else next.setDataSource(uri);
-            next.prepare();
-            player = next;
-            prepared = true;
-            completed = false;
-            error = "";
-            next.start();
-        } catch(Exception e) { next.release(); throw e; }
+            candidate = makePlayer(uri);
+            player.setNextMediaPlayer(candidate);
+            queuedPlayer = candidate;
+            return true;
+        } catch (Exception e) {
+            android.util.Log.w("VirtuosoNativeGapless", "Native MediaPlayer queue unavailable", e);
+            if (candidate != null) { try { candidate.release(); } catch (Exception ignored) {} }
+            return false;
+        }
     }
     public static synchronized void stop() {
-        if (player != null) { try {player.reset();} catch(Exception ignored) {} player.release(); }
-        player = null; prepared = false; completed = false; error = "";
+        if (player != null) { try { player.reset(); } catch (Exception ignored) {} player.release(); }
+        if (queuedPlayer != null) { try { queuedPlayer.release(); } catch (Exception ignored) {} }
+        player = null; queuedPlayer = null;
+        prepared = false; completed = false; error = "";
     }
     public static synchronized int getVolumePercent() {
         if (context == null) throw new IllegalStateException("Pont audio non initialisé");
@@ -130,6 +181,7 @@ public final class AndroidAudioBridge {
             boolean playing = prepared && player != null && !completed && player.isPlaying();
             j.put("state", !prepared || completed ? "STOPPED" : playing ? "PLAYING" : "PAUSED_PLAYBACK");
             j.put("completed", completed);
+            j.put("transition_count", transitionCount);
             j.put("position_ms", prepared && player != null ? player.getCurrentPosition() : 0);
             j.put("duration_ms", prepared && player != null ? player.getDuration() : 0);
             j.put("error", error);
