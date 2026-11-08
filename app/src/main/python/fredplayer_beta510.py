@@ -4113,6 +4113,7 @@ class Session:
     def __init__(self,generation,start_index,path):
         self.generation=generation; self.start_index=start_index; self.path=path; self.written=0
         self.done=False; self.error=None; self.cancelled=False; self.cv=threading.Condition(); self.play_started=False
+        self.stitch_track_index=start_index; self.stitch_added_seconds=0.0; self.stitch_total_seconds=0.0
     def update(self,n):
         with self.cv:self.written=n; self.cv.notify_all()
     def finish(self,error=None):
@@ -4356,11 +4357,13 @@ def _stream_first_remote(index,sess,out):
 
 def builder(sess,meta):
     items=STATE["items"]; metas=STATE["metas"]; sr=STATE["sample_rate"]; cumulative=0
+    sess.stitch_total_seconds=sum(metas[i][2]["total"] for i in range(sess.start_index,len(items)))/sr
     try:
         with sess.path.open("wb") as out:
             out.write(meta); out.flush(); sess.update(out.tell())
             for gi in range(sess.start_index,len(items)):
                 check_session(sess)
+                sess.stitch_track_index=gi
                 if gi>sess.start_index and sess.play_started:
                     # 0.956: Android MediaPlayer reads the growing FLAC over HTTP
                     # loopback. Never defer the next track based on playback time:
@@ -4385,7 +4388,7 @@ def builder(sess,meta):
                 if (gi==sess.start_index and not cache_path(gi).exists()
                     and str(items[gi].get("url") or "").lower().startswith(("http://","https://"))):
                     _stream_first_remote(gi,sess,out)
-                    cumulative+=metas[gi][2]["total"]; out.flush(); sess.update(out.tell())
+                    cumulative+=metas[gi][2]["total"]; sess.stitch_added_seconds=cumulative/sr; out.flush(); sess.update(out.tell())
                     print(f"[Stitch streaming] piste {gi+1:02d} ajoutée — {cumulative/sr:.1f}s construits")
                     continue
                 p=get_cached_or_download(gi,sess); check_session(sess)
@@ -4397,7 +4400,7 @@ def builder(sess,meta):
                 for pos,size,h,bs,newnum,out_size in src["frames"]:
                     check_session(sess); out.write(stitch.rewrite_frame(raw[pos:pos+size],h,cumulative+newnum))
                     if out.tell()-sess.written>=512*1024:out.flush(); sess.update(out.tell())
-                cumulative+=metas[gi][2]["total"]; out.flush(); sess.update(out.tell())
+                cumulative+=metas[gi][2]["total"]; sess.stitch_added_seconds=cumulative/sr; out.flush(); sess.update(out.tell())
                 print(f"[Stitch] piste {gi+1:02d} ajoutée — {cumulative/sr:.1f}s construits")
         sess.finish(); print("[Stitch] Session entièrement construite.")
     except Cancelled:
@@ -8129,7 +8132,11 @@ function renderPlaybackBasics(s){
     }else if(ps==='preparing'){
         show=true;
         gpt.textContent='Gapless en préparation';
-        gpd.textContent=`Couture pour ${rn}… ${Math.floor(Number(s&&s.gapless_prepare_seconds)||0)} s`;
+        const progressTitle=(s&&s.gapless_stitch_title)||'Analyse des pistes';
+        const added=Math.max(0,Number(s&&s.gapless_stitch_added_seconds)||0);
+        const total=Math.max(0,Number(s&&s.gapless_stitch_total_seconds)||0);
+        const fmt=sec=>{const n=Math.floor(sec);return `${Math.floor(n/3600)}:${String(Math.floor(n/60)%60).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;};
+        gpd.textContent=`Ajout de « ${progressTitle} » — ${fmt(added)} / ${fmt(total)}`;
         ln.style.display='inline-block';
     }else if(ps==='background'){
         show=true;
@@ -8690,6 +8697,20 @@ def _android_audio_bridge_context_0815():
     from java import jclass
     return jclass('fr.fredbottaro.ultimateaudio.AndroidAudioBridge').getContext()
 
+def gapless_stitch_progress():
+    """Informational progress only; never alter playback or builder state."""
+    sess=STATE.get('session')
+    if STATE.get('gapless_prepare_state')!='preparing' or not sess or sess.cancelled:
+        return {'gapless_stitch_title':'','gapless_stitch_added_seconds':0,
+                'gapless_stitch_total_seconds':0}
+    idx=getattr(sess,'stitch_track_index',sess.start_index)
+    tracks=STATE.get('items') or []
+    title=str(tracks[idx].get('title') or '') if 0<=idx<len(tracks) else ''
+    return {'gapless_stitch_title':title,
+            'gapless_stitch_added_seconds':getattr(sess,'stitch_added_seconds',0.0),
+            'gapless_stitch_total_seconds':getattr(sess,'stitch_total_seconds',0.0)}
+
+
 class Handler(http.server.BaseHTTPRequestHandler):
     # Le flux Gapless est envoyé progressivement avec Transfer-Encoding: chunked.
     # BaseHTTPRequestHandler répond en HTTP/1.0 par défaut, où le chunked n'est
@@ -9057,15 +9078,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             ext=None if STATE.get('audio_output')=='android' else external_renderer_snapshot()
             if ext and (STATE.get('stopped') or not STATE.get('items') or renderer_taken_over(ext)):
                 if renderer_taken_over(ext):relinquish_local_playback()
-                return self.send_json({**ext,'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),'smb_start_running':bool(STATE.get('smb_start_running')),'smb_start_index':STATE.get('smb_start_index'),'smb_start_error':STATE.get('smb_start_error','')})
+                return self.send_json({**ext,'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),**gapless_stitch_progress(),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),'smb_start_running':bool(STATE.get('smb_start_running')),'smb_start_index':STATE.get('smb_start_index'),'smb_start_error':STATE.get('smb_start_error','')})
             if not STATE['items']:
-                return self.send_json({'index':0,'count':0,'title':'','artist':'','album':'','pos':0,'duration':0,'transport':'STOPPED','mode':STATE['mode'],'next_ready':False,'active':False,'renderer_name':('Cet appareil (Android)' if STATE.get('audio_output')=='android' else STATE.get('renderer_name','Aucun Renderer sélectionné')),'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':max(0,time.time()-STATE.get('gapless_prepare_started',time.time())) if STATE.get('gapless_prepare_state')=='preparing' else 0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),'smb_start_running':bool(STATE.get('smb_start_running')),'smb_start_index':STATE.get('smb_start_index'),'smb_start_error':STATE.get('smb_start_error','')})
+                return self.send_json({'index':0,'count':0,'title':'','artist':'','album':'','pos':0,'duration':0,'transport':'STOPPED','mode':STATE['mode'],'next_ready':False,'active':False,'renderer_name':('Cet appareil (Android)' if STATE.get('audio_output')=='android' else STATE.get('renderer_name','Aucun Renderer sélectionné')),'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':max(0,time.time()-STATE.get('gapless_prepare_started',time.time())) if STATE.get('gapless_prepare_state')=='preparing' else 0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),**gapless_stitch_progress(),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),'smb_start_running':bool(STATE.get('smb_start_running')),'smb_start_index':STATE.get('smb_start_index'),'smb_start_error':STATE.get('smb_start_error','')})
             gi=current_logical_index();it=STATE['items'][gi]
             try:gi,tp,dur=logical_position()
             except Exception:tp=position_seconds() if STATE['mode']=='normal' else 0.0;dur=duration_for_ui(gi)
             nr=(gi+1<len(STATE['items'])) and (STATE['mode']=='normal' or next_ready(gi))
             _ls=listening_stats_for_item(it)
-            return self.send_json({'index':gi,'count':len(STATE['items']),'title':it.get('title',''),'artist':it.get('artist',''),'albumartist':(it.get('albumartist','') or it.get('artist','')),'album':(it.get('album','') if STATE.get('album_id')=='__mp3f_playlist__' else (STATE.get('album_title') or it.get('album',''))),'album_id':STATE.get('album_id',''),'playlist_pid':(int(it.get('_playlist_id',0) or 0) if STATE.get('album_id')=='__mp3f_playlist__' else 0),'art':(it.get('art','') if STATE.get('album_id')=='__mp3f_playlist__' else STATE.get('album_art','')),'pos':tp,'duration':dur,'transport':('STOPPED' if STATE.get('stopped') else transport_state()),'mode':STATE['mode'],'next_ready':nr,'active':not STATE.get('stopped',False),'selected_index':STATE.get('selected_index'),'audio_output':STATE.get('audio_output','android'),'renderer_name':('Cet appareil (Android)' if STATE.get('audio_output')=='android' else STATE.get('renderer_name','Aucun Renderer sélectionné')),'play_count':_ls['play_count'],'last_played':_ls['last_played'],'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':max(0,time.time()-STATE.get('gapless_prepare_started',time.time())) if STATE.get('gapless_prepare_state')=='preparing' else 0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),**tech_for_ui(gi)})
+            return self.send_json({'index':gi,'count':len(STATE['items']),'title':it.get('title',''),'artist':it.get('artist',''),'albumartist':(it.get('albumartist','') or it.get('artist','')),'album':(it.get('album','') if STATE.get('album_id')=='__mp3f_playlist__' else (STATE.get('album_title') or it.get('album',''))),'album_id':STATE.get('album_id',''),'playlist_pid':(int(it.get('_playlist_id',0) or 0) if STATE.get('album_id')=='__mp3f_playlist__' else 0),'art':(it.get('art','') if STATE.get('album_id')=='__mp3f_playlist__' else STATE.get('album_art','')),'pos':tp,'duration':dur,'transport':('STOPPED' if STATE.get('stopped') else transport_state()),'mode':STATE['mode'],'next_ready':nr,'active':not STATE.get('stopped',False),'selected_index':STATE.get('selected_index'),'audio_output':STATE.get('audio_output','android'),'renderer_name':('Cet appareil (Android)' if STATE.get('audio_output')=='android' else STATE.get('renderer_name','Aucun Renderer sélectionné')),'play_count':_ls['play_count'],'last_played':_ls['last_played'],'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':max(0,time.time()-STATE.get('gapless_prepare_started',time.time())) if STATE.get('gapless_prepare_state')=='preparing' else 0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),**gapless_stitch_progress(),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),**tech_for_ui(gi)})
         if p.path=='/album.flac':
             q=urllib.parse.parse_qs(p.query);g=int(q.get('g',[0])[0]);sess=STATE.get('session')
             if not sess or sess.generation!=g:return self.send_error(410)
