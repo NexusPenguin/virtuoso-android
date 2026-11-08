@@ -11,7 +11,7 @@ def buildCode = Integer.parseInt(releaseProperties.getProperty('versionCode'))
 
 tasks.register('syncVersion', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'python3', 'tools/sync_version.py', '--sync'
+    commandLine 'python3', 'tools/sync_version.py', '--check'
 }
 tasks.named('preBuild') { dependsOn('syncVersion') }
 
