@@ -13,6 +13,9 @@ import android.os.Build;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.os.PowerManager;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
 import android.net.Uri;
 import org.json.JSONObject;
 
@@ -47,6 +50,22 @@ public final class AndroidAudioBridge {
     private static long transitionCount = 0;
     private static long prepareCount = 0;
     private static long prepareFailureCount = 0;
+    // A completed MediaPlayer may still share system audio resources with its
+    // successor. Retire it after the handoff rather than in its completion callback.
+    private static final Handler retirementHandler = new Handler(Looper.getMainLooper());
+    private static final ArrayList<MediaPlayer> retiringPlayers = new ArrayList<>();
+    private static long deferredReleaseCount = 0;
+    private static void retireAfterHandoff(MediaPlayer previous) {
+        retiringPlayers.add(previous);
+        retirementHandler.postDelayed(() -> {
+            synchronized (AndroidAudioBridge.class) {
+                if (retiringPlayers.remove(previous)) {
+                    try { previous.release(); } catch (Exception ignored) {}
+                    deferredReleaseCount++;
+                }
+            }
+        }, 1500);
+    }
 
     private static void onFinished(MediaPlayer finished) {
         synchronized (AndroidAudioBridge.class) {
@@ -60,7 +79,8 @@ public final class AndroidAudioBridge {
                 completed = false;
                 error = "";
                 // The next player was started by Android's setNextMediaPlayer().
-                try { previous.release(); } catch (Exception ignored) {}
+                // Releasing previous synchronously here may disturb audio routing.
+                retireAfterHandoff(previous);
             } else {
                 completed = true;
             }
@@ -129,6 +149,10 @@ public final class AndroidAudioBridge {
         if (player != null) { try { player.reset(); } catch (Exception ignored) {} player.release(); }
         if (queuedPlayer != null) { try { queuedPlayer.release(); } catch (Exception ignored) {} }
         player = null; queuedPlayer = null;
+        for (MediaPlayer old : retiringPlayers) {
+            try { old.release(); } catch (Exception ignored) {}
+        }
+        retiringPlayers.clear();
         prepared = false; completed = false; error = "";
     }
     public static synchronized int getVolumePercent() {
@@ -188,6 +212,7 @@ public final class AndroidAudioBridge {
             j.put("transition_count", transitionCount);
             j.put("prepare_count", prepareCount);
             j.put("prepare_failure_count", prepareFailureCount);
+            j.put("deferred_release_count", deferredReleaseCount);
             j.put("position_ms", prepared && player != null ? player.getCurrentPosition() : 0);
             j.put("duration_ms", prepared && player != null ? player.getDuration() : 0);
             j.put("error", error);
