@@ -3485,17 +3485,21 @@ def _usb_engine_snapshot():
         'gapless_prepare_state':'idle','gapless_cache_ready':False,'gapless_start_cached':False,
         **(tech_for_ui(idx) if items else {})}
 
-def _android_start_normal(index):
-    if not (0<=index<len(STATE.get('items',[]))):return
-    bridge=_android_audio_bridge()
-    if bridge is None:raise RuntimeError('Lecteur Android indisponible')
-    item=STATE['items'][index]
+def _android_normal_uri(item):
+    """Resolve one track exactly as the existing normal Android path does."""
     uri=str(item.get('uri') or item.get('url') or '')
     if uri.startswith('smb://'):
         sb=_android_smb_bridge()
         if sb is None:raise RuntimeError('Pont SMB indisponible')
         uri=str(sb.materializeSmbUrlPriority(uri,str(item.get('file_name') or 'piste.flac')))
     if not uri:raise RuntimeError('URL audio absente')
+    return uri
+
+def _android_start_normal(index):
+    if not (0<=index<len(STATE.get('items',[]))):return
+    bridge=_android_audio_bridge()
+    if bridge is None:raise RuntimeError('Lecteur Android indisponible')
+    uri=_android_normal_uri(STATE['items'][index])
     old=STATE.get('session')
     if old:old.cancel()
     STATE['generation']+=1;STATE['normal_generation']+=1
@@ -3509,9 +3513,36 @@ def _android_start_normal(index):
     threading.Thread(target=_android_normal_monitor,args=(gen,index),daemon=True,name='MP3F-android-autonext').start()
 
 def _android_normal_monitor(gen,index):
-    """Enchaîne N+1 uniquement après confirmation de la fin par MediaPlayer."""
-    while STATE.get('running') and gen==STATE.get('normal_generation') and not STATE.get('stopped') and STATE.get('audio_output')=='android':
+    """Experimental: queue N+1 with setNextMediaPlayer; preserve normal fallback."""
+    bridge=_android_audio_bridge()
+    if bridge is None:return
+    transition=int(_android_audio_status().get('transition_count') or 0)
+    queued_for=-1
+    while (STATE.get('running') and gen==STATE.get('normal_generation')
+           and not STATE.get('stopped') and STATE.get('audio_output')=='android'
+           and STATE.get('audio_engine')=='android' and STATE.get('mode')=='normal'):
+        # Prepare only one next track. The decoder runs while the current track plays.
+        if queued_for!=index and index+1<len(STATE.get('items',[])):
+            queued_for=index
+            try:
+                uri=_android_normal_uri(STATE['items'][index+1])
+                if not bool(bridge.prepareNext(uri)):
+                    print('[Gapless natif Android] Préparation impossible, repli normal')
+            except Exception as e:
+                print('[Gapless natif Android] Préparation suivante:',repr(e))
         status=_android_audio_status()
+        new_transition=int(status.get('transition_count') or 0)
+        if new_transition>transition:
+            # setNextMediaPlayer has already started the successor; don't call play().
+            transition=new_transition
+            index+=1
+            if index>=len(STATE.get('items',[])):
+                STATE['stopped']=True
+                return
+            STATE['normal_index']=index
+            STATE['selected_index']=index
+            STATE['last_logical_index']=index
+            continue
         if status.get('completed'):
             if status.get('error'):
                 print('[Lecteur Android]',status['error'])
@@ -3523,7 +3554,7 @@ def _android_normal_monitor(gen,index):
             else:
                 STATE['stopped']=True
             return
-        time.sleep(.25)
+        time.sleep(.05)
 
 def transport_state():
     if (STATE.get('audio_engine')=='virtuoso' and STATE.get('audio_output')=='android'
