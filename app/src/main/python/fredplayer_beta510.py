@@ -3485,6 +3485,18 @@ def _usb_engine_snapshot():
         'gapless_prepare_state':'idle','gapless_cache_ready':False,'gapless_start_cached':False,
         **(tech_for_ui(idx) if items else {})}
 
+# Experimental diagnostic counters (process lifetime, reset on app restart).
+ANDROID_NATIVE_FALLBACKS = 0
+
+def android_native_gapless_stats():
+    if STATE.get('audio_output')!='android' or STATE.get('audio_engine')!='android' or STATE.get('mode')!='normal':
+        return {}
+    st=_android_audio_status()
+    return {'native_prepare_count':int(st.get('prepare_count') or 0),
+            'native_transition_count':int(st.get('transition_count') or 0),
+            'native_prepare_failures':int(st.get('prepare_failure_count') or 0),
+            'native_fallback_count':ANDROID_NATIVE_FALLBACKS}
+
 def _android_normal_uri(item):
     """Resolve one track exactly as the existing normal Android path does."""
     uri=str(item.get('uri') or item.get('url') or '')
@@ -3513,6 +3525,7 @@ def _android_start_normal(index):
     threading.Thread(target=_android_normal_monitor,args=(gen,index),daemon=True,name='MP3F-android-autonext').start()
 
 def _android_normal_monitor(gen,index):
+    global ANDROID_NATIVE_FALLBACKS
     """Experimental: queue N+1 with setNextMediaPlayer; preserve normal fallback."""
     bridge=_android_audio_bridge()
     if bridge is None:return
@@ -3548,6 +3561,8 @@ def _android_normal_monitor(gen,index):
                 print('[Lecteur Android]',status['error'])
                 STATE['stopped']=True
             elif index+1<len(STATE['items']):
+                ANDROID_NATIVE_FALLBACKS+=1
+                print('[Gapless natif Android] Repli normal #',ANDROID_NATIVE_FALLBACKS)
                 try:_android_start_normal(index+1)
                 except Exception as e:
                     print('[Lecteur Android] piste suivante impossible:',repr(e));STATE['stopped']=True
@@ -8720,6 +8735,25 @@ SCAN_DIAG_WIDGET = r"""<style>
 <script>(function(){let req=false;async function tick(){if(req||document.hidden)return;req=true;try{const r=await fetch('/api/local-status',{cache:'no-store'});if(!r.ok)return;const s=await r.json();const e=document.getElementById('virtuosoScanDiag');if(!e)return;const active=!!s.scanning,err=String(s.error||'');e.style.display=active||err?'block':'none';if(!active&&!err)return;document.getElementById('vsdTitle').textContent=active?'⟳ Indexation SAF en cours':'⚠ Dernière erreur SAF';const fmt=v=>Number(v||0).toLocaleString('fr-FR');document.getElementById('vsdNumbers').textContent='Entrées parcourues : '+fmt(s.files_seen)+' · Pistes lues : '+fmt(s.audio_seen)+' · Réutilisées : '+fmt(s.reused)+' · Publiées : '+fmt(s.published)+' · Erreurs : '+fmt(s.errors);const fn=document.getElementById('vsdFile');fn.textContent=err?'Erreur : '+err:(s.current?'Fichier : '+s.current:'Préparation / publication du catalogue…');fn.className=err?'warn':'';}catch(e){}finally{req=false}}setInterval(tick,1300);setTimeout(tick,400)})();</script>"""
 HTML = HTML.replace('</body></html>', SCAN_DIAG_WIDGET + '</body></html>')
 HTML_NAV = HTML_NAV.replace('</body></html>', SCAN_DIAG_WIDGET + '</body></html>')
+
+# 0.961-2: read-only, compact test badge. No change to playback controls.
+NATIVE_GAPLESS_DIAG_WIDGET = r"""<style>
+#nativeGaplessDiag{position:fixed;right:12px;bottom:86px;z-index:99997;display:none;
+background:#17202ae8;color:#f4f4f4;border:1px solid #758796;border-radius:8px;
+padding:5px 9px;font:11px/1.4 system-ui;pointer-events:none;box-shadow:0 2px 8px #0005}
+</style><div id="nativeGaplessDiag" aria-live="off"></div>
+<script>(function(){let pending=false;async function tick(){if(pending||document.hidden)return;
+pending=true;try{let r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return;
+let s=await r.json(),el=document.getElementById('nativeGaplessDiag');if(!el)return;
+let show=s.audio_output==='android'&&s.mode==='normal'&&s.native_transition_count!==undefined&&s.active;
+el.style.display=show?'block':'none';if(!show)return;
+el.textContent='Gapless test · Prêt : '+Number(s.native_prepare_count||0)+
+' | Natif : '+Number(s.native_transition_count||0)+
+' | Repli : '+Number(s.native_fallback_count||0)+
+' | Échecs : '+Number(s.native_prepare_failures||0);
+}catch(e){}finally{pending=false}}setInterval(tick,600);setTimeout(tick,400)})();</script>"""
+HTML_NAV = HTML_NAV.replace('</body></html>', NATIVE_GAPLESS_DIAG_WIDGET + '</body></html>')
+
 HTML_LOCAL_SOURCES = HTML_LOCAL_SOURCES.replace('</body></html>', SCAN_DIAG_WIDGET + '</body></html>')
 
 
@@ -9118,7 +9152,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             except Exception:tp=position_seconds() if STATE['mode']=='normal' else 0.0;dur=duration_for_ui(gi)
             nr=(gi+1<len(STATE['items'])) and (STATE['mode']=='normal' or next_ready(gi))
             _ls=listening_stats_for_item(it)
-            return self.send_json({'index':gi,'count':len(STATE['items']),'title':it.get('title',''),'artist':it.get('artist',''),'albumartist':(it.get('albumartist','') or it.get('artist','')),'album':(it.get('album','') if STATE.get('album_id')=='__mp3f_playlist__' else (STATE.get('album_title') or it.get('album',''))),'album_id':STATE.get('album_id',''),'playlist_pid':(int(it.get('_playlist_id',0) or 0) if STATE.get('album_id')=='__mp3f_playlist__' else 0),'art':(it.get('art','') if STATE.get('album_id')=='__mp3f_playlist__' else STATE.get('album_art','')),'pos':tp,'duration':dur,'transport':('STOPPED' if STATE.get('stopped') else transport_state()),'mode':STATE['mode'],'next_ready':nr,'active':not STATE.get('stopped',False),'selected_index':STATE.get('selected_index'),'audio_output':STATE.get('audio_output','android'),'renderer_name':('Cet appareil (Android)' if STATE.get('audio_output')=='android' else STATE.get('renderer_name','Aucun Renderer sélectionné')),'play_count':_ls['play_count'],'last_played':_ls['last_played'],'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':max(0,time.time()-STATE.get('gapless_prepare_started',time.time())) if STATE.get('gapless_prepare_state')=='preparing' else 0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),**gapless_stitch_progress(),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),**tech_for_ui(gi)})
+            return self.send_json({'index':gi,'count':len(STATE['items']),'title':it.get('title',''),'artist':it.get('artist',''),'albumartist':(it.get('albumartist','') or it.get('artist','')),'album':(it.get('album','') if STATE.get('album_id')=='__mp3f_playlist__' else (STATE.get('album_title') or it.get('album',''))),'album_id':STATE.get('album_id',''),'playlist_pid':(int(it.get('_playlist_id',0) or 0) if STATE.get('album_id')=='__mp3f_playlist__' else 0),'art':(it.get('art','') if STATE.get('album_id')=='__mp3f_playlist__' else STATE.get('album_art','')),'pos':tp,'duration':dur,'transport':('STOPPED' if STATE.get('stopped') else transport_state()),'mode':STATE['mode'],'next_ready':nr,'active':not STATE.get('stopped',False),'selected_index':STATE.get('selected_index'),'audio_output':STATE.get('audio_output','android'),'renderer_name':('Cet appareil (Android)' if STATE.get('audio_output')=='android' else STATE.get('renderer_name','Aucun Renderer sélectionné')),'play_count':_ls['play_count'],'last_played':_ls['last_played'],'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),'gapless_prepare_seconds':max(0,time.time()-STATE.get('gapless_prepare_started',time.time())) if STATE.get('gapless_prepare_state')=='preparing' else 0,'gapless_prepare_error':STATE.get('gapless_prepare_error',''),**gapless_stitch_progress(),'gapless_cache_ready':bool(STATE.get('gapless_cache_ready')),'gapless_start_cached':bool(STATE.get('gapless_start_cached')),**android_native_gapless_stats(),**tech_for_ui(gi)})
         if p.path=='/album.flac':
             q=urllib.parse.parse_qs(p.query);g=int(q.get('g',[0])[0]);sess=STATE.get('session')
             if not sess or sess.generation!=g:return self.send_error(410)
