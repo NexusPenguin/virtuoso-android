@@ -45,6 +45,8 @@ public final class AndroidAudioBridge {
     private static MediaPlayer player;
     private static MediaPlayer queuedPlayer;
     private static long transitionCount = 0;
+    private static long prepareCount = 0;
+    private static long prepareFailureCount = 0;
 
     private static void onFinished(MediaPlayer finished) {
         synchronized (AndroidAudioBridge.class) {
@@ -114,8 +116,10 @@ public final class AndroidAudioBridge {
             candidate = makePlayer(uri);
             player.setNextMediaPlayer(candidate);
             queuedPlayer = candidate;
+            prepareCount++;
             return true;
         } catch (Exception e) {
+            prepareFailureCount++;
             android.util.Log.w("VirtuosoNativeGapless", "Native MediaPlayer queue unavailable", e);
             if (candidate != null) { try { candidate.release(); } catch (Exception ignored) {} }
             return false;
@@ -182,6 +186,8 @@ public final class AndroidAudioBridge {
             j.put("state", !prepared || completed ? "STOPPED" : playing ? "PLAYING" : "PAUSED_PLAYBACK");
             j.put("completed", completed);
             j.put("transition_count", transitionCount);
+            j.put("prepare_count", prepareCount);
+            j.put("prepare_failure_count", prepareFailureCount);
             j.put("position_ms", prepared && player != null ? player.getCurrentPosition() : 0);
             j.put("duration_ms", prepared && player != null ? player.getDuration() : 0);
             j.put("error", error);
