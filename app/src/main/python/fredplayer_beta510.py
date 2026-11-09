@@ -3465,6 +3465,7 @@ def _usb_engine_snapshot():
             'usb_error':state.get('error',''),'usb_message':state.get('message',''),
             'gapless_prepare_state':STATE.get('gapless_prepare_state','idle'),
             'gapless_prepare_error':STATE.get('gapless_prepare_error',''),
+            'gapless_prepare_seconds':max(0.0,time.time()-STATE.get('gapless_prepare_started',time.time())),
             **gapless_stitch_progress(),
             'gapless_cache_ready':bool(sess.done and not sess.error),
             'gapless_start_cached':STATE.get('gapless_start_cached',False),
