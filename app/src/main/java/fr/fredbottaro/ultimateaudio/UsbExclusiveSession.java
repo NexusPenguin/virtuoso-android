@@ -247,6 +247,10 @@ public final class UsbExclusiveSession {
     private static String testMusicUri(Context context,android.net.Uri uri) {return testMusicUri(context,uri,44100);}
     private static String testMusicUri(Context context,android.net.Uri uri,int rateHz) {return testMusicUri(context,uri,rateHz,false);}
     private static String testMusicUri(Context context,android.net.Uri uri,int rateHz,boolean pcm24) {
+        return testMusicUri(context,uri,rateHz,pcm24,null);
+    }
+    private static String testMusicUri(Context context,android.net.Uri uri,int rateHz,boolean pcm24,
+                                       UsbDlnaFlacCache.Growing growing) {
         UsbInterface streaming = null;
         try {
             if(connection==null || claimedInterface==null || selectedDeviceName==null)
@@ -313,7 +317,13 @@ public final class UsbExclusiveSession {
             try {
                 if(!connection.setInterface(streaming))
                     return new JSONObject().put("ok",false).put("error","cannot_activate_pcm_altsetting").toString();
-                if(flac){ progressive=UsbFlacDecoder.startProgressive(context,chosen,rateHz,pcm24?24:16);pcmFile=progressive.pcm;}
+                if(flac){
+                    libraryQueueMessage=growing!=null?"Décodage Stitch progressif":"Décodage FLAC";
+                    progressive=growing!=null
+                        ? UsbFlacDecoder.startProgressiveGrowing(context,growing.source,growing.completed,rateHz,pcm24?24:16)
+                        : UsbFlacDecoder.startProgressive(context,chosen,rateHz,pcm24?24:16);
+                    pcmFile=progressive.pcm;
+                }
                 else wav=uri==null?UsbMusicFile.readMusicPcm16(context):UsbMusicFile.readMusicPcm16(context,uri,rateHz);
                 if(libraryQueueRunning){
                     while(libraryQueuePaused && !libraryQueueStop && libraryJumpTo<0){
@@ -322,6 +332,7 @@ public final class UsbExclusiveSession {
                     if(libraryQueueStop || libraryJumpTo>=0)
                         return new JSONObject().put("ok",false).put("error","player_skip_or_stop_during_decode").toString();
                 }
+                libraryQueueMessage=growing!=null?"Lecture USB · Stitch progressif":"PLAYING";
                 int[] r=flac ? (pcm24 ? UsbNativePcm.playPcm24File(connection.getFileDescriptor(),endpoint,packet,interval,pcmFile.getAbsolutePath(),rateHz,progressive.totalFrames) : UsbNativePcm.playPcmFile(connection.getFileDescriptor(),endpoint,packet,interval,pcmFile.getAbsolutePath(),rateHz,progressive.totalFrames))
                              : UsbNativePcm.playWavRate(connection.getFileDescriptor(),endpoint,packet,interval,wav,rateHz);
                 if(progressive!=null)progressive.awaitCompletion();
@@ -367,6 +378,7 @@ public final class UsbExclusiveSession {
                 return new JSONObject().put("ok",false).put("error","File de lecture invalide").toString();
             java.util.ArrayList<android.net.Uri> tracks=new java.util.ArrayList<>();
             java.util.ArrayList<String> names=new java.util.ArrayList<>();
+            java.util.ArrayList<Boolean> growingFlags=new java.util.ArrayList<>();
             for(int i=0;i<input.length();i++){
                 JSONObject item=input.getJSONObject(i);
                 String raw=item.optString("uri", "");
@@ -375,6 +387,8 @@ public final class UsbExclusiveSession {
                     return new JSONObject().put("ok",false).put("error","Piste non compatible : FLAC local ou URL HTTP(S) DLNA requis").toString();
                 android.net.Uri uri=android.net.Uri.parse(raw);
                 tracks.add(uri);names.add(title);
+                growingFlags.add(item.optBoolean("progressive_stitch",false) &&
+                                 raw.startsWith("http://127.0.0.1:"));
             }
             // Claim a connected DAC only when the user has explicitly selected
             // Virtuoso. Android's USB permission must already have been granted.
@@ -402,12 +416,21 @@ public final class UsbExclusiveSession {
                         libraryQueueMessage="Préparation du FLAC";libraryRate=0;libraryBits=0;
                         android.net.Uri trackUri=tracks.get(index);
                         java.io.File remoteCopy=null;
+                        UsbDlnaFlacCache.Growing growing=null;
                         try {
                             String scheme=trackUri.getScheme();
                             if("http".equalsIgnoreCase(scheme)||"https".equalsIgnoreCase(scheme)){
                                 libraryQueueMessage="Téléchargement FLAC DLNA";
-                                remoteCopy=UsbDlnaFlacCache.fetch(app,trackUri.toString(),()->libraryQueueStop||libraryJumpTo>=0);
-                                trackUri=android.net.Uri.fromFile(remoteCopy);
+                                if(growingFlags.get(index)){
+                                    libraryQueueMessage="Réception Stitch progressif";
+                                    growing=new UsbDlnaFlacCache.Growing(app,trackUri.toString(),
+                                        ()->libraryQueueStop||libraryJumpTo>=0);
+                                    growing.awaitHeader();
+                                    trackUri=android.net.Uri.fromFile(growing.source);
+                                } else {
+                                    remoteCopy=UsbDlnaFlacCache.fetch(app,trackUri.toString(),()->libraryQueueStop||libraryJumpTo>=0);
+                                    trackUri=android.net.Uri.fromFile(remoteCopy);
+                                }
                             }
                             int[] format=UsbMusicFile.inspectFlac(app,trackUri);
                         libraryRate=format[0];libraryBits=format[1];
@@ -421,8 +444,8 @@ public final class UsbExclusiveSession {
                         if(libraryJumpTo>=0){index=libraryJumpTo;libraryJumpTo=-1;continue;}
                         libraryAccumulatedPauseMs=0;libraryPauseStartMs=0;
                         libraryTrackStartMs=android.os.SystemClock.elapsedRealtime();
-                        libraryQueueMessage="PLAYING";
-                        String raw=testMusicUri(app,trackUri,format[0],format[1]==24);
+                        libraryQueueMessage=growing!=null?"Initialisation DAC · Stitch":"PLAYING";
+                        String raw=testMusicUri(app,trackUri,format[0],format[1]==24,growing);
                         JSONObject result=new JSONObject(raw);
                         if(libraryQueueStop)break;
                         if(libraryJumpTo>=0){index=libraryJumpTo;libraryJumpTo=-1;continue;}
@@ -431,6 +454,7 @@ public final class UsbExclusiveSession {
                         }
                         index++;
                         } finally {
+                            if(growing!=null)growing.close();
                             if(remoteCopy!=null && remoteCopy.exists() && !remoteCopy.delete())
                                 android.util.Log.w("VirtuosoDLNA","Temporaire conservé : "+remoteCopy.getName());
                         }
