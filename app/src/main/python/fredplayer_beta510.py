@@ -5,7 +5,7 @@ from pathlib import Path
 import fredplayer_stitch_engine_v0_3 as stitch
 
 VERSION="Beta5.11"
-ANDROID_BUILD="APK_0.961-3"
+ANDROID_BUILD="APK_0.961-4"
 CA_IP_DEFAULT=""
 SERVER_UUID="4d696e69-8398-5721-0101-0018d56fe425"
 CONTENT_PATH=f"/upnp/dev/{SERVER_UUID}/svc/upnp-org/ContentDirectory/action"
@@ -4530,20 +4530,13 @@ def start_gapless(index,is_navigation=False):
         if sess.error:raise RuntimeError(sess.error)
         if (STATE.get('audio_engine')=='virtuoso'
             and STATE.get('audio_output')=='android'):
-            # 0.958: native USB currently decodes complete files, not a
-            # progressively growing FLAC. Wait for the stitched album,
-            # then give the EXISTING native decoder one loopback HTTP FLAC.
-            # Its PCM path goes directly to USB; no Android audio mixer.
-            with sess.cv:
-                while not sess.done:
-                    check_session(sess)
-                    if prep_token!=STATE.get('gapless_prepare_token',0):raise Cancelled()
-                    sess.cv.wait(.2)
-            check_session(sess)
-            if sess.error:raise RuntimeError(str(sess.error))
-            if prep_token!=STATE.get('gapless_prepare_token',0):raise Cancelled()
-            if sess.path.stat().st_size>2*1024*1024*1024:
-                raise RuntimeError('Gapless USB : FLAC cousu supérieur à 2 Gio')
+            # 0.961-4: USB Stitch experiment. The same growing HTTP FLAC
+            # now feeds a dedicated blocking native decoder; no complete-album
+            # wait and no complete-source copy on the USB Stitch path.
+            # The normal USB file queue remains unchanged.
+            STATE['gapless_prepare_state']='usb_streaming'
+            STATE['usb_stitch_diag_started']=time.monotonic()
+            print('[Gapless USB 0.961-4] Flux progressif prêt : lancement du décodeur')
             bridge=_android_audio_bridge()
             if bridge:bridge.stop()
             native=_usb_engine_class()
@@ -4560,14 +4553,15 @@ def start_gapless(index,is_navigation=False):
             # The native queue has only ONE physical item; its logical
             # tracks are recovered from Stitch's sample-count metadata.
             result=json.loads(str(native.startLibraryQueue(ctx,json.dumps(
-                [{'uri':url,'title':STATE.get('album_title') or 'Virtuoso Stitch'}],
+                [{'uri':url,'title':STATE.get('album_title') or 'Virtuoso Stitch',
+                  'progressive_stitch':True}],
                 ensure_ascii=False),0)))
             if not result.get('ok'):raise RuntimeError(result.get('error') or 'USB Stitch refusé')
             STATE['usb_stitch_start_index']=index
             STATE['normal_index']=index
             STATE['selected_index']=index
             STATE['stopped']=False
-            print('[Gapless USB] FLAC cousu intégral envoyé au moteur USB natif')
+            print('[Gapless USB] FLAC progressif envoyé au moteur USB natif (test 0.961-4)')
         elif STATE.get('audio_output')=='android':
             # Le flux cousu reste servi par le serveur HTTP interne de MPF3.
             # Le lecteur Android doit lire sur loopback, sans solliciter le renderer UPnP.
@@ -8737,6 +8731,25 @@ HTML = HTML.replace('</body></html>', SCAN_DIAG_WIDGET + '</body></html>')
 HTML_NAV = HTML_NAV.replace('</body></html>', SCAN_DIAG_WIDGET + '</body></html>')
 
 # 0.961-2: read-only, compact test badge. No change to playback controls.
+# 0.961-4: read-only USB Stitch state overlay; the USB backend publishes stage names.
+USB_STITCH_DIAG_WIDGET = r"""<style>
+#usbStitchDiag{position:fixed;right:12px;bottom:86px;z-index:99998;display:none;
+background:#17202aee;color:#f4f4f4;border:1px solid #71899a;border-radius:8px;
+padding:6px 10px;font:11px/1.5 system-ui;pointer-events:none;max-width:320px}
+</style><div id="usbStitchDiag"></div>
+<script>(function(){let busy=false;async function poll(){if(busy||document.hidden)return;busy=true;
+try{let r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return;
+let s=await r.json(),el=document.getElementById('usbStitchDiag');if(!el)return;
+let show=s.audio_engine==='virtuoso'&&s.mode==='gapless'&&
+(s.gapless_prepare_state==='preparing'||s.gapless_prepare_state==='usb_streaming'||s.active);
+el.style.display=show?'block':'none';if(!show)return;
+let stage=s.usb_message||s.gapless_prepare_state||'Préparation';
+let age=Number(s.gapless_prepare_seconds||0);
+el.textContent='USB Stitch 0.961-4 · '+stage+(age>0?' · '+age.toFixed(1)+' s':'');
+}catch(e){}finally{busy=false}}setInterval(poll,700);setTimeout(poll,350)})();</script>"""
+HTML = HTML.replace('</body></html>', USB_STITCH_DIAG_WIDGET + '</body></html>')
+HTML_NAV = HTML_NAV.replace('</body></html>', USB_STITCH_DIAG_WIDGET + '</body></html>')
+
 NATIVE_GAPLESS_DIAG_WIDGET = r"""<style>
 #nativeGaplessDiag{position:fixed;right:12px;bottom:86px;z-index:99997;display:none;
 background:#17202ae8;color:#f4f4f4;border:1px solid #758796;border-radius:8px;
