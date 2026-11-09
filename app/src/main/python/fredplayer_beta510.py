@@ -5,7 +5,7 @@ from pathlib import Path
 import fredplayer_stitch_engine_v0_3 as stitch
 
 VERSION="Beta5.11"
-ANDROID_BUILD="APK_0.961-4"
+ANDROID_BUILD="APK_0.962"
 CA_IP_DEFAULT=""
 SERVER_UUID="4d696e69-8398-5721-0101-0018d56fe425"
 CONTENT_PATH=f"/upnp/dev/{SERVER_UUID}/svc/upnp-org/ContentDirectory/action"
@@ -6762,9 +6762,103 @@ body.virt-900.fp-album-view .virt-discography-wall:not([hidden]){
 /* The top-left artist panel must not become a second source selector. */
 body.virt-900.fp-album-view .head-identity #brand{pointer-events:none!important;cursor:default!important}
 body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!important}
+/* Preserve the tablet's Plus wording; use the compact upward symbol on phones. */
+@media (orientation:landscape) and (min-width:700px) and (max-height:600px) {
+ body.virt-900:is(.fp-album-view,.fp-library-navigation) #miniPlus{
+  font-size:0!important;min-width:52px!important;padding:7px 12px!important;
+ }
+ body.virt-900:is(.fp-album-view,.fp-library-navigation) #miniPlus::after{
+  content:"+ ⌃";font-size:18px!important;line-height:1!important;
+ }
+ body.virt-900.fp-album-view .virt-player-actions #qualityAudioButton::after{
+  content:"Rendu"!important;
+ }
+ body.virt-900.fp-album-view .virt-player-actions #castAudioButton::after{
+  content:"Cast"!important;
+ }
+}
+/* 0.962 — Poco X8 Pro Max / compact landscape controller.
+   Only the visual layout changes. Audio and UPnP actions are retained. */
+@media (orientation:landscape) and (min-width:700px) and (max-height:600px) {
+ body.virt-900.fp-album-view .wrap{
+  padding:78px 12px 8px!important;max-width:none!important;width:100%!important;
+  height:calc(100dvh - 72px)!important;display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+ }
+ body.virt-900.fp-album-view.virt-unified-plus-open .wrap{padding-top:150px!important}
+ body.virt-900.fp-album-view.virt-mini-plus-open .wrap{height:calc(100dvh - 144px)!important}
+ body.virt-900.fp-album-view .head,
+ body.virt-900.fp-album-view.player-scroll-compact .head{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:12px!important;height:40px!important;flex:0 0 40px!important;
+  min-height:40px!important;margin:0 0 12px!important;
+ }
+ body.virt-900.fp-album-view .head-identity,
+ body.virt-900.fp-album-view .head-album{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;padding:3px 12px!important;
+  min-width:0!important;min-height:0!important;height:40px!important;box-sizing:border-box!important;
+  overflow:hidden!important;border-radius:11px!important;
+  white-space:nowrap!important;text-overflow:ellipsis!important;
+ }
+ body.virt-900.fp-album-view .head-identity::before,
+ body.virt-900.fp-album-view .head-album::before{display:none!important;content:none!important}
+ body.virt-900.fp-album-view .head-identity .brand{display:none!important}
+ body.virt-900.fp-album-view .head-identity .crumb{
+  display:block!important;min-width:0!important;max-width:100%!important;
+  font-size:clamp(13px,1.45vw,18px)!important;line-height:1.2!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ body.virt-900.fp-album-view .head-album{
+  font-size:clamp(13px,1.45vw,18px)!important;line-height:1.2!important;
+ }
+ body.virt-900.fp-album-view .player-layout{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:12px!important;min-height:0!important;flex:1 1 auto!important;
+ }
+ body.virt-900.fp-album-view .player-layout>.left,
+ body.virt-900.fp-album-view .player-layout>.side{
+  padding:7px 10px!important;border-radius:12px!important;min-height:0!important;
+ }
+ body.virt-900.fp-album-view .mode-row{margin-bottom:3px!important}
+ body.virt-900.fp-album-view .cover-nav-row #playerVisualShell:not(.vu-on):not([hidden]){
+  width:min(100%,calc(100dvh - 245px))!important;
+  height:min(100%,calc(100dvh - 245px))!important;
+ }
+ /* Both existing meters occupy equal halves of the entire two-panel area. */
+ body.virt-900.fp-album-view.virt-vu-mode .player-layout>.left{
+  grid-column:1 / -1!important;
+ }
+ body.virt-900.fp-album-view.virt-vu-mode .player-layout>.side{display:none!important}
+ body.virt-900.fp-album-view.virt-vu-mode .mode-row{display:none!important}
+ body.virt-900.fp-album-view.virt-vu-mode .cover-nav-row{width:100%!important;height:100%!important}
+ body.virt-900.fp-album-view.virt-vu-mode #playerVisualShell.vu-on:not([hidden]){
+  width:100%!important;height:100%!important;max-height:100%!important;
+  flex:1 1 auto!important;margin:0!important;
+ }
+ body.virt-900.fp-album-view.virt-vu-mode #playerVisualShell.vu-on .vu-view{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;gap:12px!important;
+  padding:6px!important;align-items:stretch!important;
+ }
+ body.virt-900.fp-album-view.virt-vu-mode #playerVisualShell.vu-on .vu-meter{
+  min-width:0!important;min-height:0!important;
+ }
+ body.virt-900.fp-album-view.virt-vu-mode #playerVisualShell.vu-on .vu-tech{display:none!important}
+ body.virt-900.fp-album-view .mini-plus-panel{gap:7px!important}
+ body.virt-900.fp-album-view .mini-plus-panel #virtPlaybackModeSwitch,
+ body.virt-900.fp-album-view .mini-plus-panel .virt-player-actions button{
+  border-radius:999px!important;padding:7px 11px!important;
+  min-width:0!important;min-height:36px!important;white-space:nowrap!important;
+ }
+ body.virt-900.fp-album-view .mini-plus-panel #virtPlayerActions{gap:8px!important}
+ body.virt-900.fp-album-view .mini-plus-panel .virt-player-tech{
+  margin-left:auto!important;justify-content:flex-end!important;font-size:.7rem!important;
+ }
+}
 </style></head><body><div class="wrap">
 <nav id="virtUnifiedNav" class="virt-unified-nav virt-910 virt-source-control" aria-label="Barre Virtuoso commune"><button type="button" id="virtUnifiedSourceButton" class="virt-unified-brand source-title" aria-label="Choisir une bibliothèque" aria-haspopup="true" aria-controls="virtUnifiedSourceMenu" aria-expanded="false" onclick="toggleQuickSources(event)"><span class="virt-unified-logo" aria-hidden="true"><svg viewBox="0 0 48 42" width="43" height="37" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10Q10 28 16 36Q21 17 29 12Q33 9 45 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12Q31 6 37 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg></span><span class="virt-unified-word">Virtuoso</span><span class="virt-unified-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedSourceMenu" class="quick-source-menu" role="group" aria-label="Bibliothèques musicales"></div><span class="virt-nav-separator" aria-hidden="true"></span><div class="virt-nav-pill" role="group" aria-label="Artistes ou Albums"><span class="virt-pill-glider" aria-hidden="true"></span><div class="virt-artist-control"><button type="button" class="virt-artist-button virt-selected" aria-pressed="true" aria-label="Artistes : un deuxième appui ouvre le classement" aria-haspopup="true" aria-expanded="false" aria-controls="virtUnifiedArtistMenu" data-virt-target="artists" onclick="virtArtistPress(event)">Artistes ▾</button><div id="virtUnifiedArtistMenu" class="virt-artist-menu" role="group" aria-label="Mode de classement des artistes"><button type="button" data-group="artist" onclick="chooseArtistGrouping('artist')">Artistes</button><button type="button" data-group="albumartist" onclick="chooseArtistGrouping('albumartist')">Artistes de l’album</button></div></div><button type="button" class="virt-albums-button" aria-pressed="false" data-virt-target="albums" onclick="virtUnifiedNavigateAlbums()">Albums</button></div><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-settings" aria-label="Réglages" title="Réglages" onclick="window.location.href='/settings'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21h-4v-.04A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H3v-4h.04A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88L4.2 7.06 7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.04V3h4v.04A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 20.96 10H21v4h-.04A1.7 1.7 0 0 0 19.4 15Z"/></svg></button><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-search" aria-label="Rechercher" title="Recherche" onclick="virtOpenSearch()"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg></button><div id="virtUnifiedVolume" class="virt-unified-volume" aria-label="Volume de lecture"><div id="mpf3-volume" class="mpf3-volume"><span id="mpf3-vol-icon" aria-hidden="true">◖</span><input id="mpf3-volume-range" type="range" min="0" max="100" value="0" oninput="previewMpf3Volume(this.value)" onchange="commitMpf3Volume(this.value)" aria-label="Volume audio"><span id="mpf3-volume-value">—</span></div></div><div class="virt-unified-sort" role="group" aria-label="Trier les pochettes"><button type="button" class="virt-unified-sort-reverse" onclick="virtReverseSort()" title="Inverser le sens de tri" aria-label="Inverser le sens de tri">↕</button><span class="virt-unified-sort-label">Trier</span><button type="button" class="virt-unified-sort-mode" onclick="virtCycleUnifiedSort()" aria-label="Choisir le classement">Alpha</button></div><span class="virt-nav-separator virt-unified-sort-divider" aria-hidden="true"></span><div class="virt-unified-aspect"><button type="button" class="virt-unified-aspect-trigger" aria-label="Aspect des pochettes" aria-expanded="false" aria-controls="virtUnifiedAspectPanel" onclick="virtToggleVisual()">Aspect ▾</button><div id="virtUnifiedAspectPanel" class="virt-visual-pop virt-unified-aspect-panel" hidden><div class="virt-visual-size"><label for="virtUnifiedCoverRange">Taille des pochettes</label><input id="virtUnifiedCoverRange" type="range" min="90" max="250" step="5" value="150" oninput="virtSetCoverSize(this.value)"></div><div class="virt-visual-ratio"><label for="virtUnifiedRatioRange">Apparence des pochettes</label><input id="virtUnifiedRatioRange" type="range" min="100" max="128" step="1" value="107" oninput="virtSetCoverRatio(this.value)"></div></div></div><button type="button" id="virtDiscographyButton" class="virt-discography-button" onclick="virtToggleDiscography()" aria-pressed="false" title="Afficher la discographie de cet artiste">Discographie</button><span class="virt-nav-separator virt-discography-divider" aria-hidden="true"></span><button type="button" id="virtUnifiedLyrics" class="virt-unified-lyrics" onclick="virtToggleUnifiedLyrics()" disabled title="Vérification des paroles…">Paroles</button><span class="virt-nav-separator virt-unified-lyrics-divider" aria-hidden="true"></span><span class="virt-nav-separator virt-unified-plus-divider" aria-hidden="true"></span><button type="button" class="virt-unified-plus" aria-label="Afficher les informations complémentaires" title="Plus" aria-expanded="false" aria-controls="virtUnifiedExtraRow" onclick="virtToggleUnifiedPlus()">Plus <span class="virt-unified-plus-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedExtraRow" class="virt-unified-extra-row" hidden><div id="virtPlayerContextNav" class="virt-player-context-nav" aria-label="Navigation de la lecture"><button type="button" onclick="showSide('playlist')">File d’attente</button><button type="button" onclick="openPlaylist()">Playlists</button><button type="button" onclick="filtersSoon()">Filtres</button></div><div id="virtDiscographyTools" class="virt-discography-tools" hidden><div class="virt-discography-aspect"><button type="button" onclick="virtDiscographyToggleAspect()" aria-expanded="false" id="virtDiscographyAspectButton">Aspect ▾</button><div id="virtDiscographyAspectMenu" class="virt-discography-aspect-menu" hidden><label>Taille <input type="range" min="70" max="185" step="5" oninput="virtDiscographySetSize(this.value)" id="virtDiscographySize"></label><label>Proportions <input type="range" min="100" max="128" step="1" oninput="virtDiscographySetRatio(this.value)" id="virtDiscographyRatio"></label></div></div><button type="button" id="virtDiscographySortButton" onclick="virtDiscographyToggleSort()">Trier : Chrono ▾</button></div><div id="virtPlayerActions" class="virt-player-actions" aria-label="Commandes audio"></div><div class="virt-player-tech" aria-label="Informations techniques de lecture"><span><b>Format</b><span id="virtPlusCodec">—</span></span><span><b>Bitrate</b><span id="virtPlusBitrate">—</span></span><span><b>Échantillon</b><span id="virtPlusSample">—</span></span><span><b>Débit</b><span id="virtPlusBits">—</span></span></div><button type="button" class="virt-unified-genres" onclick="virtGoGenres()" title="Afficher les genres musicaux">Genres ▾</button><div class="virt-unified-library-stats" aria-label="Informations sur la bibliothèque"><strong>Bibliothèque</strong><span>Artistes <b id="virtUnifiedStatArtists">—</b></span><span>Albums <b id="virtUnifiedStatAlbums">—</b></span><span>Titres <b id="virtUnifiedStatTracks">—</b></span><span>Durée <b id="virtUnifiedStatDuration">—</b></span></div></div></nav>
-<div class="head"><div class="head-identity"><button id="brand" class="brand source-title" type="button" aria-label="Choisir une source musicale" aria-haspopup="true" aria-expanded="false" aria-controls="quickSourceMenu" onclick="toggleQuickSources(event)">Virtuoso ▾</button><div id="quickSourceMenu" class="quick-source-menu" role="group" aria-label="Sources musicales"></div><div class="version">(Beta5.11 · APK_0.961-4)</div><div id="crumb" class="crumb">Artistes</div></div><div id="headAlbum" class="head-album"></div>
+<div class="head"><div class="head-identity"><button id="brand" class="brand source-title" type="button" aria-label="Choisir une source musicale" aria-haspopup="true" aria-expanded="false" aria-controls="quickSourceMenu" onclick="toggleQuickSources(event)">Virtuoso ▾</button><div id="quickSourceMenu" class="quick-source-menu" role="group" aria-label="Sources musicales"></div><div class="version">(Beta5.11 · APK_0.962)</div><div id="crumb" class="crumb">Artistes</div></div><div id="headAlbum" class="head-album"></div>
 <div class="top-center"><button id="artistViewToggle" class="navbtn artist-view-toggle" onclick="toggleArtistView()" title="Mode Mur" aria-label="Changer l’affichage des artistes">▦</button><button id="albumViewToggle" class="navbtn artist-view-toggle" onclick="toggleAlbumView()" title="Mode Liste" aria-label="Changer l’affichage des albums" style="display:none">☰</button><button class="navbtn on" data-nav="artists" id="artistGroupingNav" onclick="artists()">Artistes</button><button class="navbtn" data-nav="albums" onclick="contextualAlbums()">Albums</button><button class="navbtn" data-nav="playlist" onclick="openPlaylist()">Playlist</button><button class="navbtn" data-nav="filters" onclick="window.location.href='/filters'">Filtres</button><button id="filterQuickToggle" class="filter-state-capsule" onclick="toggleFiltersView(event)" title="Défiltrer" aria-label="Défiltrer"><svg class="funnel-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5.2l-4 2V13L3 5z" fill="currentColor"/><line class="filter-slash" x1="4" y1="3" x2="20" y2="21" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button></div>
 <div class="top-right"><div class="settings-wrap"><button class="btn header-gear" onclick="window.location.href='/settings'" title="Réglages">⚙</button><div id="settingsMenu" class="settings-menu"><div class="settings-title">Bibliothèque</div><div class="settings-library">CA1000T</div><div class="settings-title">Réglages</div><button id="artistGroupingChoice" onclick="toggleArtistGrouping()">Tu préfères voir tes artistes directement ? Clique ici…</button><button onclick="refreshLibrary()">Sésame, rafraîchis-toi !</button><button onclick="window.location.href='/upnp'">Sources et sorties audio</button><div class="settings-title">Apparence</div><button onclick="window.location.href='/appearance'">Couleurs et apparence</button><button onclick="showVersion();settingsMenu.classList.remove('show')">Version de FredPlayer</button></div></div></div></div>
 <div id="content"><div class="cs fp-library-wait fp-first-scan"><span class="spin"></span><div class="scan-panel"><div class="scan-title">Je découvre ta bibliothèque…</div><div class="scan-sub">Première indexation en cours. Merci pour ta patience : MP3F prépare les artistes, albums et pochettes pour les prochains démarrages.</div><div id="scanCounter" class="scan-counter">Préparation du scan…</div></div></div></div><div id="bottomnav" class="bottom-nav"></div></div>
@@ -6772,15 +6866,19 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
 <div id="miniplayer" class="miniplayer" title="Cliquer sur le bandeau pour se déplacer dans la piste" onclick="seekFromMiniPlayer(event)"><div id="miniProgress" class="mini-progress"></div><div class="mini-seekzone" title="Cliquer ici pour se déplacer dans la piste"></div><div class="minileft" title="Revenir à la lecture en cours" onclick="event.stopPropagation();miniBarClick()"><img id="miniart" class="miniart"><div class="minitext"><div id="minititle" class="minititle">—</div><div id="minisub" class="minisub">—</div></div></div><div class="minicontrols"><button class="minibtn" onclick="event.stopPropagation();prev()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9v14" stroke-width="2.7"/><path d="M23 9.5 12 16 23 22.5Z" fill="currentColor" stroke="none"/></svg></button><button id="minipp" class="minibtn main" onclick="event.stopPropagation();miniPlayPause()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8.5 24 16 12 23.5Z" fill="currentColor" stroke="none"/></svg></button><button class="minibtn" onclick="event.stopPropagation();stopit()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="9.5" y="9.5" width="13" height="13" rx=".8" fill="currentColor" stroke="none"/></svg></button><button class="minibtn" onclick="event.stopPropagation();nextTrack()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M23 9v14" stroke-width="2.7"/><path d="M9 9.5 20 16 9 22.5Z" fill="currentColor" stroke="none"/></svg></button></div><button type="button" class="mini-plus" id="miniPlus" aria-expanded="false" aria-controls="miniPlusPanel" onclick="event.stopPropagation();virtToggleMiniPlus()">Plus ↑</button><div class="mini-times-right"><div class="mini-time-total"><span id="miniDuration">0:00</span></div><div class="mini-time-detail"><span id="miniElapsed">−0:00</span><span class="mini-time-sep"> / </span><span id="miniRemaining">0:00</span></div></div></div><div id="miniPlusPanel" class="mini-plus-panel" hidden><button id="virtPlaybackModeSwitch" type="button" onclick="setPlaybackModeOnly((albumInfo&&albumInfo.mode)==='gapless'?'normal':'gapless')">Gapless</button><span class="virt-nav-separator" aria-hidden="true"></span></div><dialog id="virtSearchDialog" class="virt-search-dialog"><form onsubmit="return virtCommitSearch(event)"><strong id="virtSearchTitle">Rechercher dans la vue</strong><input id="virtSearchInput" placeholder="Artiste ou album…" autocomplete="off" aria-label="Rechercher"><button type="button" onclick="document.getElementById('virtSearchDialog').close()">Fermer</button></form></dialog><div id="toast" class="toast"></div><script>
 // 0.951 — A single inactivity timeout for both 72px contextual rows.
 const virtContextDelay=8000;
+const virtContextUpperDelay=5000;
+const virtSmallLandscape=()=>window.matchMedia('(orientation:landscape) and (min-width:700px) and (max-height:600px)').matches;
 let virtContextTimer=null,virtContextPointerDown=false;
 function virtContextOpen(){
- return document.body.classList.contains('fp-album-view')&&
+ return (document.body.classList.contains('fp-album-view')||
+  (virtSmallLandscape()&&document.body.classList.contains('fp-library-navigation')))&&
   (document.body.classList.contains('virt-unified-plus-open')||
    document.body.classList.contains('virt-mini-plus-open'));
 }
 function virtContextClose(){
  clearTimeout(virtContextTimer);virtContextTimer=null;
- if(!document.body.classList.contains('fp-album-view'))return;
+ if(!document.body.classList.contains('fp-album-view')&&
+    !(virtSmallLandscape()&&document.body.classList.contains('fp-library-navigation')))return;
  const upper=document.getElementById('virtUnifiedExtraRow'),upBtn=document.querySelector('.virt-unified-plus');
  const lower=document.getElementById('miniPlusPanel'),downBtn=document.getElementById('miniPlus');
  if(upper)upper.hidden=true;if(upBtn)upBtn.setAttribute('aria-expanded','false');
@@ -6793,7 +6891,8 @@ function virtContextClose(){
 function virtContextReset(){
  clearTimeout(virtContextTimer);virtContextTimer=null;
  if(!virtContextOpen()||virtContextPointerDown)return;
- virtContextTimer=setTimeout(()=>{if(!virtContextPointerDown)virtContextClose()},virtContextDelay);
+ virtContextTimer=setTimeout(()=>{if(!virtContextPointerDown)virtContextClose()},
+  document.body.classList.contains('virt-unified-plus-open')?virtContextUpperDelay:virtContextDelay);
 }
 function virtContextEvent(e){
  if(!virtContextOpen())return;
@@ -6818,7 +6917,7 @@ function virtToggleMiniPlus(){
  const btn=document.getElementById('miniPlus'),panel=document.getElementById('miniPlusPanel');
  if(!btn||!panel)return;
  const opening=panel.hidden;
- if(opening&&document.body.classList.contains('fp-album-view')){
+ if(opening){
   const topRow=document.getElementById('virtUnifiedExtraRow');
   const topBtn=document.querySelector('.virt-unified-plus');
   if(topRow)topRow.hidden=true;
@@ -6831,7 +6930,7 @@ function virtToggleMiniPlus(){
  virtContextReset();
 }
 function fpIcon(name){const a={play:'<path d="M12 8.5 24 16 12 23.5Z" fill="currentColor" stroke="none"/>',pause:'<rect x="9.5" y="9.5" width="4.6" height="13" rx=".7" fill="currentColor" stroke="none"/><rect x="17.9" y="9.5" width="4.6" height="13" rx=".7" fill="currentColor" stroke="none"/>',prev:'<path d="M9 9v14" stroke-width="2.7"/><path d="M23 9.5 12 16 23 22.5Z" fill="currentColor" stroke="none"/>',next:'<path d="M23 9v14" stroke-width="2.7"/><path d="M9 9.5 20 16 9 22.5Z" fill="currentColor" stroke="none"/>',stop:'<rect x="9.5" y="9.5" width="13" height="13" rx=".8" fill="currentColor" stroke="none"/>',image:'<rect x="4" y="4" width="24" height="24" rx="3"/><circle cx="11" cy="11" r="2"/><path d="m5 23 7-7 5 5 4-4 7 7"/>',meter:'<path d="M5 23a11 11 0 0 1 22 0M16 23l7-12"/><circle cx="16" cy="23" r="1"/>',meterOff:'<path d="M5 23a11 11 0 0 1 22 0M16 23l7-12"/><circle cx="16" cy="23" r="1"/><path d="M4 28 28 4"/>',info:'<circle cx="16" cy="16" r="12"/><path d="M16 14v9M16 9v1"/>',tags:'<path d="M5 5h14l9 9-14 14-9-9z"/><circle cx="12" cy="12" r="2"/>'};return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="transport-icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(a[name]||'')+'</svg>'}
-const FP_VERSION='Beta5.11 · APK_0.961-4';
+const FP_VERSION='Beta5.11 · APK_0.962';
 // UI-only controls: no reindex, no changes to the audio engines.
 const virtCoverStorageKey='virtuoso900.cover-size.';
 function virtCoverView(){return view==='artists'?'artists':(view==='albums'?'artist-albums':'all-albums')}
@@ -6913,7 +7012,7 @@ function virtToggleUnifiedPlus(){
  const btn=document.querySelector('.virt-unified-plus');
  if(!row||!btn)return;
  const expanded=btn.getAttribute('aria-expanded')!=='true';
- if(expanded&&document.body.classList.contains('fp-album-view')){
+ if(expanded){
   const bottomPanel=document.getElementById('miniPlusPanel');
   const bottomBtn=document.getElementById('miniPlus');
   if(bottomPanel)bottomPanel.hidden=true;
