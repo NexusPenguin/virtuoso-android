@@ -6,6 +6,10 @@ public final class UsbNativePcm {
     private UsbNativePcm() {}
     private static native long[] flacInfoNative(String inputPath);
     public static long[] flacInfo(String path){return LOADED ? flacInfoNative(path) : null;}
+    private static native int[] decodeFlacGrowingNative(String inputPath,String outputPath,String completionMarker,int expectedRate,int bits);
+    public static int[] decodeFlacGrowing(String input,String output,String marker,int rate,int bits){
+        return LOADED ? decodeFlacGrowingNative(input,output,marker,rate,bits) : null;
+    }
     private static native int[] decodeFlac24Native(String inputPath, String outputPath, int expectedRate);
     private static native int[] decodeFlac16Native(String inputPath, String outputPath, int expectedRate);
     public static int[] decodeFlac16(String inputPath, String outputPath, int expectedRate) {
