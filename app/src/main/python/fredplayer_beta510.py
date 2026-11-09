@@ -6803,12 +6803,15 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
  }
  body.virt-900.fp-album-view .head-identity::before,
  body.virt-900.fp-album-view .head-album::before{display:none!important;content:none!important}
- body.virt-900.fp-album-view .head-identity .brand{display:none!important}
- body.virt-900.fp-album-view .head-identity .crumb{
+ /* The artist name is stored in #brand; #crumb is deliberately empty in Lecture. */
+ body.virt-900.fp-album-view .head-identity #brand{
   display:block!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;padding:0!important;background:none!important;border:0!important;
   font-size:clamp(13px,1.45vw,18px)!important;line-height:1.2!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  font-weight:650!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;text-align:center!important;
  }
+ body.virt-900.fp-album-view .head-identity .crumb{display:none!important}
  body.virt-900.fp-album-view .head-album{
   font-size:clamp(13px,1.45vw,18px)!important;line-height:1.2!important;
  }
