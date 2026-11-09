@@ -63,20 +63,19 @@ public final class MainActivity extends Activity {
         startMp3f();
     }
 
-    /** 0.961: immersive only in landscape; portrait remains unchanged for later design. */
+    /** 0.964: immersive UI in both orientations, preserving safe camera cutouts. */
     private void applyVirtuosoImmersiveMode() {
         boolean landscape = getResources().getConfiguration().orientation
                 == Configuration.ORIENTATION_LANDSCAPE;
         View decor = getWindow().getDecorView();
         // Immersive mode must expose the actual screen, not merely hide the bars.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getWindow().setDecorFitsSystemWindows(!landscape);
+            getWindow().setDecorFitsSystemWindows(false);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             android.view.WindowManager.LayoutParams attrs = getWindow().getAttributes();
-            attrs.layoutInDisplayCutoutMode = landscape
-                    ? android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-                    : android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+            attrs.layoutInDisplayCutoutMode =
+                    android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(attrs);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -84,21 +83,16 @@ public final class MainActivity extends Activity {
             if (controller != null) {
                 controller.setSystemBarsBehavior(
                         WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                if (landscape) {
-                    controller.hide(WindowInsets.Type.statusBars()
-                            | WindowInsets.Type.navigationBars());
-                } else {
-                    controller.show(WindowInsets.Type.statusBars()
-                            | WindowInsets.Type.navigationBars());
-                }
+                controller.hide(WindowInsets.Type.statusBars()
+                        | WindowInsets.Type.navigationBars());
             }
         } else {
             int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
-            if (landscape) {
-                flags |= View.SYSTEM_UI_FLAG_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-            }
+            flags |= View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
             decor.setSystemUiVisibility(flags);
         }
     }
@@ -286,23 +280,28 @@ public final class MainActivity extends Activity {
 
             final boolean immersiveLandscape = getResources().getConfiguration().orientation
                     == Configuration.ORIENTATION_LANDSCAPE;
-            if (immersiveLandscape) {
+            // In portrait too, hidden Android bars must not reserve screen space.
+            // Physical camera cutouts remain protected.
+            {
                 // Never reserve space for hidden system bars. Only protect a
                 // real camera cutout at the left or right edge of the device.
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
                         && insets.getDisplayCutout() != null) {
                     safeLeft = insets.getDisplayCutout().getSafeInsetLeft();
                     safeRight = insets.getDisplayCutout().getSafeInsetRight();
+                    if (!immersiveLandscape) {
+                        safeTop = insets.getDisplayCutout().getSafeInsetTop();
+                    }
                 } else {
                     safeLeft = 0;
                     safeRight = 0;
                 }
-                safeTop = 0;
+                if (immersiveLandscape) safeTop = 0;
                 safeBottom = 0;
             }
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) content.getLayoutParams();
             lp.setMargins(safeLeft, safeTop, safeRight,
-                    immersiveLandscape ? 0 : safeBottom + dp(2));
+                    0);
             content.setLayoutParams(lp);
             return insets;
         });
