@@ -11,6 +11,64 @@ final class UsbDlnaFlacCache {
     interface Cancel { boolean requested(); }
     private static final long LIMIT_BYTES=2L*1024*1024*1024;
     private UsbDlnaFlacCache() {}
+
+    /** USB Stitch only: producer downloads into a growing private FLAC.
+        The marker is created even after error, so a blocked decoder exits. */
+    static final class Growing implements AutoCloseable {
+        final File source, completed;
+        final Thread producer;
+        volatile IOException error;
+        volatile boolean cancelled;
+        volatile long bytes;
+        Growing(Context context,String url,Cancel external) throws IOException {
+            source=File.createTempFile("virtuoso-stitch-growing-", ".flac",context.getCacheDir());
+            completed=new File(source.getAbsolutePath()+".complete");
+            producer=new Thread(()->{
+                HttpURLConnection conn=null;
+                try {
+                    conn=(HttpURLConnection)new URL(url).openConnection();
+                    conn.setConnectTimeout(8000);conn.setReadTimeout(15000);
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setRequestProperty("Accept-Encoding","identity");
+                    if(conn.getResponseCode()!=200)throw new IOException("Stitch HTTP "+conn.getResponseCode());
+                    long advertised=conn.getContentLengthLong();
+                    if(advertised>LIMIT_BYTES)throw new IOException("Stitch USB >2 Gio (limite provisoire)");
+                    try(InputStream in=new BufferedInputStream(conn.getInputStream());
+                        FileOutputStream out=new FileOutputStream(source)){
+                        byte[] buffer=new byte[65536];int n;
+                        while((n=in.read(buffer))!=-1){
+                            if(cancelled||external.requested())throw new IOException("Stitch USB annulé");
+                            if(n==0)continue;
+                            bytes+=n;
+                            if(bytes>LIMIT_BYTES)throw new IOException("Stitch USB >2 Gio (limite provisoire)");
+                            out.write(buffer,0,n);out.flush();
+                        }
+                    }
+                    if(bytes<42)throw new IOException("Stitch USB tronqué");
+                    if(advertised>=0&&bytes!=advertised)throw new IOException("Stitch USB incomplet");
+                } catch(Exception e) {
+                    error=e instanceof IOException?(IOException)e:new IOException(e);
+                } finally {
+                    if(conn!=null)conn.disconnect();
+                    try {completed.createNewFile();}catch(IOException e){if(error==null)error=e;}
+                }
+            },"Virtuoso-Stitch-Growing-Download");
+            producer.setDaemon(true);producer.start();
+        }
+        void awaitHeader() throws IOException {
+            long until=System.currentTimeMillis()+30000;
+            while(source.length()<1024*1024&&producer.isAlive()&&System.currentTimeMillis()<until){
+                try{Thread.sleep(20);}catch(InterruptedException e){Thread.currentThread().interrupt();throw new IOException(e);}
+            }
+            if(error!=null)throw error;
+            if(source.length()<42)throw new IOException("En-tête Stitch indisponible");
+        }
+        @Override public void close(){
+            cancelled=true;
+            try{producer.join(20000);}catch(InterruptedException e){Thread.currentThread().interrupt();}
+            if(!producer.isAlive()){source.delete();completed.delete();}
+        }
+    }
     static File fetch(Context context,String url,Cancel cancel) throws IOException {
         URL address=new URL(url);
         String scheme=address.getProtocol();
