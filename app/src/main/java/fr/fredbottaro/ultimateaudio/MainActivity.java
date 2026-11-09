@@ -68,6 +68,17 @@ public final class MainActivity extends Activity {
         boolean landscape = getResources().getConfiguration().orientation
                 == Configuration.ORIENTATION_LANDSCAPE;
         View decor = getWindow().getDecorView();
+        // Immersive mode must expose the actual screen, not merely hide the bars.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(!landscape);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            android.view.WindowManager.LayoutParams attrs = getWindow().getAttributes();
+            attrs.layoutInDisplayCutoutMode = landscape
+                    ? android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    : android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+            getWindow().setAttributes(attrs);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller != null) {
@@ -273,14 +284,25 @@ public final class MainActivity extends Activity {
                 }
             }
 
+            final boolean immersiveLandscape = getResources().getConfiguration().orientation
+                    == Configuration.ORIENTATION_LANDSCAPE;
+            if (immersiveLandscape) {
+                // Never reserve space for hidden system bars. Only protect a
+                // real camera cutout at the left or right edge of the device.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                        && insets.getDisplayCutout() != null) {
+                    safeLeft = insets.getDisplayCutout().getSafeInsetLeft();
+                    safeRight = insets.getDisplayCutout().getSafeInsetRight();
+                } else {
+                    safeLeft = 0;
+                    safeRight = 0;
+                }
+                safeTop = 0;
+                safeBottom = 0;
+            }
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) content.getLayoutParams();
-            // A tiny extra top/bottom breathing room avoids controls visually
-            // touching the system bars even on devices reporting tight insets.
-            lp.setMargins(
-                    safeLeft,
-                    safeTop,
-                    safeRight,
-                    safeBottom + dp(2));
+            lp.setMargins(safeLeft, safeTop, safeRight,
+                    immersiveLandscape ? 0 : safeBottom + dp(2));
             content.setLayoutParams(lp);
             return insets;
         });
