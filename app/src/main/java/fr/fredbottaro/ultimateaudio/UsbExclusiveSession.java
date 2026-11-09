@@ -336,6 +336,8 @@ public final class UsbExclusiveSession {
                 int[] r=flac ? (pcm24 ? UsbNativePcm.playPcm24File(connection.getFileDescriptor(),endpoint,packet,interval,pcmFile.getAbsolutePath(),rateHz,progressive.totalFrames) : UsbNativePcm.playPcmFile(connection.getFileDescriptor(),endpoint,packet,interval,pcmFile.getAbsolutePath(),rateHz,progressive.totalFrames))
                              : UsbNativePcm.playWavRate(connection.getFileDescriptor(),endpoint,packet,interval,wav,rateHz);
                 if(progressive!=null)progressive.awaitCompletion();
+                if(growing!=null && growing.error!=null)
+                    throw new java.io.IOException("Source Stitch incomplète",growing.error);
                 boolean complete=r!=null && r.length==8 && r[3]==0 && r[4]==0 && (r[7]&2)!=0;
                 JSONObject result=reply(complete,"Lecture musicale USB native : résultat transport, audibilité à confirmer");
                 result.put("stream_interface",streaming.getId());result.put("alternate_setting",streaming.getAlternateSetting());
