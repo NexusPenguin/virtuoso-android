@@ -222,6 +222,18 @@ final class UsbFlacDecoder {
         final Thread producer;
         volatile int[] result;
         volatile Throwable error;
+        ProgressivePcm(File source,File pcm,long totalFrames,int bits,int rate,File completed){
+            this.source=source;this.pcm=pcm;this.totalFrames=totalFrames;
+            producer=new Thread(()->{
+                try {
+                    result=UsbNativePcm.decodeFlacGrowing(source.getAbsolutePath(),pcm.getAbsolutePath(),
+                        completed.getAbsolutePath(),rate,bits);
+                    if(result==null||result.length<1||result[0]!=1)
+                        error=new IOException("Décodage Stitch progressif échoué : "+java.util.Arrays.toString(result));
+                }catch(Throwable t){error=t;}
+            },"Virtuoso-Stitch-Decoder-0.961-4");
+            producer.setDaemon(true);producer.start();
+        }
         ProgressivePcm(File source,File pcm,long totalFrames,int bits,int rate){
             this.source=source;this.pcm=pcm;this.totalFrames=totalFrames;
             producer=new Thread(()->{
@@ -253,6 +265,18 @@ final class UsbFlacDecoder {
             if(!producer.isAlive()){source.delete();pcm.delete();}
             else android.util.Log.e("VirtuosoFLAC","Producteur toujours actif ; fichiers conservés pour éviter une suppression dangereuse");
         }
+    }
+    static ProgressivePcm startProgressiveGrowing(Context context,File source,File completed,
+                                                       int expectedRate,int bits) throws Exception {
+        long[] info=UsbNativePcm.flacInfo(source.getAbsolutePath());
+        if(info==null||info.length!=4||info[0]!=expectedRate||info[1]!=bits||
+           info[2]!=2||info[3]<=0)
+            throw new IOException("STREAMINFO Stitch incomplet ou format inattendu");
+        File pcm=File.createTempFile("virtuoso-stitch-pcm-", ".raw",context.getCacheDir());
+        ProgressivePcm progress=new ProgressivePcm(source,pcm,info[3],bits,expectedRate,completed);
+        try{progress.awaitPrebuffer(expectedRate,bits);}
+        catch(Exception e){progress.close();throw e;}
+        return progress;
     }
     static ProgressivePcm startProgressive(Context context, Uri uri, int expectedRate, int bits) throws Exception {
         File source=File.createTempFile("virtuoso-flac-progressive-",".flac",context.getCacheDir());
