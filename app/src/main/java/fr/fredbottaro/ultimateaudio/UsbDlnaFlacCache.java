@@ -32,7 +32,7 @@ final class UsbDlnaFlacCache {
                     conn.setRequestProperty("Accept-Encoding","identity");
                     if(conn.getResponseCode()!=200)throw new IOException("Stitch HTTP "+conn.getResponseCode());
                     long advertised=conn.getContentLengthLong();
-                    if(advertised>LIMIT_BYTES)throw new IOException("Stitch USB >2 Gio (limite provisoire)");
+                    if(advertised>16L*1024*1024*1024)throw new IOException("Stitch USB >16 Gio (limite de sûreté)");
                     try(InputStream in=new BufferedInputStream(conn.getInputStream());
                         FileOutputStream out=new FileOutputStream(source)){
                         byte[] buffer=new byte[65536];int n;
@@ -40,7 +40,7 @@ final class UsbDlnaFlacCache {
                             if(cancelled||external.requested())throw new IOException("Stitch USB annulé");
                             if(n==0)continue;
                             bytes+=n;
-                            if(bytes>LIMIT_BYTES)throw new IOException("Stitch USB >2 Gio (limite provisoire)");
+                            if(bytes>16L*1024*1024*1024)throw new IOException("Stitch USB >16 Gio (limite de sûreté)");
                             out.write(buffer,0,n);out.flush();
                         }
                     }
