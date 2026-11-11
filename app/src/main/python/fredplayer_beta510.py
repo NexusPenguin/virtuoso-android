@@ -5,7 +5,7 @@ from pathlib import Path
 import fredplayer_stitch_engine_v0_3 as stitch
 
 VERSION="Beta5.11"
-ANDROID_BUILD="APK_0.964-1"
+ANDROID_BUILD="APK_0.965"
 CA_IP_DEFAULT=""
 SERVER_UUID="4d696e69-8398-5721-0101-0018d56fe425"
 CONTENT_PATH=f"/upnp/dev/{SERVER_UUID}/svc/upnp-org/ContentDirectory/action"
@@ -6982,6 +6982,31 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
   display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;
  }
 }
+
+/* 0.965 - Dedicated phone-portrait Album consultation, without changing audio engines. */
+@media (max-width:700px) and (orientation:portrait){
+ .virt965-album{padding:8px 3px 112px;min-width:0}
+ .virt965-discography{display:inline-flex;align-items:center;border:1px solid #555a62;border-radius:999px;background:#23262b;color:#fff;font:inherit;font-size:.82rem;padding:8px 13px;margin:0 0 13px}
+ .virt965-summary{display:grid;grid-template-columns:minmax(0,1fr) min(36vw,145px);gap:13px;align-items:stretch}
+ .virt965-albumdetails{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+ .virt965-label{font-size:.68rem;color:#aab0ba;letter-spacing:.06em;margin:0 0 3px}
+ .virt965-artist,.virt965-title{font-size:1rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:9px}
+ .virt965-title{font-size:.93rem}
+ .virt965-cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+ .virt965-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+ .virt965-actions .btn{min-width:0;padding:7px 10px;font-size:.78rem}
+ .virt965-actions .btn.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+ .virt965-separator{height:1px;background:#4a4d54;margin:15px 0 10px}
+ .virt965-trackhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px}
+ .virt965-trackhead .btn{font-size:.78rem;padding:8px 12px}
+ .virt965-tracks{display:flex;flex-direction:column;gap:0;min-width:0}
+ .virt965-track{border:0;border-bottom:1px solid #2e3138;background:transparent;color:inherit;display:grid;grid-template-columns:26px minmax(0,1fr) 55px;gap:9px;text-align:left;align-items:center;min-height:47px;padding:8px 3px;font:inherit;width:100%}
+ .virt965-track:active{background:#ffffff12}
+ .virt965-num,.virt965-duration{font-size:.76rem;opacity:.65}
+ .virt965-duration{text-align:right;font-variant-numeric:tabular-nums}
+ .virt965-tracktitle{font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .virt965-disc{font-size:.78rem;font-weight:700;opacity:.75;padding:12px 3px 4px}
+}
 </style></head><body><div class="wrap">
 <nav id="virtUnifiedNav" class="virt-unified-nav virt-910 virt-source-control" aria-label="Barre Virtuoso commune"><button type="button" id="virtUnifiedSourceButton" class="virt-unified-brand source-title" aria-label="Choisir une bibliothèque" aria-haspopup="true" aria-controls="virtUnifiedSourceMenu" aria-expanded="false" onclick="toggleQuickSources(event)"><span class="virt-unified-logo" aria-hidden="true"><svg viewBox="0 0 48 42" width="43" height="37" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10Q10 28 16 36Q21 17 29 12Q33 9 45 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12Q31 6 37 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg></span><span class="virt-unified-word">Virtuoso</span><span class="virt-unified-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedSourceMenu" class="quick-source-menu" role="group" aria-label="Bibliothèques musicales"></div><span class="virt-nav-separator" aria-hidden="true"></span><div class="virt-nav-pill" role="group" aria-label="Artistes ou Albums"><span class="virt-pill-glider" aria-hidden="true"></span><div class="virt-artist-control"><button type="button" class="virt-artist-button virt-selected" aria-pressed="true" aria-label="Artistes : un deuxième appui ouvre le classement" aria-haspopup="true" aria-expanded="false" aria-controls="virtUnifiedArtistMenu" data-virt-target="artists" onclick="virtArtistPress(event)">Artistes ▾</button><div id="virtUnifiedArtistMenu" class="virt-artist-menu" role="group" aria-label="Mode de classement des artistes"><button type="button" data-group="artist" onclick="chooseArtistGrouping('artist')">Artistes</button><button type="button" data-group="albumartist" onclick="chooseArtistGrouping('albumartist')">Artistes de l’album</button></div></div><button type="button" class="virt-albums-button" aria-pressed="false" data-virt-target="albums" onclick="virtUnifiedNavigateAlbums()">Albums</button></div><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-settings" aria-label="Réglages" title="Réglages" onclick="window.location.href='/settings'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21h-4v-.04A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H3v-4h.04A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88L4.2 7.06 7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.04V3h4v.04A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 20.96 10H21v4h-.04A1.7 1.7 0 0 0 19.4 15Z"/></svg></button><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-search" aria-label="Rechercher" title="Recherche" onclick="virtOpenSearch()"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg></button><div id="virtUnifiedVolume" class="virt-unified-volume" aria-label="Volume de lecture"><div id="mpf3-volume" class="mpf3-volume"><span id="mpf3-vol-icon" aria-hidden="true">◖</span><input id="mpf3-volume-range" type="range" min="0" max="100" value="0" oninput="previewMpf3Volume(this.value)" onchange="commitMpf3Volume(this.value)" aria-label="Volume audio"><span id="mpf3-volume-value">—</span></div></div><div class="virt-unified-sort" role="group" aria-label="Trier les pochettes"><button type="button" class="virt-unified-sort-reverse" onclick="virtReverseSort()" title="Inverser le sens de tri" aria-label="Inverser le sens de tri">↕</button><span class="virt-unified-sort-label">Trier</span><button type="button" class="virt-unified-sort-mode" onclick="virtCycleUnifiedSort()" aria-label="Choisir le classement">Alpha</button></div><span class="virt-nav-separator virt-unified-sort-divider" aria-hidden="true"></span><div class="virt-unified-aspect"><button type="button" class="virt-unified-aspect-trigger" aria-label="Aspect des pochettes" aria-expanded="false" aria-controls="virtUnifiedAspectPanel" onclick="virtToggleVisual()">Aspect ▾</button><div id="virtUnifiedAspectPanel" class="virt-visual-pop virt-unified-aspect-panel" hidden><div class="virt-visual-size"><label for="virtUnifiedCoverRange">Taille des pochettes</label><input id="virtUnifiedCoverRange" type="range" min="90" max="250" step="5" value="150" oninput="virtSetCoverSize(this.value)"></div><div class="virt-visual-ratio"><label for="virtUnifiedRatioRange">Apparence des pochettes</label><input id="virtUnifiedRatioRange" type="range" min="100" max="128" step="1" value="107" oninput="virtSetCoverRatio(this.value)"></div></div></div><button type="button" id="virtDiscographyButton" class="virt-discography-button" onclick="virtToggleDiscography()" aria-pressed="false" title="Afficher la discographie de cet artiste">Discographie</button><span class="virt-nav-separator virt-discography-divider" aria-hidden="true"></span><button type="button" id="virtUnifiedLyrics" class="virt-unified-lyrics" onclick="virtToggleUnifiedLyrics()" disabled title="Vérification des paroles…">Paroles</button><span class="virt-nav-separator virt-unified-lyrics-divider" aria-hidden="true"></span><span class="virt-nav-separator virt-unified-plus-divider" aria-hidden="true"></span><button type="button" class="virt-unified-plus" aria-label="Afficher les informations complémentaires" title="Plus" aria-expanded="false" aria-controls="virtUnifiedExtraRow" onclick="virtToggleUnifiedPlus()">Plus <span class="virt-unified-plus-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedExtraRow" class="virt-unified-extra-row" hidden><div id="virtPlayerContextNav" class="virt-player-context-nav" aria-label="Navigation de la lecture"><button type="button" onclick="showSide('playlist')">File d’attente</button><button type="button" onclick="openPlaylist()">Playlists</button><button type="button" onclick="filtersSoon()">Filtres</button></div><div id="virtDiscographyTools" class="virt-discography-tools" hidden><div class="virt-discography-aspect"><button type="button" onclick="virtDiscographyToggleAspect()" aria-expanded="false" id="virtDiscographyAspectButton">Aspect ▾</button><div id="virtDiscographyAspectMenu" class="virt-discography-aspect-menu" hidden><label>Taille <input type="range" min="70" max="185" step="5" oninput="virtDiscographySetSize(this.value)" id="virtDiscographySize"></label><label>Proportions <input type="range" min="100" max="128" step="1" oninput="virtDiscographySetRatio(this.value)" id="virtDiscographyRatio"></label></div></div><button type="button" id="virtDiscographySortButton" onclick="virtDiscographyToggleSort()">Trier : Chrono ▾</button></div><div id="virtPlayerActions" class="virt-player-actions" aria-label="Commandes audio"></div><div class="virt-player-tech" aria-label="Informations techniques de lecture"><span><b>Format</b><span id="virtPlusCodec">—</span></span><span><b>Bitrate</b><span id="virtPlusBitrate">—</span></span><span><b>Échantillon</b><span id="virtPlusSample">—</span></span><span><b>Débit</b><span id="virtPlusBits">—</span></span></div><button type="button" class="virt-unified-genres" onclick="virtGoGenres()" title="Afficher les genres musicaux">Genres ▾</button><div class="virt-unified-library-stats" aria-label="Informations sur la bibliothèque"><strong>Bibliothèque</strong><span>Artistes <b id="virtUnifiedStatArtists">—</b></span><span>Albums <b id="virtUnifiedStatAlbums">—</b></span><span>Titres <b id="virtUnifiedStatTracks">—</b></span><span>Durée <b id="virtUnifiedStatDuration">—</b></span></div></div></nav>
 <div class="head"><div class="head-identity"><button id="brand" class="brand source-title" type="button" aria-label="Choisir une source musicale" aria-haspopup="true" aria-expanded="false" aria-controls="quickSourceMenu" onclick="toggleQuickSources(event)">Virtuoso ▾</button><div id="quickSourceMenu" class="quick-source-menu" role="group" aria-label="Sources musicales"></div><div class="version">(Beta5.11 · APK_0.964-1)</div><div id="crumb" class="crumb">Artistes</div></div><div id="headAlbum" class="head-album"></div>
@@ -7995,7 +8020,54 @@ async function contextualAlbums(){
     if(view==='allalbums'){return}
     await allAlbums();
 }
-async function openAlbum(id){view='album';albumId=id;bottomnav.style.display='none';navState('albums');content.innerHTML='<div class="cs">Chargement de l’album…</div>';let r=await fetch('/api/load-album',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});if(!r.ok){content.innerHTML='<div>Erreur de chargement</div>';return}albumInfo=await(await fetch('/api/album')).json();setHeaderBrand(albumInfo.artist||'FredPlayer');setHeaderAlbum((albumInfo.year?albumInfo.year+' — ':'')+(albumInfo.album||''));crumb.textContent='';sideMode='playlist';renderAlbum();update()}
+
+/* 0.965: album consultation portrait only. Never alter the running queue while browsing. */
+let virtPortraitAlbumMode='normal',virtPortraitAlbumData=null;
+function virtIsPhonePortraitAlbum(){return window.matchMedia('(max-width:700px) and (orientation:portrait)').matches&&!document.body.classList.contains('force-landscape')}
+async function virtOpenPortraitAlbum(id){
+  const row=albumRows.find(a=>String(a.id)===String(id))||{};
+  view='album-preview';albumId=id;bottomnav.style.display='';navState('albums');
+  setMainViewClass('artist-albums');setHeaderBrand(artistName||row.artist||'Virtuoso');setHeaderAlbum('');crumb.textContent='';
+  content.innerHTML='<div class="cs">Chargement des pistes…</div>';
+  let response=await fetch('/api/discography-tracks?id='+encodeURIComponent(id),{cache:'no-store'}).catch(()=>null);
+  if(!response||!response.ok){content.innerHTML='<div class="cs">Impossible de consulter cet album.</div>';return}
+  const d=await response.json();if(view!=='album-preview'||String(albumId)!==String(id))return;
+  virtPortraitAlbumData=d;
+  virtPortraitAlbumMode=(albumInfo&&albumInfo.mode)||'normal';
+  const art=row.art||'',tracks=d.tracks||[];
+  let list='',lastDisc=null;
+  tracks.forEach((t,i)=>{
+    if(t.disc!==lastDisc){lastDisc=t.disc;if(lastDisc!=null&&tracks.some(z=>z.disc!==lastDisc))list+='<div class="virt965-disc">Disque '+esc(String(lastDisc))+'</div>'}
+    list+='<button type="button" class="virt965-track" onclick="virtStartPortraitAlbum('+i+')"><span class="virt965-num">'+esc(String(t.track||i+1))+'</span><span class="virt965-tracktitle">'+esc(t.title||'Piste '+(i+1))+'</span><span class="virt965-duration">'+fmt(t.duration||0)+'</span></button>';
+  });
+  content.innerHTML='<section class="virt965-album">'+
+    '<button type="button" class="virt965-discography" onclick="virtPortraitDiscography()">‹ Discographie</button>'+
+    '<div class="virt965-summary"><div class="virt965-albumdetails"><div><div class="virt965-label">ARTISTE</div><div class="virt965-artist">'+esc(d.artist||artistName||'')+'</div><div class="virt965-label">ALBUM</div><div class="virt965-title">'+esc(d.title||row.title||'')+'</div></div>'+
+    '<div class="virt965-actions"><button type="button" class="btn" onclick="openCastDestinations(event)">Cast</button><button type="button" id="virt965Gapless" class="btn" onclick="virtTogglePortraitGapless()">Gapless</button></div></div>'+
+    '<img class="virt965-cover" src="'+esc(art)+'" alt="Pochette de '+esc(d.title||row.title||'')+'"></div>'+
+    '<div class="virt965-separator"></div><div class="virt965-trackhead"><strong>Pistes</strong><button type="button" class="btn virt965-playalbum" onclick="virtStartPortraitAlbum(0)">▶ Lire l’album</button></div>'+
+    '<div class="virt965-tracks">'+list+'</div></section>';
+  virtPaintPortraitGapless();
+}
+function virtPaintPortraitGapless(){const b=document.getElementById('virt965Gapless');if(b){b.classList.toggle('on',virtPortraitAlbumMode==='gapless');b.setAttribute('aria-pressed',String(virtPortraitAlbumMode==='gapless'))}}
+function virtTogglePortraitGapless(){virtPortraitAlbumMode=virtPortraitAlbumMode==='gapless'?'normal':'gapless';virtPaintPortraitGapless()}
+function virtPortraitDiscography(){if(artistId)void albums(artistId,artistName);else void allAlbums()}
+async function virtStartPortraitAlbum(i){
+  if(!virtPortraitAlbumData||view!=='album-preview')return;
+  const id=albumId;
+  const response=await fetch('/api/load-album',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+  if(!response.ok){toastMsg('Chargement de l’album impossible');return}
+  albumInfo=await fetch('/api/album',{cache:'no-store'}).then(r=>r.json());
+  if(virtPortraitAlbumMode!==(albumInfo.mode||'normal')){
+    const m=await fetch('/api/mode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:virtPortraitAlbumMode})});
+    if(!m.ok){toastMsg('Mode de lecture indisponible');return}
+    albumInfo.mode=virtPortraitAlbumMode;
+  }
+  view='album';bottomnav.style.display='none';sideMode='playlist';renderAlbum();
+  await start(i);await update();
+}
+
+async function openAlbum(id){if(virtIsPhonePortraitAlbum()){await virtOpenPortraitAlbum(id);return;}view='album';albumId=id;bottomnav.style.display='none';navState('albums');content.innerHTML='<div class="cs">Chargement de l’album…</div>';let r=await fetch('/api/load-album',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});if(!r.ok){content.innerHTML='<div>Erreur de chargement</div>';return}albumInfo=await(await fetch('/api/album')).json();setHeaderBrand(albumInfo.artist||'FredPlayer');setHeaderAlbum((albumInfo.year?albumInfo.year+' — ':'')+(albumInfo.album||''));crumb.textContent='';sideMode='playlist';renderAlbum();update()}
 function fmtDiscTotal(s){s=Math.max(0,Math.floor(Number(s)||0));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`:`${m}:${String(sec).padStart(2,'0')}`}
 function discTotal(disc){return (albumInfo.tracks||[]).reduce((sum,t)=>sum+(Number(t.disc)===Number(disc)?(Number(t.duration)||0):0),0)}
 function renderTracks(){let h='',lastDisc=null;albumInfo.tracks.forEach((t,i)=>{if(t.disc!==lastDisc){lastDisc=t.disc;h+=`<div class="disc"><span>CD ${t.disc}</span><span class="disc-total">${fmtDiscTotal(discTotal(t.disc))}</span></div>`}h+=`<div id="tr${i}" class="track fp-track" data-track-index="${i}"><div class="fp-eq" aria-hidden="true"><span></span><span></span><span></span></div><div class="num">${t.track||i+1}</div><div class="fp-track-title">${esc(t.title)}</div><div class="dur">${fmt(t.duration)}</div><button class="track-add" type="button" data-add-track="${i}" title="Ajouter à la Playlist" aria-label="Ajouter ${esc(t.title)} à la Playlist">＋</button></div>`});return h}
