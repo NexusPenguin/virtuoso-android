@@ -7141,32 +7141,35 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
  body.virt9651-phone .virt9654-right-times span{display:block}
 }
 
-/* 0.965-5 — Free the portrait player from old flex-height constraints.
-   The entire player starts clearly below the fixed 72px toolbar; don't crop its titles. */
+/* 0.965-5 — Phone portrait content follows the real header state.
+   Closed: fixed 72px navbar. Open: a second 72px contextual row.
+   These selectors override the historical Plus padding without a fake top margin. */
 @media(max-width:700px) and (orientation:portrait){
- body.virt9651-phone .wrap{
+ body.virt-900.fp-album-view.virt9651-phone .wrap{
   height:100dvh!important;min-height:100dvh!important;
   display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
-  padding-top:82px!important;padding-bottom:18px!important;
-  box-sizing:border-box!important;scroll-padding-top:82px;
+  padding:84px 10px 18px!important;box-sizing:border-box!important;
+  scroll-padding-top:84px!important;
  }
- body.virt9651-phone #content{
+ body.virt-900.fp-album-view.virt9651-phone.virt-unified-plus-open .wrap{
+  padding-top:156px!important;scroll-padding-top:156px!important;
+ }
+ body.virt-900.fp-album-view.virt9651-phone #content{
   display:block!important;flex:none!important;height:auto!important;min-height:0!important;
   overflow:visible!important;
  }
- body.virt9651-phone .virt9651-player{
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-player{
   display:flex!important;flex-direction:column!important;flex:none!important;
   height:auto!important;min-height:0!important;
-  margin-top:clamp(58px,7dvh,100px)!important;
-  padding-top:10px!important;
+  margin-top:0!important;padding-top:10px!important;
  }
- body.virt9651-phone .virt9651-ident{
-  flex:none!important;order:0!important;position:relative!important;
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-ident{
+  display:grid!important;flex:none!important;order:0!important;position:relative!important;
   visibility:visible!important;opacity:1!important;
-  margin-top:0!important;padding-top:4px!important;
+  margin:0!important;padding:4px 2px 8px!important;
  }
- body.virt9651-phone .virt9651-artist,
- body.virt9651-phone .virt9651-album{
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-artist,
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-album{
   visibility:visible!important;opacity:1!important;max-height:none!important;
  }
 }
