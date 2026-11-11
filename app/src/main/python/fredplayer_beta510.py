@@ -8136,7 +8136,7 @@ function virt9651ApplyPlayer(){
  '<div id="virt9651Central" class="virt9651-central"></div><div id="virt9651Track" class="virt9651-track"></div>'+
  '<div class="virt9651-transport"><button type="button" onclick="prev()" aria-label="Précédent">⏮</button><button type="button" id="virt9651PlayPause" onclick="playpause()" aria-label="Lecture ou pause">▶</button><button type="button" onclick="stopit()" aria-label="Arrêter">■</button><button type="button" onclick="nextTrack()" aria-label="Suivant">⏭</button></div>'+
  '<div id="virt9651Tech" class="virt9651-tech">—</div><div id="virt9651Volume" class="virt9651-volume"></div>'+
- '<div class="virt9651-modes"><button id="virt9651Quality" type="button" onclick="openAudioQuality(event)">Bit-perfect</button><button id="virt9651Lyrics" type="button" onclick="virt9651Switch(\'lyrics\')">Paroles</button><button id="virt9651Meters" type="button" onclick="virt9651Switch(\'vu\')">Vu-mètres</button></div>';
+ '<div class="virt9651-modes"><button id="virt9651Quality" type="button" onclick="virt9653Quality(event)">Bit-perfect</button><button id="virt9651Lyrics" type="button" onclick="virt9651Switch(\'lyrics\')">Paroles</button><button id="virt9651Meters" type="button" onclick="virt9651Switch(\'vu\')">Vu-mètres</button></div>';
  content.prepend(host);
  // 0.965-3: reorganise ONLY the phone portrait view, retaining existing player actions.
  const volSlot=document.getElementById('virt9651Volume'),transport=document.querySelector('.virt9651-player .virt9651-transport');
@@ -8168,6 +8168,19 @@ function virt9652ReturnAlbum(){
  if(player){player.classList.add('virt9653-navigate-right')}
  window.setTimeout(()=>{if(view==='album')void virtOpenPortraitAlbum(album)},170);
 }
+function virt9653Quality(event){
+ if(virt9651Central==='quality'){
+  if(mp3fQualityPopup){mp3fQualityPopup.remove();mp3fQualityPopup=null}
+  virt9651Switch('cover');return;
+ }
+ // Reuse the original engine-selection UI and its existing audio API calls.
+ void openAudioQuality(event);
+ const popup=mp3fQualityPopup,central=document.getElementById('virt9651Central');
+ if(!popup||!central)return;
+ central.appendChild(popup);
+ popup.style.cssText='position:static;z-index:1;background:#171b20;color:#f3f3f3;border:1px solid #4b545b;border-radius:12px;padding:12px;width:100%;max-height:100%;height:100%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;box-shadow:none';
+ virt9651Switch('quality');
+}
 function virt9651Switch(mode){
  if(!document.body.classList.contains('virt9651-phone'))return;
  if(mode===virt9651Central&&(mode==='lyrics'||mode==='vu'))mode='cover';
@@ -8178,7 +8191,7 @@ function virt9651Switch(mode){
   panel.classList.add(mode==='cover'?'virt9652-slide-right':'virt9652-slide-left');
  }
  const shell=document.getElementById('playerVisualShell'),wall=document.getElementById('virtDiscographyWall'),side=document.getElementById('sidepanel');
- if(shell)shell.hidden=mode==='lyrics'||mode==='disco';
+ if(shell)shell.hidden=mode==='lyrics'||mode==='disco'||mode==='quality';
  if(wall)wall.hidden=mode!=='disco';
  if(side)side.hidden=mode!=='lyrics';
  if(mode==='lyrics'){sideMode='lyrics';renderSide()}
@@ -8189,6 +8202,9 @@ function virt9651Switch(mode){
  const lyricButton=document.getElementById('virt9651Lyrics'),meterButton=document.getElementById('virt9651Meters');
  if(lyricButton){lyricButton.textContent=mode==='lyrics'?'Lecture':'Paroles';lyricButton.classList.toggle('on',mode==='lyrics')}
  if(meterButton){meterButton.textContent=mode==='vu'?'Lecture':'Vu-mètres';meterButton.classList.toggle('on',mode==='vu')}
+ const qualityButton=document.getElementById('virt9651Quality');
+ if(qualityButton){qualityButton.textContent=mode==='quality'?'Lecture':'Bit-perfect';qualityButton.classList.toggle('on',mode==='quality')}
+ if(mode!=='quality'&&mp3fQualityPopup&&mp3fQualityPopup.parentElement===panel){mp3fQualityPopup.remove();mp3fQualityPopup=null}
  const btn=document.getElementById('virtDiscographyButton');if(btn)btn.setAttribute('aria-pressed',String(mode==='disco'));
 }
 async function virt9651ShowDiscography(){
@@ -8495,6 +8511,7 @@ async function openAudioQuality(ev){
         const r=await fetch('/api/audio-engine',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({engine:value})});
         const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Moteur indisponible');
         popup.remove();mp3fQualityPopup=null;
+        if(typeof virt9651Central!=='undefined'&&virt9651Central==='quality')virt9651Switch('cover');
         syncAudioQualityButtons({audio_output:state.audio_output,audio_engine:d.engine});
         toastMsg(value==='virtuoso'?'Moteur Virtuoso sélectionné — DAC USB requis':'Moteur Android sélectionné');
         update();
@@ -8509,7 +8526,7 @@ async function openAudioQuality(ev){
     msg.style.cssText='font-size:.8em;opacity:.72';popup.appendChild(msg)
   }
 }
-document.addEventListener('click',e=>{if(mp3fQualityPopup&&!mp3fQualityPopup.contains(e.target)&&!e.target.closest('[onclick*="openAudioQuality"]')){mp3fQualityPopup.remove();mp3fQualityPopup=null}},true);
+document.addEventListener('click',e=>{if(mp3fQualityPopup&&!mp3fQualityPopup.contains(e.target)&&!e.target.closest('[onclick*="openAudioQuality"]')&&!e.target.closest('[onclick*="virt9653Quality"]')){mp3fQualityPopup.remove();mp3fQualityPopup=null;if(typeof virt9651Central!=='undefined'&&virt9651Central==='quality')virt9651Switch('cover')}},true);
 let mp3fCastPopup=null;
 async function openCastDestinations(ev){
   if(lastState&&lastState.audio_engine==='virtuoso'){toastMsg('Repasse au moteur Android pour utiliser Cast');return}
