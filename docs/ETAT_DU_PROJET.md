@@ -4,6 +4,15 @@
 > Point d'entrée pour **chaque nouvelle conversation** Virtuoso. Lire d'abord [la passation permanente (#2)](https://github.com/NexusPenguin/virtuoso-android/issues/2), puis les Issues ouvertes, puis les commits/versions réels des deux branches.
 > **Attention :** ce document n'est pas un inventaire du disque local ni une garantie que les APK discutées ont été poussées.
 
+## Convention impérative des branches (validée le 11 novembre 2026)
+
+Structure autorisée :
+- `main` : versions globalement validées et figées.
+- `dev` : intégration des chantiers terminés et validés.
+- `wip/<nom-du-chantier>` : branches temporaires consacrées chacune à un chantier, créées pour les travaux non encore intégrés à `dev`.
+
+**Rien d'autre.** Pas de branche `feature/*`, `dev-* `, `dev/*` ou de nom de branche incorporant un numéro de version. Les numéros 0.965-1, 0.965-2, etc. appartiennent aux commits/APK, non aux noms de branche. Quand un chantier est terminé et vérifié, fusionner sa `wip/*` dans `dev` après accord utilisateur ; ne fusionner `dev` dans `main` qu'après validation globale explicite. Les anciennes branches hors convention doivent être **auditées et sécurisées avant toute éventuelle suppression**, jamais supprimées par application automatique de cette règle. Le nom `wip/phone-landscape` correspond au chantier actuel.
+
 ## 1. Règles de fonctionnement
 
 - `main` : versions testées et **validées** ; `dev` : **unique** branche de développement.
