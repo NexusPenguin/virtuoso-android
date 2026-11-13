@@ -1,3 +1,9 @@
+### Mesure complémentaire — assemblage local (13 novembre 2026)
+- **Assemblage de la couture en local : environ 3 à 4 secondes**, d'après les observations de l'utilisateur.
+- **Depuis le serveur CA1000T en UPnP/DLNA (débit plafonné à ≈ 3 Mo/s) : environ 10 secondes avant le démarrage de la lecture** pour un album d'environ 1 h 30 en FLAC 24/96.
+- **Attention : ce sont deux repères distincts**, pas nécessairement des temps à additionner. Le temps exact de réseau, buffering, assemblage et décodage n'a pas été isolé par instrumentation ; ne pas en déduire un différentiel précis dû au seul réseau.
+- Conserver le buffering progressif et le message de préparation du Stitch ; aucun changement de code n'est demandé.
+
 # Mise à jour prioritaire — Virtuoso GitHub Part 2 — 13 novembre 2026
 
 ## Choix audio confirmé — 13 novembre 2026 (complément de passation)
