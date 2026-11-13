@@ -1,4 +1,34 @@
-# Virtuoso Android — État du projet
+# Mise à jour prioritaire — Virtuoso GitHub Part 2 — 13 novembre 2026
+
+> **Checkpoint actuel : [Issue #2](https://github.com/NexusPenguin/virtuoso-android/issues/2).** Cette section remplace les priorités anciennes indiquées dans le document historique ci-dessous. Donner priorité aux *derniers* échanges de la séance précédente, surtout ceux du 12 novembre ; ne pas reprendre aveuglément la priorité du 11 novembre.
+
+## État distant contrôlé
+| Branche | Commit | Version | versionCode |
+| --- | --- | --- | --- |
+| `main` | `b55f7d85` | 0.954 | 51188 |
+| `dev` (avant cette mise à jour du journal) | `af97a20f` | 0.961 | 51195 |
+| `wip/phone-landscape` | `8893de04` | 0.965-10 | 51215 |
+| `backup/gapless-0.961-4-protected` | référence protégée | 0.961-4 (nom de branche) | à vérifier |
+
+Sept branches au total ; branches historiques `feature/*` et `experiment/*` à préserver/auditer, sans suppression automatique. `main...dev` divergentes, 22 commits d'avance et 1 en retard côté dev avant cet ajout documentaire ; aucune GitHub Release publiée. Le disque local n'est pas inspecté.
+
+## Décisions / tests les plus récents
+1. **Validé sur appareil :** le correctif `c6c56443` de 0.965-10 rétablit automatiquement le paysage à la rotation du téléphone. L'utilisateur a confirmé : « Cela fonctionne ». Préserver cet acquis ; voir [#3](https://github.com/NexusPenguin/virtuoso-android/issues/3).
+2. **Constaté par l'utilisateur, cause non prouvée :** pochettes plus lentes sur **bibliothèque UPnP/DLNA** en 0.965-10 que 0.961-4, même bibliothèque scannée, notamment en ouvrant les albums d'un artiste. [#8](https://github.com/NexusPenguin/virtuoso-android/issues/8).
+3. **Constaté sur les DEUX versions, cause non prouvée :** interface partiellement bloquée / fonctions indisponibles pendant le chargement de bibliothèque UPnP/DLNA. [#9](https://github.com/NexusPenguin/virtuoso-android/issues/9).
+4. La comparaison distante 0.961-4 protégée → 0.965-10 recense 40 commits et touche `MainActivity.java`, `fredplayer_beta510.py`, `version.properties` ; **ne démontre pas** un défaut précis du cache.
+
+## Prochaine action exacte
+**Audit en lecture seule du code de gestion des pochettes et de la synchronisation du scan UPnP/DLNA entre 0.961-4 et 0.965-10**. Relever ensuite sur même appareil/source/réseau des délais d'affichage (bibliothèque déjà indexée) et isoler dans un test distinct le blocage pendant scan. **Pas de correction, pas d'APK nouvelle ni de version 0.965-11 décidée** sans accord préalable. Les sujets portrait [#4](https://github.com/NexusPenguin/virtuoso-android/issues/4), [#7](https://github.com/NexusPenguin/virtuoso-android/issues/7), finitions paysage [#3](https://github.com/NexusPenguin/virtuoso-android/issues/3) et intégration [#5](https://github.com/NexusPenguin/virtuoso-android/issues/5) restent suivis.
+
+## Interdictions
+Aucune branche ni merge ; aucune modification de code sans autorisation ; **gapless natif absolument intouchable sans validation explicite** ; aucune opération effaçant du travail local. Pendant toute discussion Virtuoso, proposer une passation avant perte du contexte : dernière décision, test, correction validée/rejetée, travail inachevé et action suivante, pas un résumé général.
+
+---
+
+## Archive du journal précédent (11 novembre 2026 — les anciennes priorités immédiates ci-dessous sont dépassées)
+
+# Virtuoso Android — État du projet (archive du 11/11)
 
 > **Dernière mise à jour : 2026-11-11.**
 > Point d'entrée pour **chaque nouvelle conversation** Virtuoso. Lire d'abord [la passation permanente (#2)](https://github.com/NexusPenguin/virtuoso-android/issues/2), puis les Issues ouvertes, puis les commits/versions réels des deux branches.
