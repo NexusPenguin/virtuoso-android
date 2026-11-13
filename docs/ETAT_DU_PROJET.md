@@ -8,6 +8,9 @@
 
 > **Checkpoint actuel : [Issue #2](https://github.com/NexusPenguin/virtuoso-android/issues/2).** Cette section remplace les priorités anciennes indiquées dans le document historique ci-dessous. Donner priorité aux *derniers* échanges de la séance précédente, surtout ceux du 12 novembre ; ne pas reprendre aveuglément la priorité du 11 novembre.
 
+### Précision du contexte de mesure — 13 novembre 2026
+**Le délai observé d'environ 10 secondes** pour démarrer le Stitch progressif d'un album d'environ **1 h 30 en FLAC 24 bits / 96 kHz** concerne des **sources musicales servies par le CA1000T via le réseau UPnP/DLNA**. Le débit de transfert constaté par l'utilisateur sur cette source est **plafonné à environ 3 Mo/s** (mégaoctets par seconde). Ce délai est donc encourageant **dans cette configuration réseau contrainte**, et non une mesure sur source locale ou réseau rapide. Ne pas généraliser à toutes les sources ou promettre une amélioration sans tests. Un message signale la préparation du gapless pendant l'attente.
+
 ## État distant contrôlé
 | Branche | Commit | Version | versionCode |
 | --- | --- | --- | --- |
