@@ -1,5 +1,11 @@
 # Mise à jour prioritaire — Virtuoso GitHub Part 2 — 13 novembre 2026
 
+## Choix audio confirmé — 13 novembre 2026 (complément de passation)
+
+**Gapless Stitch progressif = mécanisme actif de référence.** Le gapless natif a été mis de côté après des essais infructueux ; ne pas le modifier ou le réactiver sans accord. Le Stitch exploite un **buffer** qui permet de commencer à jouer le FLAC assemblé **avant sa génération complète**. D'après les tests utilisateur : **≈ 10 s** de préparation pour un album **≈ 1 h 30, FLAC 24/96**, durée jugée acceptable avec le **message de préparation du gapless** affiché. Ce chiffre est une observation, non un engagement de performances toutes configurations. Lors de la PR #10 et des prochaines APK, préserver démarrage progressif, lecture Stitch continue et indication de préparation ; pas de critères de recette du gapless natif.
+
+
+
 > **Checkpoint actuel : [Issue #2](https://github.com/NexusPenguin/virtuoso-android/issues/2).** Cette section remplace les priorités anciennes indiquées dans le document historique ci-dessous. Donner priorité aux *derniers* échanges de la séance précédente, surtout ceux du 12 novembre ; ne pas reprendre aveuglément la priorité du 11 novembre.
 
 ## État distant contrôlé
