@@ -82,12 +82,25 @@ def start_server(ca_ip: str = "") -> str:
         except Exception as e:
             print('[Virtuoso UPnP] démarrage impossible:', repr(e))
 
-        # Experimental UPnP MediaRenderer. Independent from the opt-in MediaServer
-        # and deliberately bound to the existing Android MediaPlayer engine.
+        # UPnP MediaRenderer: use the engine selected on this device.
+        # The controller never chooses the DAC engine in this stage.
         try:
             from java import jclass
             import virtuoso_media_renderer
             bridge = jclass('fr.fredbottaro.ultimateaudio.AndroidAudioBridge')
+            def take_over_local_usb():
+                # Stop local monitors and invalidate any old Stitch preparation.
+                # The renderer's USB transport stops/releases the actual DAC.
+                mp3f.STATE['external_takeover']=False
+                mp3f.relinquish_local_playback()
+                mp3f.STATE['generation']+=1
+                mp3f.STATE['gapless_prepare_token']=mp3f.STATE.get('gapless_prepare_token',0)+1
+                mp3f.STATE['session']=None
+                mp3f.STATE['stopped']=True
+                mp3f._android_gapless_keepalive(False)
+            virtuoso_media_renderer.configure_usb_transport(
+                lambda: state.get('audio_engine')=='virtuoso' and state.get('audio_output')=='android',
+                mp3f._usb_engine_class, take_over_local_usb)
             if not virtuoso_media_renderer.start(bridge):
                 print('[Virtuoso Renderer] démarrage impossible (port 9200)')
         except Exception as e:

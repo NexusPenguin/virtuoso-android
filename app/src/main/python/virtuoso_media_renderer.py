@@ -65,6 +65,12 @@ LOCK=threading.RLock()
 _RUNNING=False
 _HTTP=None
 _BRIDGE=None
+# The Renderer owns its USB transport independently from local catalogue playback.
+_USB_SELECTED=lambda:False
+_USB_ENGINE=None
+_USB_TAKEOVER=lambda:None
+_USB_REMOTE=False
+_USB_FULL_QUEUE=False
 _URI=''
 _META=''
 _NEXT_URI=''
@@ -109,9 +115,129 @@ def _bridge():
     if _BRIDGE is None:raise RuntimeError('Pont de lecture Android absent')
     return _BRIDGE
 
+def configure_usb_transport(selected, engine, takeover):
+    global _USB_SELECTED,_USB_ENGINE,_USB_TAKEOVER
+    _USB_SELECTED=selected
+    _USB_ENGINE=engine
+    _USB_TAKEOVER=takeover
+
+
+def remote_usb_owned():
+    with LOCK:return _USB_REMOTE
+
+
+def forget_remote_usb():
+    # Local player is taking ownership of the same DAC. Never leave remote
+    # metadata or auto-next attached to the new local USB session.
+    global _USB_REMOTE,_USB_FULL_QUEUE,_QUEUE_ACTIVE,_URI,_META,_NEXT_URI,_NEXT_META
+    with LOCK:
+        if _USB_REMOTE:
+            _USB_REMOTE=False; _USB_FULL_QUEUE=False; _QUEUE_ACTIVE=False
+            _URI=_META=_NEXT_URI=_NEXT_META=''
+
+
+def _native_status():
+    status=json.loads(str(_USB_ENGINE().libraryQueueStatus()))
+    if not status.get('ok'):
+        raise RuntimeError(status.get('error') or 'État BitPerfect indisponible')
+    return status
+
+
+def _sync_native_queue(status):
+    global _URI,_META,_NEXT_URI,_NEXT_META
+    if not _USB_FULL_QUEUE or not _QUEUE_ACTIVE:
+        return
+    q=_QUEUE.snapshot()
+    idx=int(status.get('index',-1))
+    if not 0<=idx<q['count']:
+        return
+    with _QUEUE.lock:
+        if _QUEUE.index!=idx:
+            _QUEUE.index=idx; _QUEUE.revision+=1
+    song=q['tracks'][idx]
+    _URI=song['uri']; _META=song.get('metadata','')
+    nxt=q['tracks'][idx+1] if idx+1<q['count'] else {}
+    _NEXT_URI=nxt.get('uri',''); _NEXT_META=nxt.get('metadata','')
+
+
 def _state():
-    import json
-    return json.loads(str(_bridge().statusJson()))
+    with LOCK:
+        if not _USB_REMOTE:
+            return json.loads(str(_bridge().statusJson()))
+        status=_native_status()
+        _sync_native_queue(status)
+        running=bool(status.get('running'))
+        message=status.get('message','')
+        state=('PAUSED_PLAYBACK' if status.get('paused') else
+               'PLAYING' if message=='PLAYING' else 'TRANSITIONING') if running else 'STOPPED'
+        q=_QUEUE.snapshot()
+        track=q['tracks'][q['index']] if _USB_FULL_QUEUE and 0<=q['index']<q['count'] else {'metadata':_META}
+        duration=float(_queue_display_track(track).get('duration') or 0)
+        return {'state':state,'position_ms':int(float(status.get('pos') or 0)*1000) if state in ('PLAYING','PAUSED_PLAYBACK') else 0,
+                'duration_ms':int(duration*1000),'completed':not running and message=='File terminée' and not status.get('error'),
+                'error':status.get('error',''),'native_rate_hz':status.get('rate_hz'),
+                'native_bits':status.get('bits'),'usb_message':message}
+
+
+def _stop_transport():
+    global _USB_REMOTE,_USB_FULL_QUEUE
+    if _USB_REMOTE:
+        _USB_ENGINE().stopLibraryQueue()
+        _USB_REMOTE=False; _USB_FULL_QUEUE=False
+    _bridge().stop()
+
+
+def _start_transport(uri, tracks=None, index=0):
+    global _USB_REMOTE,_USB_FULL_QUEUE
+    if not _USB_SELECTED():
+        if _USB_REMOTE:
+            _stop_transport()
+        _bridge().play(uri)
+        return
+    # No Android fallback if USB is selected, including errors or missing DAC.
+    # This calls the existing USB library engine, not another audio decoder.
+    entries=[{'uri':t['uri'],'title':t.get('title') or 'Piste réseau'} for t in (tracks or [{'uri':uri,'title':_track_metadata().get('title')}])]
+    for item in entries:
+        parsed=urllib.parse.urlsplit(item['uri'])
+        if parsed.scheme not in ('http','https') or not parsed.netloc:
+            raise RuntimeError('BitPerfect distant : ressource HTTP(S) FLAC requise')
+        if parsed.path.endswith('/album.flac') and 'g' in urllib.parse.parse_qs(parsed.query):
+            raise RuntimeError('BitPerfect distant : Stitch progressif non pris en charge dans cette étape')
+    _USB_TAKEOVER()
+    _bridge().stop()
+    engine=_USB_ENGINE()
+    _USB_REMOTE=False; _USB_FULL_QUEUE=False
+    if _native_status().get('running'):
+        engine.stopLibraryQueue()
+        deadline=time.monotonic()+8
+        while _native_status().get('running') and time.monotonic()<deadline:
+            time.sleep(.05)
+        if _native_status().get('running'):
+            raise RuntimeError('Le DAC termine encore la lecture précédente')
+    ctx=_bridge().getContext()
+    if ctx is None:
+        raise RuntimeError('Contexte Android indisponible')
+    started=json.loads(str(engine.startLibraryQueue(ctx,json.dumps(entries,ensure_ascii=False),index)))
+    if not started.get('ok') or not started.get('running'):
+        raise RuntimeError(started.get('error') or 'Démarrage BitPerfect refusé')
+    with _USB_DISPLAY_LOCK:
+        _USB_DISPLAY_TRACKS.clear()
+    _USB_REMOTE=True; _USB_FULL_QUEUE=tracks is not None
+
+
+def _pause_transport():
+    if _USB_REMOTE:
+        result=json.loads(str(_USB_ENGINE().pauseResumeLibraryQueue()))
+        if not result.get('ok'):
+            raise RuntimeError(result.get('error') or 'Pause BitPerfect refusée')
+    else:
+        _bridge().pauseResume()
+
+
+def _seek_transport(ms):
+    if _USB_REMOTE or _USB_SELECTED():
+        raise RuntimeError('Déplacement temporel BitPerfect non disponible')
+    _bridge().seek(ms)
 
 def _hms(ms):
     n=max(0,int(float(ms or 0)//1000));return f'{n//3600:02}:{(n//60)%60:02}:{n%60:02}'
@@ -180,18 +306,29 @@ def _play_queue_track():
     if index < 0 or index >= snap['count']:
         raise QueueError('Aucune piste sélectionnée')
     song=snap['tracks'][index]
-    _bridge().stop()
+    _stop_transport()
     _URI= song['uri']
     _META= song.get('metadata','')
     _NEXT_URI=snap['tracks'][index+1]['uri'] if index+1 < snap['count'] else ''
     _NEXT_META=snap['tracks'][index+1].get('metadata','') if _NEXT_URI else ''
     _QUEUE_ACTIVE=True
     _QUEUE_END_HANDLED=False
-    _bridge().play(_URI)
+    _start_transport(_URI,snap['tracks'],index)
     return snap
 
 
 def _queue_move(direction):
+    if _USB_REMOTE and _USB_FULL_QUEUE:
+        status=_state()
+        snap=_QUEUE.snapshot()
+        target=snap['index']+direction
+        if not 0<=target<snap['count']:
+            raise QueueError('Piste hors de la file')
+        if status['state']!='STOPPED':
+            result=json.loads(str(_USB_ENGINE().navigateLibraryQueue(direction)))
+            if not result.get('ok'):
+                raise QueueError(result.get('error') or 'Navigation BitPerfect refusée')
+            return _QUEUE.snapshot()
     song,snap=_QUEUE.navigate(direction)
     _play_queue_track()
     return snap
@@ -204,7 +341,7 @@ def _queue_auto_advance():
         time.sleep(.75)
         try:
             with LOCK:
-                if not _QUEUE_ACTIVE or not _URI:
+                if not _QUEUE_ACTIVE or not _URI or _USB_REMOTE:
                     continue
                 st=_state()
                 transport=st.get('state','STOPPED')
@@ -224,6 +361,7 @@ def _queue_auto_advance():
 
 def _queue_dispatch(payload, device_id, token):
     """Commands are refused unless the renderer approved a named controller."""
+    global _QUEUE_ACTIVE
     if not _PAIRS.authenticate(device_id,token):
         raise PermissionError('Appareil non autorisé')
     command=payload.get('action','')
@@ -318,34 +456,39 @@ def _queue_dispatch(payload, device_id, token):
             checked=_QUEUE._validate(tracks)
             snap=_QUEUE.replace(checked,index,payload.get('expected_revision'),controller=device_id)
             if checked:_play_queue_track()
+            elif _USB_REMOTE:
+                _stop_transport(); _QUEUE_ACTIVE=False
             return snap
         if command=='queue.state':
-            snap=_QUEUE.snapshot()
             status=_state()
+            snap=_QUEUE.snapshot()
             snap.update(transport=status.get('state','STOPPED'),position_ms=status.get('position_ms',0),duration_ms=status.get('duration_ms',0),current_uri=_URI)
+            if _USB_REMOTE:
+                snap.update(audio_engine='virtuoso',usb_error=status.get('error',''),native_rate_hz=status.get('native_rate_hz'),native_bits=status.get('native_bits'))
             return snap
         if command=='queue.next':return _queue_move(1)
         if command=='queue.previous':return _queue_move(-1)
         if command=='transport.pause':
-            if _state().get('state')=='PLAYING':_bridge().pauseResume()
+            if _state().get('state')=='PLAYING':_pause_transport()
             return _QUEUE.snapshot()
         if command=='transport.play':
-            if _state().get('state')=='PAUSED_PLAYBACK':_bridge().pauseResume()
-            elif _QUEUE_ACTIVE:_play_queue_track()
+            state=_state().get('state')
+            if state=='PAUSED_PLAYBACK':_pause_transport()
+            elif _QUEUE_ACTIVE and (not _USB_REMOTE or state=='STOPPED'):_play_queue_track()
             return _QUEUE.snapshot()
     raise QueueError('Commande inconnue')
 
 
 def now_playing():
     """Playback snapshot for Virtuoso's existing WebView UI."""
-    usb=_usb_display_status()
+    usb=None if _USB_REMOTE else _usb_display_status()
     if usb:return usb
     with LOCK:
         if not _URI:
             return None
         state=_state()
         playback=state.get('state','STOPPED')
-        if playback not in ('PLAYING','PAUSED_PLAYBACK'):
+        if playback not in ('PLAYING','PAUSED_PLAYBACK') and not (_USB_REMOTE and (playback=='TRANSITIONING' or state.get('error'))):
             return None
         fields=_track_metadata()
         if _QUEUE_ACTIVE:
@@ -364,13 +507,16 @@ def now_playing():
         fields['uri']=_URI
         reported=float(state.get('duration_ms',0) or 0)/1000
         effective_duration=reported if reported>0 else float(display.get('duration') or 0)
-        return dict(fields,active=True,external_renderer=True,transport=playback,
+        return dict(fields,active=playback!='STOPPED',external_renderer=True,transport=playback,
                     pos=float(state.get('position_ms',0) or 0)/1000,
                     duration=effective_duration,
-                    renderer_name='Virtuoso — Renderer Android',
+                    renderer_name='Virtuoso — Renderer BitPerfect' if _USB_REMOTE else 'Virtuoso — Renderer Android',
                     album_id='__virtuoso_external_renderer__',mode='normal',
                     next_ready=bool(_NEXT_URI),index=(_QUEUE.snapshot()['index'] if _QUEUE_ACTIVE else 0),
-                    count=(_QUEUE.snapshot()['count'] if _QUEUE_ACTIVE else 1))
+                     count=(_QUEUE.snapshot()['count'] if _QUEUE_ACTIVE else 1),
+                     **({'audio_engine':'virtuoso','audio_output':'android','usb_native':True,
+                         'native_rate_hz':state.get('native_rate_hz'),'native_bits':state.get('native_bits'),
+                         'usb_error':state.get('error',''),'usb_message':state.get('usb_message','')} if _USB_REMOTE else {}))
 
 
 
@@ -413,7 +559,7 @@ def _queue_display_track(tr):
 
 
 def local_queue_jump(index):
-    usb=_usb_display_status()
+    usb=None if _USB_REMOTE else _usb_display_status()
     if usb:
         with _USB_DISPLAY_LOCK:
             if not isinstance(index,int) or not 0<=index<len(_USB_DISPLAY_TRACKS):
@@ -429,10 +575,18 @@ def local_queue_jump(index):
     """Select a remote-queue track from the on-device UI only."""
     global _QUEUE_END_HANDLED
     with LOCK:
+        if _USB_REMOTE:_state()
         if not _QUEUE_ACTIVE:raise RuntimeError('Aucune file distante complète')
         snap=_QUEUE.snapshot()
         if not isinstance(index,int) or not 0<=index<snap['count']:
             raise RuntimeError('Piste hors de la file')
+        if _USB_REMOTE and _USB_FULL_QUEUE:
+            _state(); current=_QUEUE.snapshot()['index']
+            if index==current:return {'ok':True,'index':index}
+            if _state()['state']!='STOPPED':
+                result=json.loads(str(_USB_ENGINE().navigateLibraryQueue(index-current)))
+                if not result.get('ok'):raise RuntimeError(result.get('error') or 'Navigation BitPerfect refusée')
+                return result
         with _QUEUE.lock:
             _QUEUE.index=index
             _QUEUE.revision+=1
@@ -441,7 +595,7 @@ def local_queue_jump(index):
 
 
 def local_queue_snapshot():
-    usb=_usb_display_status()
+    usb=None if _USB_REMOTE else _usb_display_status()
     if usb:
         with _USB_DISPLAY_LOCK:tracks=[dict(t) for t in _USB_DISPLAY_TRACKS]
         return {'active':True,'tracks':tracks,'index':usb['index'],
@@ -454,6 +608,7 @@ def local_queue_snapshot():
         if not _URI:
             return {'active': False, 'tracks': [], 'index': -1, 'count': 0}
         if _QUEUE_ACTIVE:
+            if _USB_REMOTE:_state()
             snap = _QUEUE.snapshot()
             return {'active': True, 'tracks': [
                 _queue_display_track(tr)
@@ -467,7 +622,7 @@ def local_queue_snapshot():
 
 
 def local_control(operation, value=None):
-    usb=_usb_display_status()
+    usb=None if _USB_REMOTE else _usb_display_status()
     if usb:
         from java import jclass
         engine=jclass('fr.fredbottaro.ultimateaudio.UsbExclusiveSession')
@@ -487,17 +642,17 @@ def local_control(operation, value=None):
         transport=state.get('state','STOPPED')
         if operation=='playpause':
             if transport in ('PLAYING','PAUSED_PLAYBACK'):
-                bridge.pauseResume()
-            else:
-                bridge.play(_URI)
+                _pause_transport()
+            elif transport!='TRANSITIONING':
+                _start_transport(_URI)
         elif operation=='stop':
             global _QUEUE_ACTIVE
             _QUEUE_ACTIVE=False
-            bridge.stop()
+            _stop_transport()
         elif operation=='seek':
             if value is None:
                 raise RuntimeError('Position de lecture absente')
-            bridge.seek(max(0,int(float(value)*1000)))
+            _seek_transport(max(0,int(float(value)*1000)))
         elif operation=='nav':
             if _QUEUE_ACTIVE:
                 _queue_move(1 if int(value or 0)>0 else -1)
@@ -517,10 +672,10 @@ def _advance_next():
     global _URI,_META,_NEXT_URI,_NEXT_META
     if not _NEXT_URI:
         raise RuntimeError('Piste suivante non communiquée par le contrôleur externe')
-    _bridge().stop()
+    _stop_transport()
     _URI, _META = _NEXT_URI, _NEXT_META
     _NEXT_URI, _NEXT_META = '', ''
-    _bridge().play(_URI)
+    _start_transport(_URI)
 
 def _action(svc,action,p):
     global _URI,_META,_NEXT_URI,_NEXT_META,_MUTED_PREVIOUS,_QUEUE_ACTIVE
@@ -531,7 +686,7 @@ def _action(svc,action,p):
             uri=p.get('CurrentURI','').strip(); parsed=urllib.parse.urlparse(uri)
             if parsed.scheme not in ('http','https'):raise ValueError('Seuls HTTP(S) sont autorisés')
             with LOCK:
-                bridge.stop();_QUEUE_ACTIVE=False;_URI=uri;_META=p.get('CurrentURIMetaData','');_NEXT_URI='';_NEXT_META='' 
+                _stop_transport();_QUEUE_ACTIVE=False;_URI=uri;_META=p.get('CurrentURIMetaData','');_NEXT_URI='';_NEXT_META=''
             return {}
         if action=='SetNextAVTransportURI':
             uri=p.get('NextURI','').strip()
@@ -555,27 +710,35 @@ def _action(svc,action,p):
             with LOCK:
                 if not _URI:raise ValueError('Aucune URI')
                 state=_state().get('state','STOPPED')
-                if state=='PAUSED_PLAYBACK':bridge.pauseResume()
-                elif state!='PLAYING':bridge.play(_URI)
+                if state=='PAUSED_PLAYBACK':_pause_transport()
+                elif state not in ('PLAYING','TRANSITIONING'):
+                    if _QUEUE_ACTIVE:_play_queue_track()
+                    else:_start_transport(_URI)
             return {}
         if action=='Pause':
-            if _state().get('state')=='PLAYING':bridge.pauseResume()
+            if _state().get('state')=='PLAYING':_pause_transport()
             return {}
         if action=='Stop':
-            _QUEUE_ACTIVE=False
-            bridge.stop();return {}
+            with LOCK:
+                _QUEUE_ACTIVE=False
+                _stop_transport()
+            return {}
         if action=='Seek':
             if p.get('Unit')!='REL_TIME':raise ValueError('Unité Seek non prise en charge')
-            bridge.seek(int(_seconds(p.get('Target','00:00:00'))*1000));return {}
+            _seek_transport(int(_seconds(p.get('Target','00:00:00'))*1000));return {}
         state=_state();transport=state.get('state','STOPPED')
-        if transport not in ('PLAYING','PAUSED_PLAYBACK'):transport='STOPPED'
+        if transport not in ('PLAYING','PAUSED_PLAYBACK','TRANSITIONING'):transport='STOPPED'
         pos=_hms(state.get('position_ms',0));dur=_hms(state.get('duration_ms',0))
-        if action=='GetTransportInfo':return {'CurrentTransportState':transport,'CurrentTransportStatus':'OK','CurrentSpeed':'1'}
+        if action=='GetTransportInfo':return {'CurrentTransportState':transport,'CurrentTransportStatus':'ERROR_OCCURRED' if state.get('error') else 'OK','CurrentSpeed':'1'}
         if action=='GetPositionInfo':return {'Track':'1' if _URI else '0','TrackDuration':dur,'TrackMetaData':_META,'TrackURI':_URI,'RelTime':pos,'AbsTime':pos,'RelCount':'0','AbsCount':'0'}
         if action=='GetMediaInfo':return {'NrTracks':'1' if _URI else '0','MediaDuration':dur,'CurrentURI':_URI,'CurrentURIMetaData':_META,'NextURI':_NEXT_URI,'NextURIMetaData':_NEXT_META,'PlayMedium':'NETWORK','RecordMedium':'NOT_IMPLEMENTED','WriteStatus':'NOT_IMPLEMENTED'}
-        if action=='GetCurrentTransportActions':return {'Actions':('Play,Stop,Pause,Seek'+(',Next' if _NEXT_URI else '')+(',Previous' if _QUEUE_ACTIVE and _QUEUE.snapshot()['index']>0 else '')) if _URI else 'Play'}
+        if action=='GetCurrentTransportActions':return {'Actions':('Play,Stop,Pause'+('' if _USB_REMOTE or _USB_SELECTED() else ',Seek')+(',Next' if _NEXT_URI else '')+(',Previous' if _QUEUE_ACTIVE and _QUEUE.snapshot()['index']>0 else '')) if _URI else 'Play'}
     elif svc=='RenderingControl':
         if p.get('Channel','Master')!='Master':raise ValueError('Channel inconnu')
+        if _USB_REMOTE or _USB_SELECTED():
+            if action=='GetVolume':return {'CurrentVolume':'100'}
+            if action=='GetMute':return {'CurrentMute':'0'}
+            if action in ('SetVolume','SetMute'):raise ValueError('Volume BitPerfect fixe : utilise le DAC')
         if action=='SetVolume':bridge.setVolumePercent(max(0,min(100,int(p.get('DesiredVolume','0')))));return {}
         if action=='GetVolume':return {'CurrentVolume':str(bridge.getVolumePercent())}
         if action=='SetMute':
