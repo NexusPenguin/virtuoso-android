@@ -5,7 +5,7 @@ from pathlib import Path
 import fredplayer_stitch_engine_v0_3 as stitch
 
 VERSION="Beta5.11"
-ANDROID_BUILD="APK_0.965-12"
+ANDROID_BUILD="APK_0.965-13"
 CA_IP_DEFAULT=""
 SERVER_UUID="4d696e69-8398-5721-0101-0018d56fe425"
 CONTENT_PATH=f"/upnp/dev/{SERVER_UUID}/svc/upnp-org/ContentDirectory/action"
@@ -6514,8 +6514,8 @@ body.virt-900.fp-library-navigation .wrap{padding-top:76px!important}
 body.virt-900.fp-album-view .virt-921-nav{display:none!important}
 /* 0.938 — Lecture: fixed 60px transport strip, matching the single top navbar.
    The existing transport, seek, cover, and time handlers remain unchanged. */
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer,
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer.show{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniplayer,
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniplayer.show{
  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
  transform:none!important;width:100%!important;max-width:none!important;
  height:60px!important;min-height:60px!important;max-height:60px!important;
@@ -6524,49 +6524,49 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer.show{
  border-radius:0!important;background:#0c0d12!important;
  box-shadow:none!important;backdrop-filter:none!important;z-index:140!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer.show{display:flex!important;align-items:center!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-progress{background:color-mix(in srgb,var(--adaptive-mini-accent,var(--accent)) 36%,transparent)!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .minileft{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniplayer.show{display:flex!important;align-items:center!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-progress{background:color-mix(in srgb,var(--adaptive-mini-accent,var(--accent)) 36%,transparent)!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minileft{
  position:absolute!important;left:clamp(12px,2.1vw,32px)!important;top:50%!important;
  transform:translateY(-50%)!important;width:calc(50% - 188px)!important;
  display:flex!important;align-items:center!important;gap:9px!important;
  min-width:0!important;max-width:430px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniart{width:42px!important;height:42px!important;flex:none!important;border-radius:7px!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .minititle{font-size:clamp(.75rem,1.05vw,.92rem)!important;line-height:1.13!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .minicontrols{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniart{width:42px!important;height:42px!important;flex:none!important;border-radius:7px!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minititle{font-size:clamp(.75rem,1.05vw,.92rem)!important;line-height:1.13!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minicontrols{
  position:absolute!important;left:50%!important;top:50%!important;
  transform:translate(-50%,-50%)!important;display:flex!important;
  align-items:center!important;justify-content:center!important;gap:9px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .minicontrols .minibtn{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minicontrols .minibtn{
  width:35px!important;height:35px!important;min-width:35px!important;min-height:35px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .minicontrols .minibtn.main,
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .minicontrols .minibtn:nth-child(3){
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minicontrols .minibtn.main,
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minicontrols .minibtn:nth-child(3){
  width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-times-right{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-times-right{
  position:absolute!important;right:clamp(12px,2.1vw,32px)!important;
  top:50%!important;transform:translateY(-50%)!important;
  min-width:145px!important;font-size:.83rem!important;text-align:right!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-time-total,
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-time-detail{text-align:right!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-time-detail{margin-top:2px!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-seekzone{height:9px!important;bottom:0!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .toast{bottom:69px!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-time-total,
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-time-detail{text-align:right!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-time-detail{margin-top:2px!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-seekzone{height:9px!important;bottom:0!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .toast{bottom:69px!important}
 @media(max-width:760px){
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .minileft{width:calc(50% - 115px)!important}
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .minileft .miniart{display:none!important}
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .minicontrols{gap:4px!important}
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-times-right{min-width:100px!important;font-size:.69rem!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minileft{width:calc(50% - 115px)!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minileft .miniart{display:none!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minicontrols{gap:4px!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-times-right{min-width:100px!important;font-size:.69rem!important}
 }
 /* 0.939 — breathing room over the fixed transport, and a reserved Plus control. */
 @media (min-width:900px) and (orientation:landscape){
  body.virt-900.fp-album-view .wrap{padding-top:69px!important;padding-bottom:8px!important}
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus{
  display:inline-flex!important;align-items:center;justify-content:center;
  position:absolute;right:222px;top:50%;transform:translateY(-50%);
  min-width:66px;height:38px;padding:0 13px;
@@ -6574,28 +6574,28 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus{
  color:#f7e9ef;font:inherit;font-size:.81rem;font-weight:650;cursor:pointer;
  z-index:5;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus[aria-expanded="true"]{background:#421c2c;border-color:#c17a9c}
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus[aria-expanded="true"]{background:#421c2c;border-color:#c17a9c}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel{
  position:absolute;bottom:calc(100% + 8px);right:160px;
  padding:12px 16px;border:1px solid #855270;border-radius:12px;
  background:#211923;box-shadow:0 12px 35px #000a;color:#f7e9ef;
  font-size:.83rem;line-height:1.4;z-index:145;max-width:320px;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel[hidden]{display:none!important}
-body:not(.fp-album-view):not(.fp-library-navigation) .mini-plus,body:not(.fp-album-view):not(.fp-library-navigation) .mini-plus-panel{display:none!important}
-@media(max-width:760px){body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus{right:135px;min-width:52px;padding:0 8px;font-size:.72rem}body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel{right:8px}}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel[hidden]{display:none!important}
+body:not(.fp-album-view):not(.fp-library-navigation):not(.fp-playlist-view) .mini-plus,body:not(.fp-album-view):not(.fp-library-navigation):not(.fp-playlist-view) .mini-plus-panel{display:none!important}
+@media(max-width:760px){body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus{right:135px;min-width:52px;padding:0 8px;font-size:.72rem}body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel{right:8px}}
 /* 0.940 — Bottom Plus sits diagonally opposite top Plus and opens upwards.
    Reserve the extra row's 84px above the permanent 60px transport bar. */
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus{
  left:clamp(12px,2.1vw,32px)!important;right:auto!important;
  min-height:43px!important;height:43px!important;min-width:80px!important;
  padding:8px 16px!important;background:#2b1b2c!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .minileft{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minileft{
  left:clamp(114px,10vw,158px)!important;
  width:calc(50% - 255px)!important;max-width:370px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel{
  position:fixed!important;left:0!important;right:0!important;
  top:auto!important;bottom:60px!important;
  width:100%!important;max-width:none!important;height:84px!important;min-height:84px!important;max-height:84px!important;
@@ -6607,16 +6607,16 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel{
  box-shadow:none!important;color:#f7e9ef!important;
  font:inherit!important;font-size:.83rem!important;z-index:139!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation).virt-mini-plus-open .mini-plus-panel:not([hidden]){display:flex!important}
-body.virt-900:is(.fp-album-view,.fp-library-navigation).virt-mini-plus-open .mini-plus{background:#421c2c!important;border-color:#c17a9c!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view).virt-mini-plus-open .mini-plus-panel:not([hidden]){display:flex!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view).virt-mini-plus-open .mini-plus{background:#421c2c!important;border-color:#c17a9c!important}
 @media (min-width:900px) and (orientation:landscape){
  body.virt-900.fp-album-view.virt-mini-plus-open .wrap{
   height:calc(100dvh - 144px)!important;
  }
 }
 @media(max-width:760px){
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus{min-width:65px!important;padding:8px 11px!important}
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .minileft{left:88px!important;width:calc(50% - 180px)!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus{min-width:65px!important;padding:8px 11px!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .minileft{left:88px!important;width:calc(50% - 180px)!important}
 }
 /* 0.941 — Four symmetrical 72px bars in Lecture.
    Keep all existing controls at their current sizes for a functional fit check. */
@@ -6627,11 +6627,11 @@ body.virt-900.fp-album-view .virt-unified-extra-row{
 body.virt-900.fp-album-view .virt-unified-extra-row:not([hidden]){
  height:72px!important;min-height:72px!important;max-height:72px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer,
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer.show{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniplayer,
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniplayer.show{
  height:72px!important;min-height:72px!important;max-height:72px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel{
  bottom:72px!important;height:72px!important;
  min-height:72px!important;max-height:72px!important;
 }
@@ -6646,47 +6646,47 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel{
 body.virt-900.fp-album-view .virt-unified-extra-row:not([hidden]){
  border-top:1px solid #3c303a!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel:not([hidden]){
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel:not([hidden]){
  border-bottom:1px solid #3c303a!important;
 }
 /* 0.943 — Four playback controls migrate to the lower contextual row.
    The upper contextual row retains technical information pending 0.944. */
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel:not([hidden]){
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel:not([hidden]){
  gap:10px!important;justify-content:flex-start!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel #virtPlayerActions{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel #virtPlayerActions{
  display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel .virt-nav-separator{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel .virt-nav-separator{
  display:block!important;width:1px!important;height:28px!important;flex:0 0 1px!important;
  background:#71636d!important;margin:0 2px!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) #virtPlaybackModeSwitch{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #virtPlaybackModeSwitch{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
  min-height:37px!important;min-width:90px!important;padding:8px 14px!important;
  border:1px solid #855270!important;border-radius:999px!important;
  background:#2b1b2c!important;color:#f7e9ef!important;font:inherit!important;
  font-size:.81rem!important;font-weight:650!important;white-space:nowrap!important;cursor:pointer;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel #castAudioButton::after{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel #castAudioButton::after{
  content:attr(data-virt-label)!important;
 }
 body.virt-900.fp-album-view .mode-row:has(> .state){
  justify-content:flex-end!important;
 }
 /* 0.944 — Technical readouts migrate right, without a duplicate engine field. */
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel .virt-player-tech{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel .virt-player-tech{
  display:flex!important;align-items:center!important;justify-content:flex-end!important;
  flex:1 1 auto!important;min-width:0!important;max-width:none!important;
  margin-left:auto!important;gap:clamp(10px,1.5vw,24px)!important;
  grid-template-columns:none!important;overflow:hidden!important;
 }
-body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel .virt-player-tech>span{
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel .virt-player-tech>span{
  display:inline-flex!important;align-items:baseline!important;
  gap:4px!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;
 }
 @media(max-width:1050px){
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .mini-plus-panel .virt-player-tech{
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .mini-plus-panel .virt-player-tech{
   gap:8px!important;font-size:.7rem!important;flex-wrap:wrap!important;
  }
 }
@@ -6881,13 +6881,13 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
 }
 /* 0.963-1 — matching upper/lower Plus pills; maintain exact 72 CSS px transport. */
 @media (orientation:landscape) and (min-width:700px) and (max-height:600px) {
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer,
- body.virt-900:is(.fp-album-view,.fp-library-navigation) .miniplayer.show{
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniplayer,
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .miniplayer.show{
   height:72px!important;min-height:72px!important;max-height:72px!important;
   box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;
   bottom:0!important;top:auto!important;margin:0!important;
  }
- body.virt-900:is(.fp-album-view,.fp-library-navigation) #miniPlus{
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniPlus{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   gap:5px!important;box-sizing:border-box!important;
   height:43px!important;min-height:43px!important;min-width:0!important;
@@ -6896,12 +6896,12 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
   color:#f7e9ef!important;font:inherit!important;font-weight:650!important;
   font-size:inherit!important;line-height:1!important;white-space:nowrap!important;
  }
- body.virt-900:is(.fp-album-view,.fp-library-navigation) #miniPlus::after{content:none!important}
- body.virt-900:is(.fp-album-view,.fp-library-navigation) #miniPlus .virt-unified-plus-chevron{
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniPlus::after{content:none!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniPlus .virt-unified-plus-chevron{
   display:inline-block!important;font-size:.85em!important;line-height:1!important;
   margin-left:0!important;transform:none!important;
  }
- body.virt-900:is(.fp-album-view,.fp-library-navigation) #miniPlus[aria-expanded="true"]{
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniPlus[aria-expanded="true"]{
   background:#421c2c!important;border-color:#c17a9c!important;
  }
 }
@@ -7042,8 +7042,7 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
  body.virt9651-preview #virtUnifiedNav,
  body.virt9651-phone #virtUnifiedNav{display:flex!important}
  body.virt9651-phone .wrap{padding-bottom:0!important}
- body.virt9651-phone #miniplayer,
- body.virt9651-phone #miniPlusPanel{display:none!important}
+ body.virt9651-phone #miniplayer{display:none!important}
  body.virt9651-phone .player-layout,
  body.virt9651-phone .mobile-player-topnav{display:none!important}
  body.virt9651-phone .virt9651-player{display:flex;flex-direction:column;gap:10px;padding:12px 6px 22px;min-height:0}
@@ -7345,14 +7344,100 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
   background:color-mix(in srgb,var(--accent,#b9799e) 30%,#2b1b2c)!important;
  }
 }
+
+/* 0.965-13 — persistent lower controls, independent of an active queue. */
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view):not(.virt9651-phone) #miniplayer.mini-idle{display:flex!important;cursor:default}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer.mini-idle:not(.mini-album-ready) :is(.minileft,.minicontrols,.mini-times-right,.mini-progress,.mini-seekzone){display:none!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer.mini-idle.mini-album-ready :is(.mini-times-right,.mini-progress,.mini-seekzone){display:none!important}
+body.virt-900 #miniPlusPanel #virtPlayerActions button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;transform:none!important;
+ min-height:36px!important;min-width:0!important;width:auto!important;padding:7px 11px!important;gap:4px;
+ border:1px solid #855270!important;border-radius:999px!important;background:#2b1b2c!important;color:#f7e9ef!important;
+ font:inherit!important;font-size:.81rem!important;font-weight:650!important;white-space:nowrap;box-shadow:none!important;
+}
+body.virt-900 #miniPlusPanel #virtPlayerActions button svg{display:none!important}
+body.virt-900 #miniPlusPanel #qualityAudioButton::after{content:none!important}
+body.virt-900 #miniPlusPanel #virtPlayerActions #qualityAudioButton svg{display:inline-block!important;width:16px;height:16px;flex:none}
+body.virt-900:not(.fp-album-view) #miniPlusPanel :is(#playerVisualToggle,.virt-album-only,.virt-player-tech){display:none!important}
+body.virt-900:is(.fp-library-navigation,.fp-playlist-view) .wrap{padding-bottom:84px!important}
+@media(max-width:700px) and (orientation:portrait){
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-transport #miniPlusPortrait{
+  width:auto!important;min-width:54px!important;padding:0 10px;border-radius:999px!important;font-size:.72rem!important;display:inline-flex!important;gap:4px;justify-content:center;
+ }
+ body.virt-900.fp-album-view.virt9651-phone #miniPlusPortrait[aria-expanded="true"]{background:#421c2c!important;border-color:#c17a9c!important}
+}
+
+/* 0.965-13 — the extra playback row is below the transport, not above it.
+   Use actual height for narrow/wrapped rows; the normal 72px is retained. */
+body.virt-900{--virt-lower-height:72px;--virt-lower-offset:0px;--virt-bottom-safe:env(safe-area-inset-bottom,0px)}
+body.virt-900.virt-mini-plus-open{--virt-lower-offset:var(--virt-lower-height)}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer{
+ bottom:calc(var(--virt-lower-offset) + var(--virt-bottom-safe))!important;
+ transition:bottom .18s ease,background .35s ease,border-color .35s ease!important;
+}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniPlusPanel{
+ bottom:var(--virt-bottom-safe)!important;height:auto!important;min-height:72px!important;
+ max-height:45vh!important;max-height:max(72px,45dvh)!important;box-sizing:border-box!important;
+ flex-wrap:wrap!important;gap:6px!important;padding:6px clamp(8px,2.1vw,32px)!important;
+ overflow-x:hidden!important;overflow-y:auto!important;align-content:center!important;
+}
+body.virt-900.virt-mini-plus-open #miniPlusPanel:not([hidden]){animation:virtLowerSlideIn .18s ease both}
+@keyframes virtLowerSlideIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+body.virt-900 #miniPlusPanel #virtPlayerActions{flex:0 1 auto!important;min-width:0!important;max-width:100%;flex-wrap:wrap;gap:7px!important}
+body.virt-900 #miniPlusPanel .virt-player-tech{flex:1 1 270px!important;flex-wrap:wrap;min-width:0!important;overflow:visible!important;gap:4px 10px!important}
+body.virt-900 #miniPlusPanel #virtPlaybackModeSwitch{min-width:0!important;padding:7px 10px!important}
+body.virt-900:is(.fp-library-navigation,.fp-playlist-view) .wrap{padding-bottom:calc(84px + var(--virt-lower-offset) + var(--virt-bottom-safe))!important}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .toast{bottom:calc(78px + var(--virt-lower-offset) + var(--virt-bottom-safe))!important}
+@media (orientation:landscape) and (min-width:700px){
+ body.virt-900.fp-album-view.virt-mini-plus-open .wrap{height:calc(100dvh - 72px - var(--virt-lower-offset) - var(--virt-bottom-safe))!important}
+}
+@media (max-width:699px), (max-width:760px) and (orientation:portrait){
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view):not(.virt9651-phone) #miniplayer.show{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-rows:27px 38px;gap:0 5px;padding:2px 8px 5px!important;
+ }
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer :is(.minileft,.minicontrols,.mini-times-right,#miniPlus){
+  position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;
+ }
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .minileft{grid-column:1/3;grid-row:1;width:100%!important;max-width:none!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .mini-times-right{grid-column:3;grid-row:1;min-width:0!important;line-height:1!important;white-space:nowrap}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .minicontrols{grid-column:2/4;grid-row:2;justify-self:center;gap:6px!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .minicontrols .minibtn{height:35px!important;min-height:35px!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .minicontrols .minibtn.main,
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .minicontrols .minibtn:nth-child(3){height:38px!important;min-height:38px!important}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer #miniPlus{grid-column:1;grid-row:2;width:auto!important;min-width:58px!important;height:36px!important;min-height:36px!important;padding:0 8px!important;justify-self:start}
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view):not(.virt9651-phone) #miniplayer.mini-idle:not(.mini-album-ready){display:flex!important;align-items:center!important}
+ body.virt-900 #miniPlusPanel #virtPlayerActions{gap:4px!important}
+ body.virt-900 #miniPlusPanel .virt-nav-separator{margin:0!important;height:22px!important}
+ body.virt-900 #miniPlusPanel #virtPlayerActions button{padding:7px 8px!important}
+ body.virt-900 #miniPlusPanel .virt-player-tech{flex:1 0 100%!important;justify-content:center!important}
+}
+@media (orientation:portrait) and (min-width:701px), (orientation:landscape) and (max-width:699px){
+ body.virt-900.fp-album-view:not(.virt9651-phone) .wrap{padding-bottom:calc(84px + var(--virt-lower-offset) + var(--virt-bottom-safe))!important}
+}
+@media(max-width:700px) and (orientation:portrait){
+ body.virt-900.fp-album-view.virt9651-phone.virt-mini-plus-open .wrap{
+  height:calc(100dvh - var(--virt-lower-offset) - var(--virt-bottom-safe))!important;
+  min-height:0!important;
+ }
+ body.virt-900.fp-album-view.virt9651-phone.virt-mini-plus-open .virt9651-player{
+  height:calc(100dvh - 102px - var(--virt-lower-offset) - var(--virt-bottom-safe))!important;
+  min-height:0!important;row-gap:0!important;
+ }
+ body.virt-900.fp-album-view.virt9651-phone .toast{bottom:calc(12px + var(--virt-lower-offset) + var(--virt-bottom-safe))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer{transition:none!important}
+ body.virt-900.virt-mini-plus-open #miniPlusPanel:not([hidden]){animation:none!important}
+}
 </style></head><body><div class="wrap">
-<nav id="virtUnifiedNav" class="virt-unified-nav virt-910 virt-source-control" aria-label="Barre Virtuoso commune"><button type="button" id="virtUnifiedSourceButton" class="virt-unified-brand source-title" aria-label="Choisir une bibliothèque" aria-haspopup="true" aria-controls="virtUnifiedSourceMenu" aria-expanded="false" onclick="toggleQuickSources(event)"><span class="virt-unified-logo" aria-hidden="true"><svg viewBox="0 0 48 42" width="43" height="37" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10Q10 28 16 36Q21 17 29 12Q33 9 45 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12Q31 6 37 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg></span><span class="virt-unified-word">Virtuoso</span><span class="virt-unified-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedSourceMenu" class="quick-source-menu" role="group" aria-label="Bibliothèques musicales"></div><span class="virt-nav-separator" aria-hidden="true"></span><div class="virt-nav-pill" role="group" aria-label="Artistes ou Albums"><span class="virt-pill-glider" aria-hidden="true"></span><div class="virt-artist-control"><button type="button" class="virt-artist-button virt-selected" aria-pressed="true" aria-label="Artistes : un deuxième appui ouvre le classement" aria-haspopup="true" aria-expanded="false" aria-controls="virtUnifiedArtistMenu" data-virt-target="artists" onclick="virtArtistPress(event)">Artistes ▾</button><div id="virtUnifiedArtistMenu" class="virt-artist-menu" role="group" aria-label="Mode de classement des artistes"><button type="button" data-group="artist" onclick="chooseArtistGrouping('artist')">Artistes</button><button type="button" data-group="albumartist" onclick="chooseArtistGrouping('albumartist')">Artistes de l’album</button></div></div><button type="button" class="virt-albums-button" aria-pressed="false" data-virt-target="albums" onclick="virtUnifiedNavigateAlbums()">Albums</button></div><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-settings" aria-label="Réglages" title="Réglages" onclick="window.location.href='/settings'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21h-4v-.04A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H3v-4h.04A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88L4.2 7.06 7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.04V3h4v.04A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 20.96 10H21v4h-.04A1.7 1.7 0 0 0 19.4 15Z"/></svg></button><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-search" aria-label="Rechercher" title="Recherche" onclick="virtOpenSearch()"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg></button><div id="virtUnifiedVolume" class="virt-unified-volume" aria-label="Volume de lecture"><div id="mpf3-volume" class="mpf3-volume"><span id="mpf3-vol-icon" aria-hidden="true">◖</span><input id="mpf3-volume-range" type="range" min="0" max="100" value="0" oninput="previewMpf3Volume(this.value)" onchange="commitMpf3Volume(this.value)" aria-label="Volume audio"><span id="mpf3-volume-value">—</span></div></div><div class="virt-unified-sort" role="group" aria-label="Trier les pochettes"><button type="button" class="virt-unified-sort-reverse" onclick="virtReverseSort()" title="Inverser le sens de tri" aria-label="Inverser le sens de tri">↕</button><span class="virt-unified-sort-label">Trier</span><button type="button" class="virt-unified-sort-mode" onclick="virtCycleUnifiedSort()" aria-label="Choisir le classement">Alpha</button></div><span class="virt-nav-separator virt-unified-sort-divider" aria-hidden="true"></span><div class="virt-unified-aspect"><button type="button" class="virt-unified-aspect-trigger" aria-label="Aspect des pochettes" aria-expanded="false" aria-controls="virtUnifiedAspectPanel" onclick="virtToggleVisual()">Aspect ▾</button><div id="virtUnifiedAspectPanel" class="virt-visual-pop virt-unified-aspect-panel" hidden><div class="virt-visual-size"><label for="virtUnifiedCoverRange">Taille des pochettes</label><input id="virtUnifiedCoverRange" type="range" min="90" max="250" step="5" value="150" oninput="virtSetCoverSize(this.value)"></div><div class="virt-visual-ratio"><label for="virtUnifiedRatioRange">Apparence des pochettes</label><input id="virtUnifiedRatioRange" type="range" min="100" max="128" step="1" value="107" oninput="virtSetCoverRatio(this.value)"></div></div></div><button type="button" id="virtDiscographyButton" class="virt-discography-button" onclick="virtToggleDiscography()" aria-pressed="false" title="Afficher la discographie de cet artiste">Discographie</button><span class="virt-nav-separator virt-discography-divider" aria-hidden="true"></span><button type="button" id="virtUnifiedLyrics" class="virt-unified-lyrics" onclick="virtToggleUnifiedLyrics()" disabled title="Vérification des paroles…">Paroles</button><span class="virt-nav-separator virt-unified-lyrics-divider" aria-hidden="true"></span><span class="virt-nav-separator virt-unified-plus-divider" aria-hidden="true"></span><button type="button" class="virt-unified-plus" aria-label="Afficher les informations complémentaires" title="Plus" aria-expanded="false" aria-controls="virtUnifiedExtraRow" onclick="virtToggleUnifiedPlus()">Plus <span class="virt-unified-plus-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedExtraRow" class="virt-unified-extra-row" hidden><div id="virtPlayerContextNav" class="virt-player-context-nav" aria-label="Navigation de la lecture"><button type="button" onclick="showSide('playlist')">File d’attente</button><button type="button" onclick="openPlaylist()">Playlists</button><button type="button" onclick="filtersSoon()">Filtres</button></div><div id="virtDiscographyTools" class="virt-discography-tools" hidden><div class="virt-discography-aspect"><button type="button" onclick="virtDiscographyToggleAspect()" aria-expanded="false" id="virtDiscographyAspectButton">Aspect ▾</button><div id="virtDiscographyAspectMenu" class="virt-discography-aspect-menu" hidden><label>Taille <input type="range" min="70" max="185" step="5" oninput="virtDiscographySetSize(this.value)" id="virtDiscographySize"></label><label>Proportions <input type="range" min="100" max="128" step="1" oninput="virtDiscographySetRatio(this.value)" id="virtDiscographyRatio"></label></div></div><button type="button" id="virtDiscographySortButton" onclick="virtDiscographyToggleSort()">Trier : Chrono ▾</button></div><div id="virtPlayerActions" class="virt-player-actions" aria-label="Commandes audio"></div><div class="virt-player-tech" aria-label="Informations techniques de lecture"><span><b>Format</b><span id="virtPlusCodec">—</span></span><span><b>Bitrate</b><span id="virtPlusBitrate">—</span></span><span><b>Échantillon</b><span id="virtPlusSample">—</span></span><span><b>Débit</b><span id="virtPlusBits">—</span></span></div><button type="button" class="virt-unified-genres" onclick="virtGoGenres()" title="Afficher les genres musicaux">Genres ▾</button><div class="virt-unified-library-stats" aria-label="Informations sur la bibliothèque"><strong>Bibliothèque</strong><span>Artistes <b id="virtUnifiedStatArtists">—</b></span><span>Albums <b id="virtUnifiedStatAlbums">—</b></span><span>Titres <b id="virtUnifiedStatTracks">—</b></span><span>Durée <b id="virtUnifiedStatDuration">—</b></span></div></div></nav>
-<div class="head"><div class="head-identity"><button id="brand" class="brand source-title" type="button" aria-label="Choisir une source musicale" aria-haspopup="true" aria-expanded="false" aria-controls="quickSourceMenu" onclick="toggleQuickSources(event)">Virtuoso ▾</button><div id="quickSourceMenu" class="quick-source-menu" role="group" aria-label="Sources musicales"></div><div class="version">(Beta5.11 · APK_0.965-12)</div><div id="crumb" class="crumb">Artistes</div></div><div id="headAlbum" class="head-album"></div>
+<nav id="virtUnifiedNav" class="virt-unified-nav virt-910 virt-source-control" aria-label="Barre Virtuoso commune"><button type="button" id="virtUnifiedSourceButton" class="virt-unified-brand source-title" aria-label="Choisir une bibliothèque" aria-haspopup="true" aria-controls="virtUnifiedSourceMenu" aria-expanded="false" onclick="toggleQuickSources(event)"><span class="virt-unified-logo" aria-hidden="true"><svg viewBox="0 0 48 42" width="43" height="37" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10Q10 28 16 36Q21 17 29 12Q33 9 45 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12Q31 6 37 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg></span><span class="virt-unified-word">Virtuoso</span><span class="virt-unified-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedSourceMenu" class="quick-source-menu" role="group" aria-label="Bibliothèques musicales"></div><span class="virt-nav-separator" aria-hidden="true"></span><div class="virt-nav-pill" role="group" aria-label="Artistes ou Albums"><span class="virt-pill-glider" aria-hidden="true"></span><div class="virt-artist-control"><button type="button" class="virt-artist-button virt-selected" aria-pressed="true" aria-label="Artistes : un deuxième appui ouvre le classement" aria-haspopup="true" aria-expanded="false" aria-controls="virtUnifiedArtistMenu" data-virt-target="artists" onclick="virtArtistPress(event)">Artistes ▾</button><div id="virtUnifiedArtistMenu" class="virt-artist-menu" role="group" aria-label="Mode de classement des artistes"><button type="button" data-group="artist" onclick="chooseArtistGrouping('artist')">Artistes</button><button type="button" data-group="albumartist" onclick="chooseArtistGrouping('albumartist')">Artistes de l’album</button></div></div><button type="button" class="virt-albums-button" aria-pressed="false" data-virt-target="albums" onclick="virtUnifiedNavigateAlbums()">Albums</button></div><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-settings" aria-label="Réglages" title="Réglages" onclick="window.location.href='/settings'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21h-4v-.04A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H3v-4h.04A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88L4.2 7.06 7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.04V3h4v.04A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 20.96 10H21v4h-.04A1.7 1.7 0 0 0 19.4 15Z"/></svg></button><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-search" aria-label="Rechercher" title="Recherche" onclick="virtOpenSearch()"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg></button><div id="virtUnifiedVolume" class="virt-unified-volume" aria-label="Volume de lecture"><div id="mpf3-volume" class="mpf3-volume"><span id="mpf3-vol-icon" aria-hidden="true">◖</span><input id="mpf3-volume-range" type="range" min="0" max="100" value="0" oninput="previewMpf3Volume(this.value)" onchange="commitMpf3Volume(this.value)" aria-label="Volume audio"><span id="mpf3-volume-value">—</span></div></div><div class="virt-unified-sort" role="group" aria-label="Trier les pochettes"><button type="button" class="virt-unified-sort-reverse" onclick="virtReverseSort()" title="Inverser le sens de tri" aria-label="Inverser le sens de tri">↕</button><span class="virt-unified-sort-label">Trier</span><button type="button" class="virt-unified-sort-mode" onclick="virtCycleUnifiedSort()" aria-label="Choisir le classement">Alpha</button></div><span class="virt-nav-separator virt-unified-sort-divider" aria-hidden="true"></span><div class="virt-unified-aspect"><button type="button" class="virt-unified-aspect-trigger" aria-label="Aspect des pochettes" aria-expanded="false" aria-controls="virtUnifiedAspectPanel" onclick="virtToggleVisual()">Aspect ▾</button><div id="virtUnifiedAspectPanel" class="virt-visual-pop virt-unified-aspect-panel" hidden><div class="virt-visual-size"><label for="virtUnifiedCoverRange">Taille des pochettes</label><input id="virtUnifiedCoverRange" type="range" min="90" max="250" step="5" value="150" oninput="virtSetCoverSize(this.value)"></div><div class="virt-visual-ratio"><label for="virtUnifiedRatioRange">Apparence des pochettes</label><input id="virtUnifiedRatioRange" type="range" min="100" max="128" step="1" value="107" oninput="virtSetCoverRatio(this.value)"></div></div></div><button type="button" id="virtDiscographyButton" class="virt-discography-button" onclick="virtToggleDiscography()" aria-pressed="false" title="Afficher la discographie de cet artiste">Discographie</button><span class="virt-nav-separator virt-discography-divider" aria-hidden="true"></span><button type="button" id="virtUnifiedLyrics" class="virt-unified-lyrics" onclick="virtToggleUnifiedLyrics()" disabled title="Vérification des paroles…">Paroles</button><span class="virt-nav-separator virt-unified-lyrics-divider" aria-hidden="true"></span><span class="virt-nav-separator virt-unified-plus-divider" aria-hidden="true"></span><button type="button" class="virt-unified-plus" aria-label="Afficher les informations complémentaires" title="Plus" aria-expanded="false" aria-controls="virtUnifiedExtraRow" onclick="virtToggleUnifiedPlus()">Plus <span class="virt-unified-plus-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedExtraRow" class="virt-unified-extra-row" hidden><div id="virtPlayerContextNav" class="virt-player-context-nav" aria-label="Navigation de la lecture"><button type="button" onclick="showSide('playlist')">File d’attente</button><button type="button" onclick="openPlaylist()">Playlists</button><button type="button" onclick="filtersSoon()">Filtres</button></div><div id="virtDiscographyTools" class="virt-discography-tools" hidden><div class="virt-discography-aspect"><button type="button" onclick="virtDiscographyToggleAspect()" aria-expanded="false" id="virtDiscographyAspectButton">Aspect ▾</button><div id="virtDiscographyAspectMenu" class="virt-discography-aspect-menu" hidden><label>Taille <input type="range" min="70" max="185" step="5" oninput="virtDiscographySetSize(this.value)" id="virtDiscographySize"></label><label>Proportions <input type="range" min="100" max="128" step="1" oninput="virtDiscographySetRatio(this.value)" id="virtDiscographyRatio"></label></div></div><button type="button" id="virtDiscographySortButton" onclick="virtDiscographyToggleSort()">Trier : Chrono ▾</button></div><button type="button" class="virt-unified-genres" onclick="virtGoGenres()" title="Afficher les genres musicaux">Genres ▾</button><div class="virt-unified-library-stats" aria-label="Informations sur la bibliothèque"><strong>Bibliothèque</strong><span>Artistes <b id="virtUnifiedStatArtists">—</b></span><span>Albums <b id="virtUnifiedStatAlbums">—</b></span><span>Titres <b id="virtUnifiedStatTracks">—</b></span><span>Durée <b id="virtUnifiedStatDuration">—</b></span></div></div></nav>
+<div class="head"><div class="head-identity"><button id="brand" class="brand source-title" type="button" aria-label="Choisir une source musicale" aria-haspopup="true" aria-expanded="false" aria-controls="quickSourceMenu" onclick="toggleQuickSources(event)">Virtuoso ▾</button><div id="quickSourceMenu" class="quick-source-menu" role="group" aria-label="Sources musicales"></div><div class="version">(Beta5.11 · APK_0.965-13)</div><div id="crumb" class="crumb">Artistes</div></div><div id="headAlbum" class="head-album"></div>
 <div class="top-center"><button id="artistViewToggle" class="navbtn artist-view-toggle" onclick="toggleArtistView()" title="Mode Mur" aria-label="Changer l’affichage des artistes">▦</button><button id="albumViewToggle" class="navbtn artist-view-toggle" onclick="toggleAlbumView()" title="Mode Liste" aria-label="Changer l’affichage des albums" style="display:none">☰</button><button class="navbtn on" data-nav="artists" id="artistGroupingNav" onclick="artists()">Artistes</button><button class="navbtn" data-nav="albums" onclick="contextualAlbums()">Albums</button><button class="navbtn" data-nav="playlist" onclick="openPlaylist()">Playlist</button><button class="navbtn" data-nav="filters" onclick="window.location.href='/filters'">Filtres</button><button id="filterQuickToggle" class="filter-state-capsule" onclick="toggleFiltersView(event)" title="Défiltrer" aria-label="Défiltrer"><svg class="funnel-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5.2l-4 2V13L3 5z" fill="currentColor"/><line class="filter-slash" x1="4" y1="3" x2="20" y2="21" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button></div>
 <div class="top-right"><div class="settings-wrap"><button class="btn header-gear" onclick="window.location.href='/settings'" title="Réglages">⚙</button><div id="settingsMenu" class="settings-menu"><div class="settings-title">Bibliothèque</div><div class="settings-library">CA1000T</div><div class="settings-title">Réglages</div><button id="artistGroupingChoice" onclick="toggleArtistGrouping()">Tu préfères voir tes artistes directement ? Clique ici…</button><button onclick="refreshLibrary()">Sésame, rafraîchis-toi !</button><button onclick="window.location.href='/upnp'">Sources et sorties audio</button><div class="settings-title">Apparence</div><button onclick="window.location.href='/appearance'">Couleurs et apparence</button><button onclick="showVersion();settingsMenu.classList.remove('show')">Version de FredPlayer</button></div></div></div></div>
 <div id="content"><div class="cs fp-library-wait fp-first-scan"><span class="spin"></span><div class="scan-panel"><div class="scan-title">Je découvre ta bibliothèque…</div><div class="scan-sub">Première indexation en cours. Merci pour ta patience : MP3F prépare les artistes, albums et pochettes pour les prochains démarrages.</div><div id="scanCounter" class="scan-counter">Préparation du scan…</div></div></div></div><div id="bottomnav" class="bottom-nav"></div></div>
 
-<div id="miniplayer" class="miniplayer" title="Cliquer sur le bandeau pour se déplacer dans la piste" onclick="seekFromMiniPlayer(event)"><div id="miniProgress" class="mini-progress"></div><div class="mini-seekzone" title="Cliquer ici pour se déplacer dans la piste"></div><div class="minileft" title="Revenir à la lecture en cours" onclick="event.stopPropagation();miniBarClick()"><img id="miniart" class="miniart"><div class="minitext"><div id="minititle" class="minititle">—</div><div id="minisub" class="minisub">—</div></div></div><div class="minicontrols"><button class="minibtn" onclick="event.stopPropagation();prev()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9v14" stroke-width="2.7"/><path d="M23 9.5 12 16 23 22.5Z" fill="currentColor" stroke="none"/></svg></button><button id="minipp" class="minibtn main" onclick="event.stopPropagation();miniPlayPause()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8.5 24 16 12 23.5Z" fill="currentColor" stroke="none"/></svg></button><button class="minibtn" onclick="event.stopPropagation();stopit()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="9.5" y="9.5" width="13" height="13" rx=".8" fill="currentColor" stroke="none"/></svg></button><button class="minibtn" onclick="event.stopPropagation();nextTrack()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M23 9v14" stroke-width="2.7"/><path d="M9 9.5 20 16 9 22.5Z" fill="currentColor" stroke="none"/></svg></button></div><button type="button" class="mini-plus" id="miniPlus" aria-expanded="false" aria-controls="miniPlusPanel" onclick="event.stopPropagation();virtToggleMiniPlus()">Plus <span class="virt-unified-plus-chevron" aria-hidden="true">▴</span></button><div class="mini-times-right"><div class="mini-time-total"><span id="miniDuration">0:00</span></div><div class="mini-time-detail"><span id="miniElapsed">−0:00</span><span class="mini-time-sep"> / </span><span id="miniRemaining">0:00</span></div></div></div><div id="miniPlusPanel" class="mini-plus-panel" hidden><button id="virtPlaybackModeSwitch" type="button" onclick="setPlaybackModeOnly((albumInfo&&albumInfo.mode)==='gapless'?'normal':'gapless')">Gapless</button><span class="virt-nav-separator" aria-hidden="true"></span></div><dialog id="virtSearchDialog" class="virt-search-dialog"><form onsubmit="return virtCommitSearch(event)"><strong id="virtSearchTitle">Rechercher dans la vue</strong><input id="virtSearchInput" placeholder="Artiste ou album…" autocomplete="off" aria-label="Rechercher"><button type="button" onclick="document.getElementById('virtSearchDialog').close()">Fermer</button></form></dialog><div id="toast" class="toast"></div><script>
+<div id="miniplayer" class="miniplayer mini-idle" title="Cliquer sur le bandeau pour se déplacer dans la piste" onclick="seekFromMiniPlayer(event)"><div id="miniProgress" class="mini-progress"></div><div class="mini-seekzone" title="Cliquer ici pour se déplacer dans la piste"></div><div class="minileft" title="Revenir à la lecture en cours" onclick="event.stopPropagation();miniBarClick()"><img id="miniart" class="miniart"><div class="minitext"><div id="minititle" class="minititle">—</div><div id="minisub" class="minisub">—</div></div></div><div class="minicontrols"><button class="minibtn" onclick="event.stopPropagation();prev()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9v14" stroke-width="2.7"/><path d="M23 9.5 12 16 23 22.5Z" fill="currentColor" stroke="none"/></svg></button><button id="minipp" class="minibtn main" onclick="event.stopPropagation();miniPlayPause()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8.5 24 16 12 23.5Z" fill="currentColor" stroke="none"/></svg></button><button class="minibtn" onclick="event.stopPropagation();stopit()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="9.5" y="9.5" width="13" height="13" rx=".8" fill="currentColor" stroke="none"/></svg></button><button class="minibtn" onclick="event.stopPropagation();nextTrack()"><svg class="transport-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M23 9v14" stroke-width="2.7"/><path d="M9 9.5 20 16 9 22.5Z" fill="currentColor" stroke="none"/></svg></button></div><button type="button" class="mini-plus" id="miniPlus" aria-expanded="false" aria-controls="miniPlusPanel" onclick="event.stopPropagation();virtToggleMiniPlus(event)">Plus <span class="virt-unified-plus-chevron" aria-hidden="true">▴</span></button><div class="mini-times-right"><div class="mini-time-total"><span id="miniDuration">0:00</span></div><div class="mini-time-detail"><span id="miniElapsed">−0:00</span><span class="mini-time-sep"> / </span><span id="miniRemaining">0:00</span></div></div></div><div id="miniPlusPanel" class="mini-plus-panel" hidden><button id="virtPlaybackModeSwitch" type="button" onclick="setPlaybackModeOnly((albumInfo&&albumInfo.mode)==='gapless'?'normal':'gapless')">Gapless</button><span class="virt-nav-separator" aria-hidden="true"></span><div id="virtPlayerActions" class="virt-player-actions" aria-label="Commandes audio"><button id="castAudioButton" class="art-tool" data-virt-label="Cast" onclick="openCastDestinations(event)" title="Choisir une destination audio" aria-label="Cast et destinations"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="23" height="18" rx="2"/><path d="M5 19a8 8 0 0 1 8 8M5 13a14 14 0 0 1 14 14"/><circle cx="6" cy="26" r="1.4" fill="currentColor" stroke="none"/></svg></button><span class="virt-nav-separator" aria-hidden="true"></span><button id="qualityAudioButton" class="art-tool" onclick="openAudioQuality(event)" title="Rendu" aria-label="Rendu"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="3" fill="#171b20"/><circle cx="22" cy="16" r="3" fill="#171b20"/><circle cx="15" cy="23" r="3" fill="#171b20"/></svg><span>Rendu</span></button><span class="virt-nav-separator virt-album-only" aria-hidden="true"></span><button id="playerVisualToggle" class="player-visual-toggle" onclick="togglePlayerVisual()" title="Afficher le VU-mètre" aria-label="Afficher le VU-mètre"></button></div><div class="virt-player-tech" aria-label="Informations techniques de lecture"><span><b>Format</b><span id="virtPlusCodec">—</span></span><span><b>Bitrate</b><span id="virtPlusBitrate">—</span></span><span><b>Échantillon</b><span id="virtPlusSample">—</span></span><span><b>Débit</b><span id="virtPlusBits">—</span></span></div></div><dialog id="virtSearchDialog" class="virt-search-dialog"><form onsubmit="return virtCommitSearch(event)"><strong id="virtSearchTitle">Rechercher dans la vue</strong><input id="virtSearchInput" placeholder="Artiste ou album…" autocomplete="off" aria-label="Rechercher"><button type="button" onclick="document.getElementById('virtSearchDialog').close()">Fermer</button></form></dialog><div id="toast" class="toast"></div><script>
 /* 0.964 — Move the ORIGINAL library controls (and event handlers) into the
    portrait Plus row; restore their exact DOM positions outside portrait. */
 const virtPortraitSlots=[];
@@ -7396,53 +7481,45 @@ window.addEventListener('orientationchange',virtReflowPortraitTools);
 new MutationObserver(virtReflowPortraitTools).observe(document.body,{attributes:true,attributeFilter:['class']});
 setTimeout(virtReflowPortraitTools,0);
 
-// 0.951 — A single inactivity timeout for both 72px contextual rows.
-const virtContextDelay=8000;
-const virtContextUpperDelay=5000;
+// 0.965-13 — independent contextual rows, each with an 8s inactivity delay.
+const virtContextUpperDelay=8000,virtLowerDelay=8000;
 const virtSmallLandscape=()=>window.matchMedia('(orientation:landscape) and (min-width:700px) and (max-height:600px)').matches;
 const virtSmallPortrait=()=>window.matchMedia('(orientation:portrait) and (max-width:700px)').matches;
 const virtSupportsContextAutoHide=()=>document.body.classList.contains('fp-album-view')||
  ((virtSmallLandscape()||virtSmallPortrait())&&document.body.classList.contains('fp-library-navigation'));
-let virtContextTimer=null,virtContextPointerDown=false;
-function virtContextOpen(){
- return virtSupportsContextAutoHide()&&
-  (document.body.classList.contains('virt-unified-plus-open')||
-   document.body.classList.contains('virt-mini-plus-open'));
-}
+let virtContextTimer=null,virtContextGeneration=0,virtContextPointerDown=false;
+function virtContextOpen(){return virtSupportsContextAutoHide()&&document.body.classList.contains('virt-unified-plus-open')}
+function virtContextCancel(){clearTimeout(virtContextTimer);virtContextTimer=null;virtContextGeneration++}
 function virtContextClose(){
- clearTimeout(virtContextTimer);virtContextTimer=null;
- if(!virtSupportsContextAutoHide())return;
+ virtContextCancel();virtContextPointerDown=false;
  const upper=document.getElementById('virtUnifiedExtraRow'),upBtn=document.querySelector('.virt-unified-plus');
- const lower=document.getElementById('miniPlusPanel'),downBtn=document.getElementById('miniPlus');
+ const wasOpen=document.body.classList.contains('virt-unified-plus-open')||(upper&&!upper.hidden);
  if(upper)upper.hidden=true;if(upBtn)upBtn.setAttribute('aria-expanded','false');
- if(lower)lower.hidden=true;if(downBtn)downBtn.setAttribute('aria-expanded','false');
- document.body.classList.remove('virt-unified-plus-open','virt-mini-plus-open');
- // The portrait library's Aspect popover belongs to the contextual Plus bar.
- virtVisualOpen=false;
- virtSyncVisualPanels();
+ document.body.classList.remove('virt-unified-plus-open');
+ if(!wasOpen)return;
+ // Keep the historical Aspect and discography cleanup of the upper row.
+ virtVisualOpen=false;virtSyncVisualPanels();
  const aspect=document.getElementById('virtDiscographyAspectMenu'),aspectButton=document.getElementById('virtDiscographyAspectButton');
  if(aspect)aspect.hidden=true;if(aspectButton)aspectButton.setAttribute('aria-expanded','false');
  virtDiscographyAspectOpen=false;clearTimeout(virtDiscographyIdle);
 }
 function virtContextReset(){
- clearTimeout(virtContextTimer);virtContextTimer=null;
+ virtContextCancel();
  // The second row stays open while consulting the phone discography.
  if(document.body.classList.contains('virt9651-phone')&&typeof virt9651Central!=='undefined'&&virt9651Central==='disco')return;
  if(!virtContextOpen()||virtContextPointerDown)return;
- virtContextTimer=setTimeout(()=>{if(!virtContextPointerDown)virtContextClose()},
-  document.body.classList.contains('virt-unified-plus-open')?virtContextUpperDelay:virtContextDelay);
+ const generation=virtContextGeneration;
+ virtContextTimer=setTimeout(()=>{if(generation===virtContextGeneration&&virtContextOpen()&&!virtContextPointerDown)virtContextClose()},virtContextUpperDelay);
 }
 function virtContextEvent(e){
  if(!virtContextOpen())return;
  const target=e.target;
- if(target&&target.closest&&target.closest('#virtUnifiedExtraRow,#virtUnifiedAspectPanel,#miniPlusPanel,#virtDiscographyAspectMenu,#virtDiscographyWall,#sidepanel')){
-  virtContextReset();
- }
+ if(target&&target.closest&&target.closest('#virtUnifiedExtraRow,#virtUnifiedAspectPanel,#virtDiscographyAspectMenu,#virtDiscographyWall,#sidepanel'))virtContextReset();
 }
 document.addEventListener('pointerdown',e=>{
  if(!virtContextOpen())return;
- if(e.target.closest&&e.target.closest('#virtUnifiedExtraRow,#virtUnifiedAspectPanel,#miniPlusPanel,#virtDiscographyAspectMenu')){
-  virtContextPointerDown=true;clearTimeout(virtContextTimer);virtContextTimer=null;
+ if(e.target.closest&&e.target.closest('#virtUnifiedExtraRow,#virtUnifiedAspectPanel,#virtDiscographyAspectMenu')){
+  virtContextPointerDown=true;virtContextCancel();
  }
 },true);
 document.addEventListener('pointerup',()=>{if(virtContextPointerDown){virtContextPointerDown=false;virtContextReset()}},true);
@@ -7451,24 +7528,146 @@ document.addEventListener('input',virtContextEvent,true);
 document.addEventListener('keydown',virtContextEvent,true);
 document.addEventListener('scroll',virtContextEvent,true);
 
-function virtToggleMiniPlus(){
- const btn=document.getElementById('miniPlus'),panel=document.getElementById('miniPlusPanel');
- if(!btn||!panel)return;
- const opening=panel.hidden;
- if(opening){
-  const topRow=document.getElementById('virtUnifiedExtraRow');
-  const topBtn=document.querySelector('.virt-unified-plus');
-  if(topRow)topRow.hidden=true;
-  if(topBtn)topBtn.setAttribute('aria-expanded','false');
-  document.body.classList.remove('virt-unified-plus-open');
+let virtLowerTimer=null,virtLowerGeneration=0,virtLowerAnchor=null,virtLowerView=null,virtLowerPageHidden=false;
+const virtLowerPointers=new Set(),virtLowerPopups=new Set();
+function virtLowerOpen(){
+ const panel=document.getElementById('miniPlusPanel');
+ return !!(panel&&!panel.hidden&&document.body.classList.contains('virt-mini-plus-open'));
+}
+function virtLowerCancel(){clearTimeout(virtLowerTimer);virtLowerTimer=null;virtLowerGeneration++}
+function virtLowerAnchorValid(){
+ return !!(virtLowerAnchor&&virtLowerAnchor.isConnected&&virtLowerView===view&&
+   (document.body.classList.contains('virt9651-phone')?virtLowerAnchor.id==='miniPlusPortrait':virtLowerAnchor.id==='miniPlus'));
+}
+function virtLowerReset(){
+ virtLowerCancel();
+ if(!virtLowerOpen()||!virtLowerAnchorValid()||virtLowerPageHidden||document.hidden||virtLowerPointers.size||virtLowerPopups.size)return;
+ const generation=virtLowerGeneration;
+ virtLowerTimer=setTimeout(()=>{
+  if(generation!==virtLowerGeneration)return;
+  virtLowerTimer=null;
+  if(virtLowerOpen()&&virtLowerAnchorValid()&&!virtLowerPageHidden&&!document.hidden&&!virtLowerPointers.size&&!virtLowerPopups.size)virtCloseLowerPanel();
+ },virtLowerDelay);
+}
+function virtRegisterLowerPopup(popup,anchor){
+ if(virtLowerOpen()&&anchor&&anchor.closest&&anchor.closest('#miniPlusPanel')){
+  virtLowerPopups.add(popup);virtLowerCancel();
  }
- panel.hidden=!opening;
- document.body.classList.toggle('virt-mini-plus-open',opening);
- btn.setAttribute('aria-expanded',String(opening));
- virtContextReset();
+}
+function virtReleaseLowerPopup(popup,rearm=true){
+ if(virtLowerPopups.delete(popup)&&rearm)virtLowerReset();
+}
+function virtCloseLowerPanel(){
+ virtLowerCancel();virtLowerPointers.clear();virtLowerAnchor=null;virtLowerView=null;
+ const panel=document.getElementById('miniPlusPanel');if(panel)panel.hidden=true;
+ document.body.classList.remove('virt-mini-plus-open');virtSyncLowerPlusAnchors(false);
+ // Clear only floating windows owned by this row. No transport calls.
+ for(const popup of [...virtLowerPopups]){
+  if(popup===mp3fQualityPopup)closeAudioQuality(false);
+  else if(popup===mp3fCastPopup)closeCastDestinations(false);
+  else {virtLowerPopups.delete(popup);popup.remove()}
+ }
+ virtLowerPopups.clear();
+}
+function virtLowerReconcile(){
+ if(virtLowerOpen()){
+  if(!virtLowerAnchorValid()||document.body.classList.contains('virt-unified-plus-open')){virtCloseLowerPanel();return}
+  for(const popup of [...virtLowerPopups]){
+   if(!popup.isConnected){
+    if(popup===mp3fQualityPopup)closeAudioQuality(false);
+    else if(popup===mp3fCastPopup)closeCastDestinations();
+    else virtReleaseLowerPopup(popup);
+   }
+  }
+ }else if(virtLowerAnchor||virtLowerPopups.size)virtCloseLowerPanel();
+}
+function virtLowerInteraction(e){
+ if(virtLowerOpen()&&e.target&&e.target.closest&&e.target.closest('#miniPlusPanel'))virtLowerReset();
+}
+document.addEventListener('pointerdown',e=>{
+ if(virtLowerOpen()&&e.target&&e.target.closest&&e.target.closest('#miniPlusPanel')){
+  virtLowerPointers.add(e.pointerId);virtLowerCancel();
+ }
+},true);
+function virtLowerPointerEnd(e){if(virtLowerPointers.delete(e.pointerId))virtLowerReset()}
+document.addEventListener('pointerup',virtLowerPointerEnd,true);
+document.addEventListener('pointercancel',virtLowerPointerEnd,true);
+for(const event of ['click','input','keydown','scroll','wheel'])document.addEventListener(event,virtLowerInteraction,true);
+function virtLowerSuspend(){virtLowerCancel();virtLowerPointers.clear()}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)virtLowerSuspend();
+ else {virtLowerReconcile();virtLowerReset()}
+});
+window.addEventListener('pagehide',()=>{virtLowerPageHidden=true;virtLowerSuspend()});
+window.addEventListener('pageshow',()=>{virtLowerPageHidden=false;virtLowerReconcile();virtLowerReset()});
+window.addEventListener('blur',()=>{if(virtLowerPointers.size){virtLowerPointers.clear();virtLowerReset()}});
+function virtLowerReflow(){virtLowerReconcile();if(virtLowerOpen())virtLowerReset()}
+window.addEventListener('resize',virtLowerReflow);
+window.addEventListener('orientationchange',virtLowerReflow);
+document.addEventListener('DOMContentLoaded',()=>{
+ // Observe only structural changes, never treat a playback refresh as an interaction.
+ const observer=new MutationObserver(virtLowerReconcile);
+ observer.observe(document.body,{childList:true,attributes:true,attributeFilter:['class']});
+ const content=document.getElementById('content');if(content)observer.observe(content,{childList:true});
+});
+function virtSetUpperOpen(open){
+ if(!open){virtContextClose();return}
+ virtCloseLowerPanel();virtContextCancel();virtContextPointerDown=false;
+ const row=document.getElementById('virtUnifiedExtraRow'),btn=document.querySelector('.virt-unified-plus');
+ if(!row||!btn)return;
+ row.hidden=false;btn.setAttribute('aria-expanded','true');
+ document.body.classList.add('virt-unified-plus-open');virtContextReset();
+}
+function virtPositionLowerPopup(popup,anchor){
+ if(!popup||!anchor||!anchor.isConnected||!anchor.closest('#miniPlusPanel')||popup.parentElement!==document.body)return;
+ const rect=anchor.getBoundingClientRect();
+ const space=Math.max(40,rect.top-12);
+ popup.style.boxSizing='border-box';
+ popup.style.maxWidth='calc(100vw - 16px)';
+ popup.style.maxHeight=space+'px';
+ const width=popup.getBoundingClientRect().width,height=popup.getBoundingClientRect().height;
+ popup.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-width-8))+'px';
+ popup.style.top=Math.max(6,rect.top-height-6)+'px';
+}
+function virtSyncLowerPanelGeometry(){
+ const panel=document.getElementById('miniPlusPanel');
+ if(!panel||panel.hidden||!document.body.classList.contains('virt-mini-plus-open'))return;
+ const height=Math.ceil(panel.getBoundingClientRect().height);
+ if(height>0){
+  const value=height+'px';if(document.body.style.getPropertyValue('--virt-lower-height')!==value)document.body.style.setProperty('--virt-lower-height',value)
+ }
+ if(document.body.classList.contains('virt9651-phone')){
+  const progress=document.getElementById('virt9652Seek'),wrap=document.querySelector('.wrap');
+  if(progress&&wrap){const excess=progress.getBoundingClientRect().bottom-wrap.getBoundingClientRect().bottom+10;if(excess>0)wrap.scrollTop+=excess}
+ }
+ if(typeof mp3fQualityPopup!=='undefined')virtPositionLowerPopup(mp3fQualityPopup,mp3fQualityAnchor);
+ if(typeof mp3fCastPopup!=='undefined')virtPositionLowerPopup(mp3fCastPopup,mp3fCastAnchor);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const panel=document.getElementById('miniPlusPanel');
+ if(panel){
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(virtSyncLowerPanelGeometry).observe(panel);
+  panel.addEventListener('animationend',virtSyncLowerPanelGeometry);
+ }
+});
+window.addEventListener('resize',virtSyncLowerPanelGeometry);
+// Both portrait and common anchors control the same panel.
+function virtSyncLowerPlusAnchors(open){
+ for(const id of ['miniPlus','miniPlusPortrait']){const el=document.getElementById(id);if(el)el.setAttribute('aria-expanded',String(open))}
+}
+function virtToggleMiniPlus(ev){
+ const panel=document.getElementById('miniPlusPanel');
+ if(!panel)return;
+ if(virtLowerOpen()){virtCloseLowerPanel();return}
+ const anchor=ev&&ev.currentTarget||document.getElementById(document.body.classList.contains('virt9651-phone')?'miniPlusPortrait':'miniPlus');
+ if(!anchor||!anchor.isConnected)return;
+ virtContextClose(); // absolute exclusion, including Aspect and obsolete upper timers.
+ virtLowerAnchor=anchor;virtLowerView=view;
+ panel.hidden=false;document.body.classList.add('virt-mini-plus-open');virtSyncLowerPlusAnchors(true);
+ virtSyncLowerPanelGeometry();virtLowerReset();void virtReadAudioEngine().catch(()=>{});
 }
 function fpIcon(name){const a={play:'<path d="M12 8.5 24 16 12 23.5Z" fill="currentColor" stroke="none"/>',pause:'<rect x="9.5" y="9.5" width="4.6" height="13" rx=".7" fill="currentColor" stroke="none"/><rect x="17.9" y="9.5" width="4.6" height="13" rx=".7" fill="currentColor" stroke="none"/>',prev:'<path d="M9 9v14" stroke-width="2.7"/><path d="M23 9.5 12 16 23 22.5Z" fill="currentColor" stroke="none"/>',next:'<path d="M23 9v14" stroke-width="2.7"/><path d="M9 9.5 20 16 9 22.5Z" fill="currentColor" stroke="none"/>',stop:'<rect x="9.5" y="9.5" width="13" height="13" rx=".8" fill="currentColor" stroke="none"/>',image:'<rect x="4" y="4" width="24" height="24" rx="3"/><circle cx="11" cy="11" r="2"/><path d="m5 23 7-7 5 5 4-4 7 7"/>',meter:'<path d="M5 23a11 11 0 0 1 22 0M16 23l7-12"/><circle cx="16" cy="23" r="1"/>',meterOff:'<path d="M5 23a11 11 0 0 1 22 0M16 23l7-12"/><circle cx="16" cy="23" r="1"/><path d="M4 28 28 4"/>',info:'<circle cx="16" cy="16" r="12"/><path d="M16 14v9M16 9v1"/>',tags:'<path d="M5 5h14l9 9-14 14-9-9z"/><circle cx="12" cy="12" r="2"/>'};return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="transport-icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(a[name]||'')+'</svg>'}
-const FP_VERSION='Beta5.11 · APK_0.965-12';
+const FP_VERSION='Beta5.11 · APK_0.965-13';
 // UI-only controls: no reindex, no changes to the audio engines.
 const virtCoverStorageKey='virtuoso900.cover-size.';
 function virtCoverView(){return view==='artists'?'artists':(view==='albums'?'artist-albums':'all-albums')}
@@ -7529,40 +7728,16 @@ function virtPlacePlayerVolume(){
  if(slot&&volume&&volume.parentElement!==slot)slot.appendChild(volume);
 }
 function virtPlacePlayerActions(){
- const row=document.getElementById('virtPlayerActions');
- const panel=document.getElementById('miniPlusPanel');
- const tech=document.querySelector('.virt-player-tech');
- if(!row||!panel)return;
- if(row.parentElement!==panel)panel.appendChild(row);
- if(tech&&tech.parentElement!==panel)panel.appendChild(tech);
- row.replaceChildren();
- const ids=['qualityAudioButton','castAudioButton','playerVisualToggle'];
- ids.forEach((id,i)=>{
-  const btn=document.getElementById(id);
-  if(!btn)return;
-  if(i){const sep=document.createElement('span');sep.className='virt-nav-separator';sep.setAttribute('aria-hidden','true');row.appendChild(sep)}
-  row.appendChild(btn);
- });
+ // One permanent set of controls: no cloning or moving stale Album nodes.
  syncAudioQualityButtons(lastState||{});
 }
 function virtToggleUnifiedPlus(){
- const row=document.getElementById('virtUnifiedExtraRow');
- const btn=document.querySelector('.virt-unified-plus');
+ const row=document.getElementById('virtUnifiedExtraRow'),btn=document.querySelector('.virt-unified-plus');
  if(!row||!btn)return;
  const expanded=btn.getAttribute('aria-expanded')!=='true';
- if(expanded){
-  const bottomPanel=document.getElementById('miniPlusPanel');
-  const bottomBtn=document.getElementById('miniPlus');
-  if(bottomPanel)bottomPanel.hidden=true;
-  if(bottomBtn)bottomBtn.setAttribute('aria-expanded','false');
-  document.body.classList.remove('virt-mini-plus-open');
- }
- row.hidden=!expanded;
- btn.setAttribute('aria-expanded',String(expanded));
- document.body.classList.toggle('virt-unified-plus-open',expanded);
+ virtSetUpperOpen(expanded);
  if(expanded&&document.body.classList.contains('fp-library-navigation'))void virtUpdateStats();
  if(expanded&&document.body.classList.contains('fp-album-view'))void virtRefreshPlusEngine();
- virtContextReset();
 }
 let virtPlusAudioEngine='';
 async function virtRefreshPlusEngine(){
@@ -7612,18 +7787,7 @@ document.addEventListener('scroll',e=>{
 document.addEventListener('keydown',e=>{
  if(virtDiscographyActive&&e.target.closest&&e.target.closest('#virtDiscographyWall,#sidepanel,#virtDiscographyTools'))virtDiscographyLastAction=Date.now();
 },true);
-function virtDiscographySetTop(open){
- const row=document.getElementById('virtUnifiedExtraRow'),plus=document.querySelector('.virt-unified-plus');
- if(!row||!plus)return;
- if(open){
-  const lower=document.getElementById('miniPlusPanel'),lowerBtn=document.getElementById('miniPlus');
-  if(lower)lower.hidden=true;if(lowerBtn)lowerBtn.setAttribute('aria-expanded','false');
-  document.body.classList.remove('virt-mini-plus-open');
- }
- row.hidden=!open;plus.setAttribute('aria-expanded',String(open));
- document.body.classList.toggle('virt-unified-plus-open',open);
- virtContextReset();
-}
+function virtDiscographySetTop(open){virtSetUpperOpen(open)}
 function virtDiscographyResetIdle(){
  virtDiscographyLastAction=Date.now();
  clearTimeout(virtDiscographyIdle);
@@ -8185,7 +8349,7 @@ async function quickSwitchSource(key){
 setTimeout(loadQuickSources,250);
 function setHeaderBrand(t){let b=document.getElementById('brand');if(b){b.textContent=document.body.classList.contains('fp-album-view')?(t||'Artiste'):'Virtuoso ▾';b.title=document.body.classList.contains('fp-album-view')?'Artiste : '+(t||''):'Bibliothèque : '+(t||'Bibliothèque')+' — choisir une source'}}
 function setHeaderAlbum(t){let h=document.getElementById('headAlbum');if(h)h.textContent=t||''}
-function setMainViewClass(kind){if(kind!=='album'){const v=document.getElementById('mpf3-volume'),slot=document.getElementById('virtUnifiedVolume');if(v&&slot&&v.parentElement!==slot)slot.appendChild(v)}document.body.classList.remove('virt9651-phone','virt9651-preview');document.body.classList.remove('fp-library-navigation','fp-album-view','fp-artist-albums-view','fp-all-albums-view','fp-generic-header','artist-portrait-wall','artist-portrait-list','album-portrait-wall','album-portrait-list','player-scroll-compact');if(kind==='artists'||kind==='allalbums'||kind==='artist-albums')document.body.classList.add('fp-library-navigation');if(kind==='album')document.body.classList.add('fp-album-view');if(kind==='artist-albums')document.body.classList.add('fp-artist-albums-view');if(kind==='allalbums')document.body.classList.add('fp-all-albums-view');if(kind==='artists'||kind==='allalbums')document.body.classList.add('fp-generic-header');if(prefs){document.documentElement.style.setProperty('--accent',kind==='album'?(prefs.player_accent||prefs.accent||'#8b1e2d'):(prefs.nav_accent||prefs.accent||'#8b1e2d'));}setTimeout(()=>{updateArtistViewToggle();updateAlbumViewToggle();virtPaintPill()},0)}
+function setMainViewClass(kind){if(virtLowerAnchor&&virtLowerView!==view)virtCloseLowerPanel();if(kind!=='album'){const v=document.getElementById('mpf3-volume'),slot=document.getElementById('virtUnifiedVolume');if(v&&slot&&v.parentElement!==slot)slot.appendChild(v)}document.body.classList.remove('virt9651-phone','virt9651-preview');document.body.classList.remove('fp-library-navigation','fp-album-view','fp-playlist-view','fp-artist-albums-view','fp-all-albums-view','fp-generic-header','artist-portrait-wall','artist-portrait-list','album-portrait-wall','album-portrait-list','player-scroll-compact');if(kind==='artists'||kind==='allalbums'||kind==='artist-albums')document.body.classList.add('fp-library-navigation');if(kind==='album')document.body.classList.add('fp-album-view');if(kind==='playlist')document.body.classList.add('fp-playlist-view');if(kind==='artist-albums')document.body.classList.add('fp-artist-albums-view');if(kind==='allalbums')document.body.classList.add('fp-all-albums-view');if(kind==='artists'||kind==='allalbums')document.body.classList.add('fp-generic-header');if(prefs){document.documentElement.style.setProperty('--accent',kind==='album'?(prefs.player_accent||prefs.accent||'#8b1e2d'):(prefs.nav_accent||prefs.accent||'#8b1e2d'));}setTimeout(()=>{updateArtistViewToggle();updateAlbumViewToggle();virtPaintPill()},0)}
 function openPlayerSettings(ev){if(ev)ev.stopPropagation();let m=document.getElementById('playerSettingsMenu');if(m)m.classList.toggle('show');updateOrientationChoice();updateArtistGroupingChoice();syncSettingsLibraryLabels()}
 function closePlayerSettings(){let m=document.getElementById('playerSettingsMenu');if(m)m.classList.remove('show')}
 function setupArtistCoverObserver(){if(artistCoverObserver)artistCoverObserver.disconnect();artistCoverObserver=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;artistCoverObserver.unobserve(img);const i=Number(img.dataset.index),x=artistRows[i];if(x)img.src='/api/artist-cover?id='+encodeURIComponent(x.id)+'&sort='+encodeURIComponent(sort)+'&v='+artistCoverGeneration}},{root:null,rootMargin:'500px 0px',threshold:.01});document.querySelectorAll('img.artist-cover').forEach(img=>artistCoverObserver.observe(img))}
@@ -8404,10 +8568,11 @@ function virt9651ApplyPlayer(){
  const host=document.createElement('section');host.className='virt9651-player';
  host.innerHTML='<div class="virt9651-ident"><button type="button" id="virt9651Artist" class="virt9651-artist" onclick="void virt9651ShowDiscography()" aria-label="Afficher la discographie de cet artiste" aria-pressed="false" title="Discographie de cet artiste"></button><div id="virt9651Album" class="virt9651-album"></div></div>'+
  '<div id="virt9651Central" class="virt9651-central"></div><div id="virt9651Track" class="virt9651-track"></div>'+
- '<div class="virt9651-transport"><button type="button" onclick="prev()" aria-label="Précédent">⏮</button><button type="button" id="virt9651PlayPause" onclick="playpause()" aria-label="Lecture ou pause">▶</button><button type="button" onclick="stopit()" aria-label="Arrêter">■</button><button type="button" onclick="nextTrack()" aria-label="Suivant">⏭</button></div>'+
+ '<div class="virt9651-transport"><button type="button" onclick="prev()" aria-label="Précédent">⏮</button><button type="button" id="virt9651PlayPause" onclick="playpause()" aria-label="Lecture ou pause">▶</button><button type="button" onclick="stopit()" aria-label="Arrêter">■</button><button type="button" onclick="nextTrack()" aria-label="Suivant">⏭</button><button type="button" id="miniPlusPortrait" aria-expanded="false" aria-controls="miniPlusPanel" onclick="event.stopPropagation();virtToggleMiniPlus(event)">Plus <span aria-hidden="true">▴</span></button></div>'+
  '<div id="virt9651Tech" class="virt9651-tech">—</div><div id="virt9651Volume" class="virt9651-volume"></div>'+
  '<div class="virt9651-modes"><button id="virt9651Quality" type="button" onclick="virt9653Quality(event)">Bit-perfect</button><button id="virt9651Lyrics" type="button" onclick="virt9651Switch(\'lyrics\')">Paroles</button><button id="virt9651Meters" type="button" onclick="virt9651Switch(\'vu\')">Vu-mètres</button></div>';
  content.prepend(host);
+ virtSyncLowerPlusAnchors(!document.getElementById('miniPlusPanel').hidden);
  // 0.965-6: remove only the three redundant legacy navigation tabs.
  // The unified navbar supplies navigation; retain original audio engine nodes.
  const legacyPortraitTabs=content.querySelector('.mobile-player-topnav');
@@ -8445,7 +8610,7 @@ function virt9652ReturnAlbum(){
 }
 function virt9653Quality(event){
  if(virt9651Central==='quality'){
-  if(mp3fQualityPopup){mp3fQualityPopup.remove();mp3fQualityPopup=null}
+  closeAudioQuality(false);
   virt9651Switch('cover');return;
  }
  // Reuse the original engine-selection UI and its existing audio API calls.
@@ -8480,7 +8645,7 @@ function virt9651Switch(mode){
  if(meterButton){meterButton.textContent=mode==='vu'?'Lecture':'Vu-mètres';meterButton.classList.toggle('on',mode==='vu')}
  const qualityButton=document.getElementById('virt9651Quality');
  if(qualityButton){qualityButton.textContent=mode==='quality'?'Lecture':'Bit-perfect';qualityButton.classList.toggle('on',mode==='quality')}
- if(mode!=='quality'&&mp3fQualityPopup&&mp3fQualityPopup.parentElement===panel){mp3fQualityPopup.remove();mp3fQualityPopup=null}
+ if(mode!=='quality'&&mp3fQualityPopup&&mp3fQualityPopup.parentElement===panel)closeAudioQuality(false)
  if(previous==='disco'&&mode!=='disco'){
   const sortCapsule=document.getElementById('virt9659DiscoSort');if(sortCapsule)sortCapsule.hidden=true;
   if(virt9659DiscoOpenedTop)virtDiscographySetTop(false);
@@ -8793,65 +8958,100 @@ async function commitMpf3Volume(value){try{const r=await fetch('/api/volume',{me
 // Virtuoso 0.855: un seul sélecteur, partagé avec l'état réel de la destination.
 // En développement : le moteur USB n'est pas annoncé comme sélectionné avant
 // raccordement complet de la bibliothèque, commandes et gestion du DAC.
-let mp3fQualityPopup=null;
+let mp3fQualityPopup=null,mp3fQualityAnchor=null,mp3fQualityRead=null,virtLocalEngine=null,virtEngineReadSerial=0;
+const virtCastRenderMessage='En mode Cast, le rendu est géré par le lecteur de destination.';
 function syncAudioQualityButtons(state){
-  const q=document.getElementById('qualityAudioButton'),c=document.getElementById('castAudioButton');
-  const remote=state&&state.audio_output==='renderer';
-  const native=state&&state.audio_engine==='virtuoso';
-  if(q){q.disabled=!!remote;q.style.opacity=remote?'.35':'1';q.title=remote?'Qualité indisponible en Cast':'Qualité audio';q.classList.toggle('on',!!native)}
-  if(c){c.disabled=!!native;c.style.opacity=native?'.35':'1';c.title=native?'Cast indisponible avec le moteur USB Virtuoso':'Choisir une destination audio';c.dataset.virtLabel=remote?'Local':'Cast'}
+ const q=document.getElementById('qualityAudioButton'),c=document.getElementById('castAudioButton');
+ const remote=virtLocalEngine?virtLocalEngine.audio_output==='renderer':state&&state.audio_output==='renderer';
+ const native=virtLocalEngine?virtLocalEngine.engine==='virtuoso':state&&state.audio_engine==='virtuoso';
+ if(q){q.disabled=false;q.style.opacity=remote?'.35':'1';q.title=remote?virtCastRenderMessage:'Rendu';q.classList.toggle('on',!remote&&!!native)}
+ if(c){c.disabled=!!native;c.style.opacity=native?'.35':'1';c.title=native?'Cast indisponible avec le moteur USB Virtuoso':'Choisir une destination audio';c.dataset.virtLabel=remote?'Local':'Cast'}
+}
+async function virtReadAudioEngine(signal){
+ const serial=++virtEngineReadSerial;
+ const r=await fetch('/api/audio-engine',{cache:'no-store',signal});
+ if(!r.ok)throw Error('État indisponible');
+ const state=await r.json();
+ if(!state.ok||!['android','renderer'].includes(state.audio_output)||!['android','virtuoso'].includes(state.engine))throw Error('État indisponible');
+ if(serial===virtEngineReadSerial&&!(signal&&signal.aborted)){virtLocalEngine=state;syncAudioQualityButtons(lastState||{})}
+ return state;
+}
+function closeAudioQuality(restorePortrait=true){
+ const popup=mp3fQualityPopup;
+ if(!popup)return;
+ const central=popup.parentElement&&popup.parentElement.id==='virt9651Central';
+ mp3fQualityPopup=null;mp3fQualityAnchor=null;if(mp3fQualityRead){mp3fQualityRead.abort();mp3fQualityRead=null}popup.remove();virtReleaseLowerPopup(popup);
+ if(restorePortrait&&central&&typeof virt9651Central!=='undefined'&&virt9651Central==='quality')virt9651Switch('cover');
 }
 async function openAudioQuality(ev){
-  if(mp3fQualityPopup){mp3fQualityPopup.remove();mp3fQualityPopup=null;return}
-  const anchor=ev&&ev.currentTarget;
-  const popup=document.createElement('div');popup.id='mp3f-quality-popup';
-  Object.assign(popup.style,{position:'fixed',zIndex:'99999',background:'#171b20',color:'#f3f3f3',border:'1px solid #4b545b',borderRadius:'12px',padding:'12px',width:'min(330px,calc(100vw - 24px))',maxHeight:'65vh',overflowY:'auto',boxShadow:'0 12px 35px #000b'});
-  const rect=anchor?anchor.getBoundingClientRect():{left:12,bottom:75,top:40};
-  popup.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-340))+'px';
-  popup.style.top=(window.innerHeight-rect.bottom>=240?rect.bottom+6:Math.max(6,rect.top-266))+'px';
-  document.body.appendChild(popup);mp3fQualityPopup=popup;
-  const title=document.createElement('div');title.textContent='Qualité audio';title.style.cssText='font-weight:750;margin:3px 0 10px';popup.appendChild(title);
-  let state={engine:'android',audio_output:'android',source_type:'local'};
-  try{let r=await fetch('/api/audio-engine',{cache:'no-store'});if(!r.ok)throw Error('État indisponible');state=await r.json();}
-  catch(e){popup.textContent='Qualité audio indisponible : '+e.message;return}
-  const add=(value,label,detail,disabled)=>{
-    const selected=state.engine===value;
-    let btn=document.createElement('button');btn.type='button';btn.disabled=disabled;
-    btn.style.cssText='display:block;width:100%;text-align:left;border:1px solid '+(selected?'#28a65c':'#444d56')+';background:'+(selected?'#153b29':'#232a30')+';color:white;border-radius:8px;padding:10px;margin:6px 0;'+(disabled?'opacity:.48;':'cursor:pointer;');
-    let top=document.createElement('div');top.style.fontWeight='650';top.textContent=(selected?'✓  ':'')+label;
-    let sub=document.createElement('div');sub.style.cssText='font-size:.78em;font-style:italic;opacity:.8;margin-top:3px;line-height:1.35';sub.textContent=detail;
-    btn.append(top,sub);
-    if(!disabled)btn.onclick=async()=>{
-      btn.disabled=true;
-      try{
-        const r=await fetch('/api/audio-engine',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({engine:value})});
-        const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Moteur indisponible');
-        popup.remove();mp3fQualityPopup=null;
-        if(typeof virt9651Central!=='undefined'&&virt9651Central==='quality')virt9651Switch('cover');
-        syncAudioQualityButtons({audio_output:state.audio_output,audio_engine:d.engine});
-        toastMsg(value==='virtuoso'?'Moteur Virtuoso sélectionné — DAC USB requis':'Moteur Android sélectionné');
-        update();
-      }catch(e){btn.disabled=false;toastMsg('Qualité audio : '+e.message)}
-    };
-    popup.appendChild(btn)
+ const anchor=ev&&ev.currentTarget;
+ if(mp3fQualityPopup){const same=mp3fQualityAnchor===anchor;closeAudioQuality();if(same)return}
+ const popup=document.createElement('div');popup.id='mp3f-quality-popup';
+ Object.assign(popup.style,{position:'fixed',zIndex:'99999',background:'#171b20',color:'#f3f3f3',border:'1px solid #4b545b',borderRadius:'12px',padding:'12px',width:'min(330px,calc(100vw - 24px))',maxHeight:'65vh',overflowY:'auto',boxShadow:'0 12px 35px #000b'});
+ const rect=anchor?anchor.getBoundingClientRect():{left:12,bottom:75,top:40};
+ popup.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-340))+'px';
+ popup.style.top=(window.innerHeight-rect.bottom>=240?rect.bottom+6:Math.max(6,rect.top-266))+'px';
+ document.body.appendChild(popup);mp3fQualityPopup=popup;mp3fQualityAnchor=anchor;
+ const controller=new AbortController();mp3fQualityRead=controller;virtRegisterLowerPopup(popup,anchor);
+ const title=document.createElement('div');title.textContent='Qualité audio';title.style.cssText='font-weight:750;margin:3px 0 10px';popup.appendChild(title);
+ let state;
+ try{state=await virtReadAudioEngine(controller.signal)}
+ catch(e){if(mp3fQualityPopup===popup){popup.textContent='Qualité audio indisponible : '+e.message;virtPositionLowerPopup(popup,anchor)}return}
+ if(mp3fQualityPopup!==popup)return;
+ // Cast is consultation only. Never display the controller's local preference as the renderer's.
+ if(state.audio_output==='renderer'){popup.textContent=virtCastRenderMessage;virtPositionLowerPopup(popup,anchor);return}
+ let changing=false;
+ const add=(value,label,detail,disabled)=>{
+  const selected=state.engine===value;
+  let btn=document.createElement('button');btn.type='button';btn.disabled=disabled;
+  btn.style.cssText='display:block;width:100%;text-align:left;border:1px solid '+(selected?'#28a65c':'#444d56')+';background:'+(selected?'#153b29':'#232a30')+';color:white;border-radius:8px;padding:10px;margin:6px 0;'+(disabled?'opacity:.48;':'cursor:pointer;');
+  let top=document.createElement('div');top.style.fontWeight='650';top.textContent=(selected?'✓  ':'')+label;
+  let sub=document.createElement('div');sub.style.cssText='font-size:.78em;font-style:italic;opacity:.8;margin-top:3px;line-height:1.35';sub.textContent=detail;
+  btn.append(top,sub);
+  if(!disabled)btn.onclick=async()=>{
+   if(changing||mp3fQualityPopup!==popup)return;
+   changing=true;btn.disabled=true;
+   try{
+    // Recheck local authority before a deliberate selection if the destination has changed.
+    const current=await virtReadAudioEngine(controller.signal);
+    if(mp3fQualityPopup!==popup)return;
+    if(current.audio_output!=='android'){popup.textContent=virtCastRenderMessage;return}
+    if(value==='virtuoso'&&!['local','upnp'].includes(current.source_type)){throw Error('Sélectionne une bibliothèque Locale ou DLNA de FLAC.')}
+    const r=await fetch('/api/audio-engine',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({engine:value})});
+    const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Moteur indisponible');
+    if(mp3fQualityPopup===popup)closeAudioQuality();
+    virtLocalEngine=null;void virtReadAudioEngine().catch(()=>{});
+    toastMsg(value==='virtuoso'?'Moteur Virtuoso sélectionné — DAC USB requis':'Moteur Android sélectionné');
+    update();
+   }catch(e){if(mp3fQualityPopup===popup){btn.disabled=false;toastMsg('Qualité audio : '+e.message)}}
+   finally{changing=false}
   };
-  add('android','Moteur Android','Lecture standard : sortie audio gérée par Android.',state.audio_output==='renderer');
-  add('virtuoso','Moteur Virtuoso','Lecture USB native : FLAC locaux ou DLNA, fréquence originale, sans conversion volontaire.',state.audio_output==='renderer'||!['local','upnp'].includes(state.source_type));
-  if(state.audio_output==='renderer'||!['local','upnp'].includes(state.source_type)){
-    let msg=document.createElement('p');msg.textContent=state.audio_output==='renderer'?'En Cast, la qualité est contrôlée par le renderer.':'Pour le moteur Virtuoso, sélectionne une bibliothèque Locale ou DLNA de FLAC.';
-    msg.style.cssText='font-size:.8em;opacity:.72';popup.appendChild(msg)
-  }
+  popup.appendChild(btn)
+ };
+ add('android','Moteur Android','Lecture standard : sortie audio gérée par Android.',false);
+ add('virtuoso','Moteur Virtuoso','Lecture USB native : FLAC locaux ou DLNA, fréquence originale, sans conversion volontaire.',!['local','upnp'].includes(state.source_type));
+ if(!['local','upnp'].includes(state.source_type)){
+  let msg=document.createElement('p');msg.textContent='Pour le moteur Virtuoso, sélectionne une bibliothèque Locale ou DLNA de FLAC.';
+  msg.style.cssText='font-size:.8em;opacity:.72';popup.appendChild(msg)
+ }
+ virtPositionLowerPopup(popup,anchor);
 }
-document.addEventListener('click',e=>{if(mp3fQualityPopup&&!mp3fQualityPopup.contains(e.target)&&!e.target.closest('[onclick*="openAudioQuality"]')&&!e.target.closest('[onclick*="virt9653Quality"]')){mp3fQualityPopup.remove();mp3fQualityPopup=null;if(typeof virt9651Central!=='undefined'&&virt9651Central==='quality')virt9651Switch('cover')}},true);
-let mp3fCastPopup=null;
+document.addEventListener('click',e=>{if(mp3fQualityPopup&&!mp3fQualityPopup.contains(e.target)&&!e.target.closest('[onclick*="openAudioQuality"]')&&!e.target.closest('[onclick*="virt9653Quality"]'))closeAudioQuality()},true);
+let mp3fCastPopup=null,mp3fCastAnchor=null,mp3fCastDiscovery=null;
+function closeCastDestinations(rearm=true){
+ const popup=mp3fCastPopup;if(!popup)return;
+ mp3fCastPopup=null;mp3fCastAnchor=null;
+ if(mp3fCastDiscovery){clearTimeout(mp3fCastDiscovery.timer);mp3fCastDiscovery.controller.abort();mp3fCastDiscovery=null}
+ popup.remove();virtReleaseLowerPopup(popup,rearm);
+}
 async function openCastDestinations(ev){
-  if(lastState&&lastState.audio_engine==='virtuoso'){toastMsg('Repasse au moteur Android pour utiliser Cast');return}
-  if(mp3fCastPopup){mp3fCastPopup.remove();mp3fCastPopup=null;return}
+  if((virtLocalEngine?virtLocalEngine.engine:lastState&&lastState.audio_engine)==='virtuoso'){toastMsg('Repasse au moteur Android pour utiliser Cast');return}
+  if(mp3fCastPopup){closeCastDestinations();return}
   const anchor=(ev&&ev.currentTarget)||document.querySelector('.art-tool[onclick*="openCastDestinations"]');
   const popup=document.createElement('div');popup.id='mp3f-cast-popup';
   Object.assign(popup.style,{position:'fixed',zIndex:'99999',background:'#171b20',color:'#f3f3f3',border:'1px solid #4b545b',borderRadius:'12px',padding:'12px',minWidth:'230px',maxWidth:'min(340px,calc(100vw - 24px))',maxHeight:'65vh',overflowY:'auto',boxShadow:'0 12px 35px #000b'});
   popup.innerHTML='<div style="font-weight:750;margin:3px 0 10px">Destination audio</div><div>Recherche des destinations…</div>';
-  document.body.appendChild(popup);mp3fCastPopup=popup;
+  document.body.appendChild(popup);mp3fCastPopup=popup;mp3fCastAnchor=anchor;virtRegisterLowerPopup(popup,anchor);
   const rect=anchor?anchor.getBoundingClientRect():{left:12,right:220,bottom:75,top:40};
   popup.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-345))+'px';
   const availableBelow=Math.max(0,window.innerHeight-rect.bottom-14);
@@ -8861,12 +9061,14 @@ async function openCastDestinations(ev){
   popup.style.maxHeight=Math.max(100,space)+'px';
   popup.style.overflowY='auto';popup.style.overscrollBehavior='contain';popup.style.touchAction='pan-y';
   popup.style.top=(placeBelow?rect.bottom+6:Math.max(6,rect.top-Math.min(420,space)-6))+'px';
+  virtPositionLowerPopup(popup,anchor);
   const escapeHtml=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const btnStyle='display:block;width:100%;text-align:left;border:1px solid #444d56;background:#232a30;color:white;border-radius:8px;padding:10px;margin:5px 0;cursor:pointer';
   try{
     // Le choix local reste accessible même en cas d'échec de découverte UPnP.
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),2500);
+    const discovery={controller,timer:timeout};mp3fCastDiscovery=discovery;
     let d={audio_output:'android',renderers:[],selected_renderer:null};
     let discoveryError=false;
     try{
@@ -8874,13 +9076,13 @@ async function openCastDestinations(ev){
       if(!response.ok)throw Error('Découverte UPnP indisponible');
       d=await response.json();
     }catch(err){discoveryError=true;}
-    finally{clearTimeout(timeout);}
+    finally{clearTimeout(timeout);if(mp3fCastDiscovery===discovery)mp3fCastDiscovery=null}
     if(mp3fCastPopup!==popup)return;
     popup.innerHTML='<div style="font-weight:750;margin-bottom:8px">Destination audio</div><div style="opacity:.68;font-size:.78em">Lecture locale</div>';
     const add=(label,active,action,disabled=false)=>{
       const b=document.createElement('button');b.type='button';b.style.cssText=btnStyle+(active?';border:2px solid #28a65c;background:#153b29':'');
       b.textContent=(active?'✓  ':'')+label;b.disabled=disabled;if(disabled)b.style.opacity='.45';
-      if(!disabled)b.onclick=async e=>{e.stopPropagation();b.disabled=true;try{await action();popup.remove();mp3fCastPopup=null;syncMpf3Volume();}catch(err){b.disabled=false;alert('Destination : '+err.message)}};
+      if(!disabled)b.onclick=async e=>{e.stopPropagation();b.disabled=true;try{await action();if(mp3fCastPopup===popup)closeCastDestinations();virtLocalEngine=null;void virtReadAudioEngine().catch(()=>{});syncMpf3Volume();}catch(err){b.disabled=false;alert('Destination : '+err.message)}};
       popup.appendChild(b);
     };
     const post=async(path,data)=>{let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok){let j=await r.json().catch(()=>({}));throw Error(j.error||'Sélection refusée')}};
@@ -8892,10 +9094,20 @@ async function openCastDestinations(ev){
     if(!(d.renderers||[]).length){const msg=document.createElement('div');msg.textContent='Aucun renderer UPnP découvert';msg.style.opacity='.7';popup.appendChild(msg)}
     (d.renderers||[]).forEach(x=>add(x.name||'Renderer UPnP',d.audio_output==='renderer'&&did(x)===did(d.selected_renderer||{}),()=>post('/api/upnp-select',{kind:'renderer',ident:did(x)})));
     const refresh=document.createElement('button');refresh.textContent='Actualiser les appareils';refresh.style.cssText=btnStyle;
-    refresh.onclick=async()=>{await post('/api/upnp-scan',{});popup.remove();mp3fCastPopup=null;openCastDestinations(ev)};popup.appendChild(refresh);
+    refresh.onclick=async()=>{
+      if(mp3fCastPopup!==popup)return;
+      refresh.disabled=true;
+      try{
+       await post('/api/upnp-scan',{});
+       if(mp3fCastPopup!==popup)return;
+       // Replace the popup synchronously, without a timer or detached event anchor.
+       closeCastDestinations(false);void openCastDestinations({currentTarget:anchor});
+       if(!mp3fCastPopup)virtLowerReset();
+      }catch(err){if(mp3fCastPopup===popup){refresh.disabled=false;alert('Destination : '+err.message)}}
+    };popup.appendChild(refresh);virtPositionLowerPopup(popup,anchor);
   }catch(err){if(mp3fCastPopup===popup)popup.textContent='Erreur : '+err.message}
 }
-document.addEventListener('click',e=>{if(mp3fCastPopup&&!mp3fCastPopup.contains(e.target)&&!e.target.closest('[onclick*="openCastDestinations"]')){mp3fCastPopup.remove();mp3fCastPopup=null}},true);
+document.addEventListener('click',e=>{if(mp3fCastPopup&&!mp3fCastPopup.contains(e.target)&&!e.target.closest('[onclick*="openCastDestinations"]'))closeCastDestinations()},true);
 
 function closeTrackDetails(){let el=document.getElementById('trackDetailOverlay');if(el)el.remove()}
 function applyPlayerVisualMode(){let shell=document.getElementById('playerVisualShell'),btn=document.getElementById('playerVisualToggle');if(!shell)return;let vu=playerVisualMode==='vu';document.body.classList.toggle('virt-vu-mode',vu);shell.classList.toggle('vu-on',vu);if(btn){if(vu){btn.innerHTML=fpIcon('image');btn.title='Afficher la pochette'}else{btn.innerHTML=fpIcon('meter');btn.title='Afficher le VU-mètre'}btn.setAttribute('aria-label',btn.title)}if(vu){loadVuPower();applyVuPower();applyVuCoverColor();ensureVuEnvelope(lastState||{});startVuAnimation()}}
@@ -8983,7 +9195,7 @@ function virtWatchPlayerCover(){
  virtPlayerCoverResizeObserver.observe(row);
  requestAnimationFrame(()=>virtFitPlayerCover());
 }
-function renderAlbum(){if(virtDiscographyActive)virtDiscographyClose();setMainViewClass('album');if(adaptiveMode!=='off'&&albumInfo&&albumInfo.art)applyAdaptiveFromArt(albumInfo.art);else applyPlayerPalette(null);setHeaderBrand(albumInfo.artist||'FredPlayer');let albumLine=(albumInfo.year?esc(albumInfo.year)+' — ':'')+esc(albumInfo.album);setHeaderAlbum((albumInfo.year?albumInfo.year+' — ':'')+(albumInfo.album||''));crumb.textContent='';content.innerHTML=`<div class="mobile-player-topnav"><button class="tab" onclick="contextualAlbums()">Albums</button><span class="mobile-nav-gap" aria-hidden="true"></span><button class="tab" onclick="artists()">Artistes</button><button class="tab" onclick="filtersSoon()">Filtres</button></div><div class="player-layout"><section class="left"><div class="mode-row"><div id="pstate" class="state">STOPPED</div></div><div class="cover-nav-row"><div id="playerVisualShell" class="cover-shell"><img id="playerCover" class="cover" draggable="false" src="${esc(albumInfo.art)}"><div id="vuView" class="vu-view" aria-label="VU-mètre analogique"><button id="vuColor" class="vu-color on" onclick="toggleVuColor(event)" title="Couleurs VU basées sur la pochette"><svg viewBox="0 0 32 32" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="12"/><path d="M16 4a12 12 0 0 0 0 24c3 0 3-5 6-6s6-2 6-6"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="10" r="1"/></svg></button><div id="vuAnalysisStatus" class="vu-analysis-status"></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostL" class="vu-needle vu-ghost"></div><div id="vuNeedleL" class="vu-needle"></div><div class="vu-channel">L</div><div class="vu-brand">MPF3</div></div><div id="vuTech" class="vu-tech"><div class="vu-tech-item"><div class="k">Format</div><div id="vuCodec" class="v">—</div></div><div class="vu-tech-item"><div class="k">Résolution</div><div id="vuBits" class="v">—</div></div><div class="vu-tech-item"><div class="k">Fréquence</div><div id="vuRate" class="v">—</div></div></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostR" class="vu-needle vu-ghost"></div><div id="vuNeedleR" class="vu-needle"></div><div class="vu-channel r">R</div><div class="vu-brand">MPF3</div></div></div></div><div id="virtDiscographyWall" class="virt-discography-wall" hidden aria-label="Discographie de l’artiste"></div><div class="art-tools"><button id="qualityAudioButton" class="art-tool" onclick="openAudioQuality(event)" title="Qualité audio" aria-label="Qualité audio"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="3" fill="#171b20"/><circle cx="22" cy="16" r="3" fill="#171b20"/><circle cx="15" cy="23" r="3" fill="#171b20"/></svg></button><button id="castAudioButton" class="art-tool" onclick="openCastDestinations(event)" title="Choisir une destination audio" aria-label="Cast et destinations"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="23" height="18" rx="2"/><path d="M5 19a8 8 0 0 1 8 8M5 13a14 14 0 0 1 14 14"/><circle cx="6" cy="26" r="1.4" fill="currentColor" stroke="none"/></svg></button><button id="playerVisualToggle" class="player-visual-toggle" onclick="togglePlayerVisual()" title="Afficher le VU-mètre" aria-label="Afficher le VU-mètre"></button></div><div class="mobile-cover-controls"><div class="mobile-mode-choices"><button id="mobileModeNormal" class="tab mobile-mode-btn" onclick="setPlaybackMode('normal')">Lecture normale</button><button id="mobileModeGapless" class="tab mobile-mode-btn" onclick="setPlaybackMode('gapless')">Lecture Gapless</button></div><div class="mobile-side-choices"><button id="mobileQueueBtn" class="tab queue-window read-ready" onclick="toggleReadPurge()" title="File d’attente">File d’attente</button><button id="mobileTabLyrics" class="tab" onclick="showSide('lyrics')" disabled title="Vérification des paroles…">Paroles</button></div></div></div><div class="meta"><div id="gaplessPrep" class="gapless-prep"><div id="gaplessPrepTitle" class="gapless-prep-title"></div><div id="gaplessPrepDetail" class="gapless-prep-detail"></div><button id="listenNow" class="listen-now" onclick="listenNow(event)" style="display:none">Écouter maintenant avec un petit blanc</button></div></div></section><div class="divider"></div><section class="side"><div id="sidepanel" class="panel"></div></section></div>`;virtPlacePlayerVolume();virtPlacePlayerActions();renderSide();setupPlayerPanelScroll();updateLyricsAvailability(true);renderPlaybackBasics(lastState||{});loadPlayerVisualMode();applyPlayerVisualMode();virtWatchPlayerCover();applyVuCoverColor();updateVuTech(lastState||{});syncMpf3Volume();virt9651ApplyPlayer()}
+function renderAlbum(){if(virtLowerAnchor&&virtLowerAnchor.id==='miniPlusPortrait')virtCloseLowerPanel();if(virtDiscographyActive)virtDiscographyClose();setMainViewClass('album');if(adaptiveMode!=='off'&&albumInfo&&albumInfo.art)applyAdaptiveFromArt(albumInfo.art);else applyPlayerPalette(null);setHeaderBrand(albumInfo.artist||'FredPlayer');let albumLine=(albumInfo.year?esc(albumInfo.year)+' — ':'')+esc(albumInfo.album);setHeaderAlbum((albumInfo.year?albumInfo.year+' — ':'')+(albumInfo.album||''));crumb.textContent='';content.innerHTML=`<div class="mobile-player-topnav"><button class="tab" onclick="contextualAlbums()">Albums</button><span class="mobile-nav-gap" aria-hidden="true"></span><button class="tab" onclick="artists()">Artistes</button><button class="tab" onclick="filtersSoon()">Filtres</button></div><div class="player-layout"><section class="left"><div class="mode-row"><div id="pstate" class="state">STOPPED</div></div><div class="cover-nav-row"><div id="playerVisualShell" class="cover-shell"><img id="playerCover" class="cover" draggable="false" src="${esc(albumInfo.art)}"><div id="vuView" class="vu-view" aria-label="VU-mètre analogique"><button id="vuColor" class="vu-color on" onclick="toggleVuColor(event)" title="Couleurs VU basées sur la pochette"><svg viewBox="0 0 32 32" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="12"/><path d="M16 4a12 12 0 0 0 0 24c3 0 3-5 6-6s6-2 6-6"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="10" r="1"/></svg></button><div id="vuAnalysisStatus" class="vu-analysis-status"></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostL" class="vu-needle vu-ghost"></div><div id="vuNeedleL" class="vu-needle"></div><div class="vu-channel">L</div><div class="vu-brand">MPF3</div></div><div id="vuTech" class="vu-tech"><div class="vu-tech-item"><div class="k">Format</div><div id="vuCodec" class="v">—</div></div><div class="vu-tech-item"><div class="k">Résolution</div><div id="vuBits" class="v">—</div></div><div class="vu-tech-item"><div class="k">Fréquence</div><div id="vuRate" class="v">—</div></div></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostR" class="vu-needle vu-ghost"></div><div id="vuNeedleR" class="vu-needle"></div><div class="vu-channel r">R</div><div class="vu-brand">MPF3</div></div></div></div><div id="virtDiscographyWall" class="virt-discography-wall" hidden aria-label="Discographie de l’artiste"></div><div class="art-tools"></div><div class="mobile-cover-controls"><div class="mobile-mode-choices"><button id="mobileModeNormal" class="tab mobile-mode-btn" onclick="setPlaybackMode('normal')">Lecture normale</button><button id="mobileModeGapless" class="tab mobile-mode-btn" onclick="setPlaybackMode('gapless')">Lecture Gapless</button></div><div class="mobile-side-choices"><button id="mobileQueueBtn" class="tab queue-window read-ready" onclick="toggleReadPurge()" title="File d’attente">File d’attente</button><button id="mobileTabLyrics" class="tab" onclick="showSide('lyrics')" disabled title="Vérification des paroles…">Paroles</button></div></div></div><div class="meta"><div id="gaplessPrep" class="gapless-prep"><div id="gaplessPrepTitle" class="gapless-prep-title"></div><div id="gaplessPrepDetail" class="gapless-prep-detail"></div><button id="listenNow" class="listen-now" onclick="listenNow(event)" style="display:none">Écouter maintenant avec un petit blanc</button></div></div></section><div class="divider"></div><section class="side"><div id="sidepanel" class="panel"></div></section></div>`;virtPlacePlayerVolume();virtPlacePlayerActions();renderSide();setupPlayerPanelScroll();updateLyricsAvailability(true);renderPlaybackBasics(lastState||{});loadPlayerVisualMode();applyPlayerVisualMode();virtWatchPlayerCover();applyVuCoverColor();updateVuTech(lastState||{});syncMpf3Volume();virt9651ApplyPlayer()}
 function showSide(m){if(m==='lyrics'&&!lyricsAvailable)return;sideMode=m;if(m==='lyrics'){lyricsIndex=-1;lyricsAlbumId=''}renderSide();let ml=document.getElementById('mobileTabLyrics');if(ml)ml.classList.toggle('on',m==='lyrics');let p=document.getElementById('sidepanel');if(p)p.scrollTop=0;document.body.classList.remove('player-scroll-compact');setupPlayerPanelScroll()}
 async function returnToNowPlaying(){let r=await fetch('/api/show-playing',{method:'POST'});if(!r.ok)return;albumInfo=await(await fetch('/api/album')).json();albumId=albumInfo.album_id;view='album';bottomnav.style.display='none';setHeaderBrand(albumInfo.artist||'FredPlayer');setHeaderAlbum((albumInfo.year?albumInfo.year+' — ':'')+(albumInfo.album||''));crumb.textContent='';sideMode='playlist';renderAlbum();update()}
 async function addTrackToPlaylist(i,ev){if(ev){ev.preventDefault();ev.stopPropagation()}let r=await fetch('/api/playlist/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index:Number(i)})});let d={};try{d=await r.json()}catch{}if(!r.ok){toastMsg(d.error||'Ajout impossible');return}toastMsg('Ajouté à la Playlist')}
@@ -9232,7 +9444,7 @@ async function update(){try{let s=await(await fetch('/api/state',{cache:'no-stor
    virtDiscographyClose();virtDiscographySetTop(false);
   }
  }
- lastState=s;virt9651Refresh(s);virtSyncPlusTech(s);virtPaintAlbumStates(s);syncRemoteLyricsAction(s);syncRendererQueueHighlight(s);syncAudioQualityButtons(s);updateVuTech(s);updatePlaylistPlaybackState(s);if(view==='playlist')paintPlaylistPlaybackState();syncPlaylistPlayerView(s);if(!(s&&s.active))queuePurgeArmedUntil=0;paintQueueButtons(s);renderPlaybackBasics(s);if(albumInfo&&s.active&&s.album_id===albumInfo.album_id){let lk=albumInfo.album_id+'|playing|'+(Number(s.index)||0);if(lk!==lyricsAvailabilityKey)updateLyricsAvailability(true)}if(sideMode==='lyrics'&&albumInfo&&s.active&&s.album_id===albumInfo.album_id&&(lyricsIndex!==Number(s.index)||lyricsAlbumId!==albumInfo.album_id)){lyricsIndex=-1;loadLyrics(true)}let mini=document.getElementById('miniplayer');let miniProgress=document.getElementById('miniProgress');if(s.active){mini.classList.add('show');miniart.src=s.art||'';minititle.textContent=s.title||'—';minisub.textContent='';minisub.style.display='none';minipp.innerHTML=fpIcon(s.transport==='PLAYING'?'pause':'play');if(miniProgress)miniProgress.style.width=(100*Math.min(1,(Number(s.pos)||0)/Math.max(.01,Number(s.duration)||0)))+'%';let me=document.getElementById('miniElapsed'),mr=document.getElementById('miniRemaining');if(me)me.textContent="−"+fmtTime(Math.max(0,(Number(s.duration)||0)-(Number(s.pos)||0)));if(mr)mr.textContent=fmtTime(s.duration);let md=document.getElementById('miniDuration');if(md)md.textContent=fmtTime(s.pos)}else if(view==='album'&&albumInfo){mini.classList.add('show');miniart.src=albumInfo.art||'';minititle.textContent=(albumInfo.items&&albumInfo.items[0]?albumInfo.items[0].title:albumInfo.album)||'—';minisub.textContent='';minipp.innerHTML=fpIcon('play');if(miniProgress)miniProgress.style.width='0%';let me=document.getElementById('miniElapsed'),mr=document.getElementById('miniRemaining');if(me)me.textContent='−0:00';if(mr)mr.textContent='0:00';let md=document.getElementById('miniDuration');if(md)md.textContent='0:00'}else{mini.classList.remove('show');if(miniProgress)miniProgress.style.width='0%';let me=document.getElementById('miniElapsed'),mr=document.getElementById('miniRemaining');if(me)me.textContent='−0:00';if(mr)mr.textContent='0:00';let md=document.getElementById('miniDuration');if(md)md.textContent='0:00'}if(view!=='album'||!albumInfo||!document.getElementById('pstate'))return;let sameAlbum=!!(s.album_id&&albumInfo&&s.album_id===albumInfo.album_id);if(albumInfo&&s.active&&sameAlbum&&s.mode)albumInfo.mode=s.mode;renderPlaybackBasics(s);if(!sameAlbum){pstate.textContent=s.active?'AUTRE ALBUM EN LECTURE':'STOPPED';document.querySelectorAll('.fp-track').forEach(x=>x.classList.remove('fp-current','fp-past','fp-paused'));lastIndex=-1;return}pstate.textContent=s.transport==='PAUSED_PLAYBACK'?'PAUSED':(s.transport||'');updateTrackVisualState(s);lastIndex=s.active?s.index:-1}catch(e){console.error('FredPlayer UI update:',e)}}
+ lastState=s;virt9651Refresh(s);virtSyncPlusTech(s);virtPaintAlbumStates(s);syncRemoteLyricsAction(s);syncRendererQueueHighlight(s);syncAudioQualityButtons(s);updateVuTech(s);updatePlaylistPlaybackState(s);if(view==='playlist')paintPlaylistPlaybackState();syncPlaylistPlayerView(s);if(!(s&&s.active))queuePurgeArmedUntil=0;paintQueueButtons(s);renderPlaybackBasics(s);if(albumInfo&&s.active&&s.album_id===albumInfo.album_id){let lk=albumInfo.album_id+'|playing|'+(Number(s.index)||0);if(lk!==lyricsAvailabilityKey)updateLyricsAvailability(true)}if(sideMode==='lyrics'&&albumInfo&&s.active&&s.album_id===albumInfo.album_id&&(lyricsIndex!==Number(s.index)||lyricsAlbumId!==albumInfo.album_id)){lyricsIndex=-1;loadLyrics(true)}let mini=document.getElementById('miniplayer');let miniProgress=document.getElementById('miniProgress');mini.classList.toggle('mini-idle',!s.active);mini.classList.toggle('mini-album-ready',!s.active&&view==='album'&&!!albumInfo);if(s.active){mini.classList.add('show');miniart.src=s.art||'';minititle.textContent=s.title||'—';minisub.textContent='';minisub.style.display='none';minipp.innerHTML=fpIcon(s.transport==='PLAYING'?'pause':'play');if(miniProgress)miniProgress.style.width=(100*Math.min(1,(Number(s.pos)||0)/Math.max(.01,Number(s.duration)||0)))+'%';let me=document.getElementById('miniElapsed'),mr=document.getElementById('miniRemaining');if(me)me.textContent="−"+fmtTime(Math.max(0,(Number(s.duration)||0)-(Number(s.pos)||0)));if(mr)mr.textContent=fmtTime(s.duration);let md=document.getElementById('miniDuration');if(md)md.textContent=fmtTime(s.pos)}else if(view==='album'&&albumInfo){mini.classList.add('show');miniart.src=albumInfo.art||'';minititle.textContent=albumInfo.album||'';minisub.textContent='';minipp.innerHTML=fpIcon('play');if(miniProgress)miniProgress.style.width='0%';let me=document.getElementById('miniElapsed'),mr=document.getElementById('miniRemaining');if(me)me.textContent='−0:00';if(mr)mr.textContent='0:00';let md=document.getElementById('miniDuration');if(md)md.textContent='0:00'}else{mini.classList.remove('show');if(miniProgress)miniProgress.style.width='0%';let me=document.getElementById('miniElapsed'),mr=document.getElementById('miniRemaining');if(me)me.textContent='−0:00';if(mr)mr.textContent='0:00';let md=document.getElementById('miniDuration');if(md)md.textContent='0:00'}if(view!=='album'||!albumInfo||!document.getElementById('pstate'))return;let sameAlbum=!!(s.album_id&&albumInfo&&s.album_id===albumInfo.album_id);if(albumInfo&&s.active&&sameAlbum&&s.mode)albumInfo.mode=s.mode;renderPlaybackBasics(s);if(!sameAlbum){pstate.textContent=s.active?'AUTRE ALBUM EN LECTURE':'STOPPED';document.querySelectorAll('.fp-track').forEach(x=>x.classList.remove('fp-current','fp-past','fp-paused'));lastIndex=-1;return}pstate.textContent=s.transport==='PAUSED_PLAYBACK'?'PAUSED':(s.transport||'');updateTrackVisualState(s);lastIndex=s.active?s.index:-1}catch(e){console.error('FredPlayer UI update:',e)}}
 setInterval(update,500);setInterval(loadQuickSources,15000);loadPrefs().then(async()=>{updateArtistGroupingChoice();await artists()});setTimeout(()=>{let s=document.getElementById('fpSplash');if(s)s.classList.add('hide')},1150);
 </script></body></html>'''
 HTML_UPNP=r'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MP3F - UPnP / DLNA</title><style>
@@ -9307,7 +9519,7 @@ HTML_SETTINGS=r'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><me
 <a class="tile" href="/lecture"><div class="title">Lecture</div><div class="copy">Choisir où se trouve ma musique et où elle sera jouée.</div><div class="arrow">›</div></a>
 <div class="tile" onclick="location.href='/filters'"><div class="title">Filtres</div><div class="copy">Tu ne sais pas quoi écouter ? Ce bouton peut t'aider à choisir !</div><div class="arrow">›</div></div>
 <a class="tile" href="/library"><div class="title">Bibliothèque</div><div class="copy">Tu viens d'ajouter des pistes et tu ne les vois pas ? As-tu été patient ? Oui ? Alors clique ici…</div><div class="arrow">›</div></a>
-<div class="tile" onclick="location.href='/diagnostic'"><div class="title">Diag & Dev / Test DAC USB</div><div class="copy"><strong>__VIRTUOSO_CURRENT_BUILD__</strong><br>Quelque chose tousse ? Ou tes mains sont trop propres ? Viens voir ce qui se passe sous le capot…</div><div class="arrow">›</div></div>
+<div class="tile" onclick="location.href='/diagnostic'"><div class="title">Diag & Dev / Autoriser le DAC USB</div><div class="copy"><strong>__VIRTUOSO_CURRENT_BUILD__</strong><br>Quelque chose tousse ? Ou tes mains sont trop propres ? Viens voir ce qui se passe sous le capot…</div><div class="arrow">›</div></div>
 <div class="tile" onclick="location.href='/donate'"><div class="title">Soutenir MP3F</div><div class="copy">Toutes les fonctions sont gratuites. Le don ne débloque qu’un MAGNIFIQUE splash screen.</div><div class="arrow">›</div></div>
 </main><div class="footer">MP3F — MelomaniaPlayer3F · Form, Fun & Function</div></div><div id="toast" class="toast"></div><script>let tt;function soon(txt){let t=document.getElementById('toast');t.textContent=txt;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2700)}</script></body></html>'''
 
@@ -9317,12 +9529,17 @@ HTML_DONATE=r'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta
 
 HTML_DIAGNOSTIC=r'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MP3F — Diagnostic & Développement</title><style>
 :root{--bg:#0b0c0e;--panel:#15181c;--text:#eee;--muted:#a8adb3;--accent:#8b1e2d;--border:#30353b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:1180px;margin:auto;padding:24px}.head{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:22px}.head-left{display:flex;gap:10px;flex-wrap:nowrap}.head-left .btn{white-space:nowrap;padding:9px 11px;font-size:.88rem}.head h1{margin:0;text-align:center;font-size:1.6rem;text-transform:uppercase;letter-spacing:.08em}.btn{border:1px solid var(--border);background:#1b1f24;color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}.btn.primary{background:var(--accent);border-color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr);gap:20px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}.grid>.panel:first-child{padding:16px 17px}.panel h2{margin:0 0 4px;font-size:1.22rem}.tagline{color:var(--muted);font-size:.86rem;margin-bottom:10px}.info{display:grid;grid-template-columns:minmax(145px,.8fr) 1.4fr;border:1px solid var(--border);border-radius:14px;overflow:hidden}.row{display:contents}.row>div{padding:7px 10px;border-bottom:1px solid var(--border)}.lab{color:var(--muted);background:#111419}.val{font-weight:700;overflow-wrap:anywhere}.copy{line-height:1.55;color:#d5d8dc}.support-title{font-size:1.5rem;font-weight:900}.support-sub{font-size:.82rem;color:var(--muted);font-style:italic;margin:2px 0 14px}.support-block{margin:12px 0;padding:13px 14px;background:#101317;border:1px solid var(--border);border-radius:13px}.support-block-title{font-weight:900;font-size:1rem;margin-bottom:8px}.support-block .copy{font-size:.88rem;line-height:1.5}.support-report-intro{margin:17px 0 2px;font-weight:800;color:#dfe2e6}.field{margin-top:14px}.field label{display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}.field textarea{width:100%;min-height:82px;resize:vertical;border:1px solid var(--border);border-radius:12px;background:#101317;color:var(--text);padding:11px 12px;font:inherit}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{margin-top:10px;min-height:1.2em;color:var(--muted);font-size:.85rem}.devbox{margin-top:10px;padding:10px 12px;background:#111419;border:1px dashed #3a4048;border-radius:12px;color:var(--muted);font-size:.82rem}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.one-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}@media(max-width:780px){.head{grid-template-columns:1fr}.head h1{grid-row:1}.head-left{grid-row:2;justify-content:center}.grid{grid-template-columns:1fr}.info{grid-template-columns:1fr}.row{display:block;border-bottom:1px solid var(--border)}.row>div{border-bottom:0}.lab{padding-bottom:2px!important}.val{padding-top:2px!important}}
-</style></head><body><div class="wrap"><div class="head"><div class="head-left"><button class="btn" onclick="location.href='/'">← Retour à la musique</button><button class="btn" onclick="location.href='/settings'">↑ Retour aux réglages</button></div><div><h1>Diagnostic & Développement</h1><div style="text-align:center;margin-top:5px;font-weight:800;color:#d8dbe0">__VIRTUOSO_CURRENT_BUILD__</div></div><div></div></div><div class="grid"><section id="dac-usb" class="panel" style="grid-column:1/-1"><h2>Assistant de diagnostic USB natif</h2><div class="tagline">0.851 · Étapes automatiques · essai expérimental de son USB natif après confirmation.</div>
-<p style="color:#edd6a9">La réservation peut interrompre le son Android. Après restitution, il peut être nécessaire de débrancher/rebrancher le DAC.</p>
+</style></head><body><div class="wrap"><div class="head"><div class="head-left"><button class="btn" onclick="location.href='/'">← Retour à la musique</button><button class="btn" onclick="location.href='/settings'">↑ Retour aux réglages</button></div><div><h1>Diagnostic & Développement</h1><div style="text-align:center;margin-top:5px;font-weight:800;color:#d8dbe0">__VIRTUOSO_CURRENT_BUILD__</div></div><div></div></div><div class="grid"><section id="dac-usb" class="panel" style="grid-column:1/-1"><h2>Autoriser le DAC USB</h2><div class="tagline">Autorisation Android uniquement, sans réservation exclusive.</div>
 <label for="usbDac">DAC USB : </label><select id="usbDac" style="max-width:100%;padding:8px;background:#23272d;color:white;border-radius:8px"></select>
+<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0"><button class="btn primary" id="usbAuthorize" onclick="usbAuthorizeOnly()">Autoriser le DAC USB</button><button class="btn" id="usbRefreshDacs" onclick="usbRefreshAuthorization()">Actualiser les DAC</button></div>
+<p id="usbAuthorizationStatus" role="status" aria-live="polite"></p>
+<fieldset id="usbAdvanced" style="min-width:0;border:1px solid var(--border);border-radius:12px;padding:12px;margin:18px 0 0">
+<legend style="font-weight:750">Diagnostic avancé USB natif</legend>
+<div class="tagline">Essais techniques et son USB natif après confirmation.</div>
+<p style="color:#edd6a9">La réservation peut interrompre le son Android. Après restitution, il peut être nécessaire de débrancher/rebrancher le DAC.</p>
 <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0"><button class="btn" id="usbResetSession" onclick="usbResetSession()">Libérer la réservation USB</button><span id="usbResetStatus" role="status" style="font-size:.85rem;color:#d9dbdf">Libère la session Virtuoso, sans débrancher les disques. Le retour du son n’est pas garanti.</span></div>
 <div id="guidedUsb" style="border:1px solid #40464d;padding:15px;border-radius:12px;margin:12px 0">
-<div id="stageStart"><button class="btn primary" id="usbStart" onclick="usbStartWizard()">Lancer le diagnostic</button></div>
+<div id="stageStart"><button class="btn primary" id="usbStart" onclick="usbStartWizard()">Lancer le diagnostic avancé</button></div>
 <div id="stageContinue" style="display:none"><button class="btn primary" id="usbContinue" onclick="usbContinueWizard()">Continuer</button></div>
 <div id="stageHear" style="display:none"><strong>As-tu entendu du son ?</strong><p><button class="btn primary" onclick="usbHeard(true)">Oui</button> <button class="btn" onclick="usbHeard(false)">Non</button></p></div>
 <div id="stageFolder" style="display:none"><h3>Choisir des fichiers FLAC</h3><p id="usbAlbumStatus">Aucun dossier choisi</p><button class="btn" onclick="usbGuidedFolder(true)">Choisir un autre dossier</button> <button class="btn primary" onclick="usbGuidedFolder(false)">Utiliser le dossier mémorisé</button><p id="usbFolderNotice" class="tagline">L'autorisation est mémorisée par Android tant qu'elle reste valide.</p></div>
@@ -9335,7 +9552,7 @@ HTML_DIAGNOSTIC=r'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><
 <div id="usbSaved" style="margin:6px 0;color:#b5ddc1">Rapports : vérification de Music/Support…</div><div id="usbStep" role="status" aria-live="polite" style="margin:10px 0;color:#dfe4ef">Prêt. Le test attend ton lancement.</div>
 <ol id="usbSteps" style="line-height:1.85;margin:8px 0"></ol>
 <details><summary>Détails techniques / réponse complète</summary><pre id="usbLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:12px"></pre></details>
-<p id="usbHint" style="color:#adc3d5"></p></section><section class="panel"><h2>Infos techniques</h2><div class="tagline">Les choses utiles quand on soulève le capot.</div><div id="info" class="info"><div class="row"><div class="lab">Chargement</div><div class="val">Lecture des informations…</div></div></div><div class="devbox">Ces informations décrivent l’environnement de MP3F. Elles peuvent être copiées avec ton rapport sans avoir à les retaper.</div></section><section class="panel"><div class="support-title">On te supporte</div><div class="support-sub">Dans tous les sens du terme.</div><div class="support-block"><div class="support-block-title">Ta lecture s’arrête après une piste ?</div><div class="copy">As-tu vérifié que tu essayais bien de jouer plus d’une piste ?<br><br><strong>Oui ? Alors ce n’est pas normal…</strong><br><br>Commence par couper puis réactiver les accès réseau de la machine source et de la destination. Certains services réseau peuvent rester partiellement bloqués : ils acceptent le lancement d’une piste, mais ne transmettent plus correctement la suite.<br><br>Si cela ne fonctionne toujours pas… alors il va falloir faire appel à nous :-)</div></div><div class="support-block"><div class="support-block-title">La lecture s’arrête lorsque l’écran s’éteint ou lorsque l’application passe au second plan ?</div><div class="copy">Vérifie les réglages d’optimisation de la batterie. Android peut limiter MP3F en arrière-plan, notamment après une installation ou une réinstallation.<br><br>Autorise MP3F à fonctionner en arrière-plan ou sélectionne <strong>« Pas de restrictions »</strong> dans les réglages batterie de l’application.<br><br>Tu ne sais pas comment faire ? <strong>Do your homework… ou fais comme tous les étudiants et demande à ChatGPT !</strong></div></div><div class="support-report-intro">Toujours pas réglé ? Donne-nous quelques détails :</div><div class="field"><label for="symptom">Symptôme</label><textarea id="symptom" placeholder="Ex. : la piste suivante ne démarre pas…"></textarea></div><div class="field"><label for="steps">Ce que tu faisais</label><textarea id="steps" placeholder="Ex. : lecture Gapless, puis clic sur piste suivante…"></textarea></div><div class="field"><label for="expected">Ce que tu attendais</label><textarea id="expected" placeholder="Ex. : passage immédiat à la piste suivante…"></textarea></div><div class="actions"><button class="btn primary" onclick="copyReport()">Copier le rapport de diagnostic</button><button class="btn" onclick="copyTech()">Copier les infos techniques</button></div><div id="status" class="status"></div></section></div></div><script>
+<p id="usbHint" style="color:#adc3d5"></p></fieldset></section><section class="panel"><h2>Infos techniques</h2><div class="tagline">Les choses utiles quand on soulève le capot.</div><div id="info" class="info"><div class="row"><div class="lab">Chargement</div><div class="val">Lecture des informations…</div></div></div><div class="devbox">Ces informations décrivent l’environnement de MP3F. Elles peuvent être copiées avec ton rapport sans avoir à les retaper.</div></section><section class="panel"><div class="support-title">On te supporte</div><div class="support-sub">Dans tous les sens du terme.</div><div class="support-block"><div class="support-block-title">Ta lecture s’arrête après une piste ?</div><div class="copy">As-tu vérifié que tu essayais bien de jouer plus d’une piste ?<br><br><strong>Oui ? Alors ce n’est pas normal…</strong><br><br>Commence par couper puis réactiver les accès réseau de la machine source et de la destination. Certains services réseau peuvent rester partiellement bloqués : ils acceptent le lancement d’une piste, mais ne transmettent plus correctement la suite.<br><br>Si cela ne fonctionne toujours pas… alors il va falloir faire appel à nous :-)</div></div><div class="support-block"><div class="support-block-title">La lecture s’arrête lorsque l’écran s’éteint ou lorsque l’application passe au second plan ?</div><div class="copy">Vérifie les réglages d’optimisation de la batterie. Android peut limiter MP3F en arrière-plan, notamment après une installation ou une réinstallation.<br><br>Autorise MP3F à fonctionner en arrière-plan ou sélectionne <strong>« Pas de restrictions »</strong> dans les réglages batterie de l’application.<br><br>Tu ne sais pas comment faire ? <strong>Do your homework… ou fais comme tous les étudiants et demande à ChatGPT !</strong></div></div><div class="support-report-intro">Toujours pas réglé ? Donne-nous quelques détails :</div><div class="field"><label for="symptom">Symptôme</label><textarea id="symptom" placeholder="Ex. : la piste suivante ne démarre pas…"></textarea></div><div class="field"><label for="steps">Ce que tu faisais</label><textarea id="steps" placeholder="Ex. : lecture Gapless, puis clic sur piste suivante…"></textarea></div><div class="field"><label for="expected">Ce que tu attendais</label><textarea id="expected" placeholder="Ex. : passage immédiat à la piste suivante…"></textarea></div><div class="actions"><button class="btn primary" onclick="copyReport()">Copier le rapport de diagnostic</button><button class="btn" onclick="copyTech()">Copier les infos techniques</button></div><div id="status" class="status"></div></section></div></div><script>
 let D={};const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function rows(d){let items=[['Version MP3F',d.version],['Build',d.build],['Système',d.os],['Plateforme',d.platform],['Python',d.python],['Appareil / hôte',d.device],['Adresse locale',d.local_ip],['Source audio',d.source],['Sortie / renderer',d.renderer],['Adresse renderer',d.renderer_ip],['UPnP détecté',d.upnp],['Filtres définis',d.filters],['Bibliothèque',d.library]];return items.map(x=>{let one=(x[0]=='Système'||x[0]=='Plateforme')?' one-line':'';let v=esc(x[1]??'—');return `<div class="row"><div class="lab">${esc(x[0])}</div><div class="val${one}" title="${v}">${v}</div></div>`}).join('')}
 function techText(){let x=D;return [`MP3F ${x.version||'—'}`,`Build : ${x.build||'—'}`,`Système : ${x.os||'—'}`,`Plateforme : ${x.platform||'—'}`,`Python : ${x.python||'—'}`,`Appareil / hôte : ${x.device||'—'}`,`Adresse locale : ${x.local_ip||'—'}`,`Source audio : ${x.source||'—'}`,`Sortie / renderer : ${x.renderer||'—'}`,`Adresse renderer : ${x.renderer_ip||'—'}`,`UPnP détecté : ${x.upnp||'—'}`,`Filtres définis : ${x.filters??'—'}`,`Bibliothèque : ${x.library||'—'}`].join('\n')}
@@ -9350,11 +9567,12 @@ const usbEl=id=>document.getElementById(id);
 function usbRecord(label,ok,data){usbReport.push({step:label,ok,data});usbEl('usbSteps').innerHTML=usbReport.map(x=>'<li>'+esc(x.ok===true?'✓ ':x.ok===false?'✕ ':'… ')+esc(x.step)+'</li>').join('');usbEl('usbLog').textContent=JSON.stringify(usbReport,null,2)}
 function usbMessage(msg){usbEl('usbStep').textContent=msg}
 function usbWait(ms){return new Promise(done=>setTimeout(done,ms))}
-async function usbGet(path){const resp=await fetch(path,{cache:'no-store'});const obj=await resp.json();if(!resp.ok||obj.ok===false)throw Error(obj.error||obj.message||'HTTP '+resp.status);return obj}
-async function usbPost(path,body){const resp=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});const obj=await resp.json();if(!resp.ok||obj.ok===false)throw Error(obj.error||obj.message||'HTTP '+resp.status);return obj}
+async function usbGet(path,signal){const resp=await fetch(path,{cache:'no-store',signal});const obj=await resp.json();if(!resp.ok||obj.ok===false)throw Error(obj.error||obj.message||'HTTP '+resp.status);return obj}
+async function usbPost(path,body,signal){const resp=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal});const obj=await resp.json();if(!resp.ok||obj.ok===false)throw Error(obj.error||obj.message||'HTTP '+resp.status);return obj}
 function usbFail(where,error){usbPhase='error';usbRecord(where,false,{error:String(error)});usbSaveReport();usbMessage('Arrêt à « '+where+' » : '+String(error));usbPhase='error';usbEl('usbHint').textContent='Copie le rapport pour que nous puissions examiner cette erreur. La session réservée reste active jusqu’à « Arrêter et restituer ».'}
 async function usbCheckPcm24(){const e=document.getElementById('pcm24Result');e.textContent='Vérification en cours…';try{const r=await fetch('/api/usb/pcm24-integrity',{cache:'no-store'});const d=await r.json();e.textContent=(d.ok?'Convertisseur : OK':'Convertisseur : ÉCHEC')+'\n'+JSON.stringify(d,null,2)+'\nBit-perfect réel : NON VÉRIFIÉ';}catch(err){e.textContent='Erreur : '+String(err)}}
 async function usbResetSession(){
+ if(usbPermissionBusy)return;
  const btn=usbEl('usbResetSession'),out=usbEl('usbResetStatus');
  if(!confirm('Arrêter les tests USB et libérer la réservation Virtuoso ? Cela ne débranche aucun disque. Android peut nécessiter une reconnexion du DAC pour retrouver le son.'))return;
  btn.disabled=true;out.textContent='Arrêt et libération en cours…';
@@ -9373,8 +9591,68 @@ async function usbResetSession(){
  }catch(err){out.textContent='Échec de la libération : '+String(err);usbMessage(out.textContent)}
  finally{btn.disabled=false}
 }
-async function usbInit(){try{const v=await usbGet('/api/usb/devices');const select=usbEl('usbDac'),old=select.value;select.innerHTML='';for(const d of v.devices||[]){const opt=document.createElement('option');opt.value=d.device_name;opt.textContent=d.device_name+' — '+d.vendor_id+':'+d.product_id+(d.has_permission?' (autorisé)':' (autorisation requise)');select.append(opt)}if([...select.options].some(x=>x.value===old))select.value=old;if(!select.value)usbMessage('Aucun DAC USB détecté. Branche un DAC, puis relance le diagnostic.')}catch(e){usbMessage('Impossible de lire les appareils : '+e)}}
-async function usbStartWizard(){if(usbBusy)return;usbBusy=true;usbCancelled=false;usbReport=[];usbPhase='start';usbEl('usbContinue').textContent='Continuer';usbEl('usbSteps').innerHTML='';usbEl('usbContinue').style.display='none';usbEl('usbHint').textContent='';usbEl('usbStart').disabled=true;
+// The normal permission path has no claim/release, audio, clock or test steps.
+let usbPermissionBusy=false;
+function usbPermissionControls(busy){
+ usbPermissionBusy=busy;
+ for(const id of ['usbAuthorize','usbRefreshDacs','usbDac','usbAdvanced'])usbEl(id).disabled=busy;
+}
+async function usbPermissionRequest(path,body,limit=5000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),Math.max(1,limit));
+ try{return body===undefined?await usbGet(path,controller.signal):await usbPost(path,body,controller.signal)}
+ finally{clearTimeout(timer)}
+}
+function usbRenderDacs(v,selected){
+ const select=usbEl('usbDac');select.innerHTML='';
+ for(const d of v.devices||[]){
+  const opt=document.createElement('option');opt.value=d.device_name;
+  opt.textContent=d.device_name+' — '+d.vendor_id+':'+d.product_id+(d.has_permission?' (autorisé)':' (autorisation requise)');select.append(opt);
+ }
+ if([...select.options].some(x=>x.value===selected))select.value=selected;
+}
+function usbAuthorizationNote(v){return v.interface_claimed?' Une réservation existe déjà ; elle reste inchangée.':''}
+function usbPermissionAvailable(){return !usbPermissionBusy&&!usbBusy&&!usbEl('usbResetSession').disabled}
+async function usbRefreshAuthorization(){
+ if(!usbPermissionAvailable())return;
+ usbPermissionControls(true);
+ const out=usbEl('usbAuthorizationStatus');
+ try{
+  const v=await usbPermissionRequest('/api/usb/devices');
+  usbRenderDacs(v,usbEl('usbDac').value);
+  out.textContent=(usbEl('usbDac').value?'Sélectionne le DAC à autoriser.':'Aucun DAC USB détecté.')+usbAuthorizationNote(v);
+ }catch(e){out.textContent='Impossible de lire les DAC : '+String(e)}
+ finally{usbPermissionControls(false)}
+}
+async function usbAuthorizeOnly(){
+ if(!usbPermissionAvailable())return;
+ const selected=usbEl('usbDac').value,out=usbEl('usbAuthorizationStatus');
+ if(!selected){out.textContent='Aucun DAC sélectionné. Actualise les DAC après connexion.';return}
+ usbPermissionControls(true);
+ try{
+  let devices=await usbPermissionRequest('/api/usb/devices');
+  let found=(devices.devices||[]).find(d=>d.device_name===selected);
+  if(!found)throw Error('DAC déconnecté. Actualise les DAC.');
+  if(!found.has_permission){
+   out.textContent='Accepte la demande Android. Attente de l’autorisation (30 s maximum)…'+usbAuthorizationNote(devices);
+   await usbPermissionRequest('/api/usb/request-permission',{device_name:selected});
+   const deadline=Date.now()+30000;
+   let accepted=false;
+   for(let i=0;i<30&&Date.now()<deadline;i++){
+    await usbWait(Math.min(1000,Math.max(1,deadline-Date.now())));
+    devices=await usbPermissionRequest('/api/usb/devices',undefined,Math.min(5000,Math.max(1,deadline-Date.now())));
+    found=(devices.devices||[]).find(d=>d.device_name===selected);
+    if(!found)throw Error('DAC déconnecté pendant l’autorisation.');
+    if(found.has_permission){accepted=true;break}
+   }
+   if(!accepted)throw Error('Autorisation USB non accordée (refus ou délai écoulé).');
+  }
+  usbRenderDacs(devices,selected);
+  out.textContent='Autorisation USB accordée — aucune réservation effectuée par cette opération.'+usbAuthorizationNote(devices);
+ }catch(e){out.textContent='Autorisation USB non confirmée : '+String(e)}
+ finally{usbPermissionControls(false)}
+}
+async function usbInit(){try{const v=await usbGet('/api/usb/devices');usbRenderDacs(v,usbEl('usbDac').value);if(!usbEl('usbDac').value)usbMessage('Aucun DAC USB détecté. Branche un DAC, puis relance le diagnostic.')}catch(e){usbMessage('Impossible de lire les appareils : '+e)}}
+async function usbStartWizard(){if(usbBusy||usbPermissionBusy||usbEl('usbResetSession').disabled)return;usbBusy=true;usbCancelled=false;usbReport=[];usbPhase='start';usbEl('usbContinue').textContent='Continuer';usbEl('usbSteps').innerHTML='';usbEl('usbContinue').style.display='none';usbEl('usbHint').textContent='';usbEl('usbStart').disabled=true;
 try{
 await usbInit();usbSelected=usbEl('usbDac').value;if(!usbSelected)throw Error('Aucun DAC sélectionné');
 usbMessage('Étape 1 — Autorisation USB Android…');let devices=await usbGet('/api/usb/devices');let found=(devices.devices||[]).find(d=>d.device_name===usbSelected);if(!found)throw Error('DAC déconnecté');
@@ -9523,7 +9801,7 @@ async function usbGuidedAgain(yes){if(yes){usbStage('stageFolder');usbEl('usbFol
 }
 function usbResult(message){usbEl('usbPlainResult').textContent=message;usbEl('usbTechnicalResult').textContent=usbReportText();}
 
-usbStorageStatus();usbInit();
+usbStorageStatus();usbRefreshAuthorization();
 </script></body></html>'''
 
 HTML_LIBRARY=r'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MP3F — Bibliothèque</title><style>
