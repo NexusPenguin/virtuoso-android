@@ -29,7 +29,7 @@ function tick(ms){const end=clock+ms;while(true){
 }clock=end}
 const classes=new Set(['fp-album-view']);
 const cl={contains:x=>classes.has(x),add:(...args)=>args.forEach(x=>classes.add(x)),remove:(...args)=>args.forEach(x=>classes.delete(x))};
-function el(id){return {id,hidden:true,isConnected:true,attrs:{},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},closest(sel){return sel.includes('#miniPlusPanel')?this:null},remove(){this.isConnected=false}}}
+function el(id){return {id,hidden:true,isConnected:true,attrs:{},glyphs:{},querySelector(sel){return this.glyphs[sel]??=( {textContent:''} )},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},closest(sel){return sel.includes('#miniPlusPanel')?this:null},remove(){this.isConnected=false}}}
 const lower=el('miniPlusPanel'),upper=el('virtUnifiedExtraRow'),main=el('miniPlus'),portrait=el('miniPlusPortrait'),up=el('upperPlus'),aspect=el('aspect');
 const els={miniPlus:main,miniPlusPortrait:portrait,miniPlusPanel:lower,virtUnifiedExtraRow:upper,virtDiscographyAspectMenu:aspect};
 const listeners={},windowListeners={};
@@ -72,8 +72,9 @@ openLower();tick(4000);emitWindow('resize');tick(7999);assert(!lower.hidden);tic
 openLower();main.isConnected=false;virtLowerReconcile();assert(lower.hidden);assert.equal(timers.size,0);main.isConnected=true;
 openLower();view='artists';virtLowerReconcile();assert(lower.hidden);view='album';
 classes.add('virt9651-phone');virt9651Central='disco';virtDiscographySetTop(true);assert.equal(timers.size,0);tick(20000);assert(!upper.hidden);
-virtToggleMiniPlus({currentTarget:portrait});assert(upper.hidden&&!lower.hidden);assert.equal(timers.size,1);assert.equal(portrait.getAttribute('aria-expanded'),'true');
-portrait.isConnected=false;virtLowerReconcile();assert(lower.hidden);assert.equal(timers.size,0);
+virtToggleMiniPlus({currentTarget:main});assert(upper.hidden&&!lower.hidden);assert.equal(timers.size,1);assert.equal(main.getAttribute('aria-expanded'),'true');
+assert.equal(main.querySelector('.virt14-plus-symbol').textContent,'−');
+main.isConnected=false;virtLowerReconcile();assert(lower.hidden);assert.equal(timers.size,0);main.isConnected=true;assert.equal(main.querySelector('.virt14-plus-symbol').textContent,'+');
 classes.delete('virt9651-phone');classes.delete('fp-album-view');classes.add('fp-library-navigation');view='artists';virt9651Central='cover';
 openLower();assert.equal(timers.size,1);tick(8000);assert(lower.hidden);
 openUpper();assert.equal(timers.size,0); // historic desktop-library exception

@@ -12,13 +12,16 @@ class RenderSelectorTests(unittest.TestCase):
     def test_static_controls_and_order(self):
         src = P.read_text(encoding='utf-8')
         markup = re.search(r"HTML_NAV\s*=\s*r'''(.*?)'''", src, re.S).group(1)
-        for id_ in ('qualityAudioButton', 'castAudioButton', 'miniPlusPanel', 'miniPlusPortrait', 'virt9651Quality'):
+        for id_ in ('qualityAudioButton', 'castAudioButton', 'miniPlusPanel', 'miniPlus', 'miniSeek'):
             self.assertEqual(markup.count('id="'+id_+'"'), 1, id_)
         panel = markup[markup.index('id="miniPlusPanel"'):markup.index('id="virtSearchDialog"')]
         self.assertLess(panel.index('id="castAudioButton"'), panel.index('id="qualityAudioButton"'))
         self.assertIn('mini-idle', markup)
         self.assertIn('virtSyncLowerPlusAnchors(true)', markup)
-        self.assertIn('onclick="virt9653Quality(event)"', markup)
+        self.assertNotIn('id="miniPlusPortrait"', markup)
+        self.assertIn('holder.append(album,lyrics,vu,quality,stop,cast)', markup)
+        self.assertIn('if(r&&quality)r.appendChild(quality);if(c&&cast)c.appendChild(cast)', markup)
+        self.assertIn('onclick="openAudioQuality(event)"', markup)
 
     def test_local_and_remote_authority(self):
         node = shutil.which('node')
