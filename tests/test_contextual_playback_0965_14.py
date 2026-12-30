@@ -147,15 +147,22 @@ async function openPlaylist(){throw Error('unexpected playlist')}
         node_case(self, code+script, harness)
 
     def test_context_controls_and_album_technical_data(self):
-        code = IDENTITY + part('function virt14RestoreContextControls(', 'function virt14ToggleLyrics(') + part('function virt14SetText(', 'function virt14ActivePreviewIndex(')
+        code = IDENTITY + part('function virt15LiveView(', 'function virt14ToggleLyrics(') + part('function virt14SetText(', 'function virt14ActivePreviewIndex(')
         harness = r"""
 class El{
  constructor(id){this.id=id;this.parentElement=null;this.children=[];this.hidden=false;this.textContent='';this.classList={toggle(){}}}
  appendChild(n){if(n.parentElement)n.parentElement.children=n.parentElement.children.filter(x=>x!==n);n.parentElement=this;this.children.push(n)}
  append(...nodes){nodes.forEach(n=>this.appendChild(n))}
+ insertBefore(n,b){this.appendChild(n);this.children.pop();this.children.splice(this.children.indexOf(b),0,n)}
+ querySelector(s){return {'.virt14-main':els.main,'.minicontrols':els.group,'.minileft':els.info}[s]}
+ setAttribute(k,v){this[k]=v}
 }
-const ids=['virtPlayerActions','virt14AlbumButton','virt14LyricsButton','playerVisualToggle','castAudioButton','qualityAudioButton','virt14StopButton','virt14AlbumTech','virt14RenduSlot','virt14CastSlot'];
+const ids=['virtPlayerActions','virt14AlbumButton','virt14LyricsButton','playerVisualToggle','castAudioButton','qualityAudioButton','virt14StopButton','virt14AlbumTech','virt14RenduSlot','virt14CastSlot','miniplayer','main','group','info','miniPrev','minipp','miniNext','miniPlus'];
 const els=Object.fromEntries(ids.map(id=>[id,new El(id)]));
+els.miniplayer.append(els.main);els.main.append(els.info,els.group,els.miniPlus);
+els.group.append(els.miniPrev,els.minipp,els.miniNext);
+els.virtPlayerActions.append(...ids.slice(1,7).map(id=>els[id]));
+const controls=()=>els.group.children.map(x=>x.id);
 const document={getElementById:id=>els[id]||null};
 const info={album_id:'a',album:'Album',artist:'Artist',tracks:[{title:'First',duration:20}]};
 let lastState={active:true,transport:'PLAYING',album_id:'a',album:'Album',artist:'Artist',count:1,index:0,title:'First',duration:20,audio_output:'android'};
@@ -168,11 +175,18 @@ function visible(){return els.virtPlayerActions.children.filter(x=>!x.hidden).ma
         script = r"""
 virtPortraitAlbumData.techText=virt14AlbumTechText(virtPortraitAlbumData);
 virt14PlaceContextControls();
-assert.deepEqual(visible(),['virt14AlbumButton','virt14LyricsButton','playerVisualToggle','qualityAudioButton','virt14StopButton']);
+assert.deepEqual(visible(),['virt14AlbumButton','virt14LyricsButton','playerVisualToggle','qualityAudioButton']);
+assert.deepEqual(controls(),['miniPrev','minipp','virt14StopButton','miniNext','miniPlus']);assert(els.info.hidden);
+assert.equal(els.virt14StopButton.parentElement,els.group);
+assert.equal(els.miniPlus.parentElement,els.group);
+const originalStop=els.virt14StopButton,originalPlus=els.miniPlus;
+virt14PlaceContextControls();assert.deepEqual(controls(),['miniPrev','minipp','virt14StopButton','miniNext','miniPlus']);
 assert.equal(els.virt14AlbumButton.textContent,'Album');
 assert(!els.virt14LyricsButton.disabled);
 view='album-preview';virt14PlaceContextControls();
 assert.deepEqual(visible(),['virt14StopButton']);
+assert.deepEqual(controls(),['miniPrev','minipp','miniNext']);assert(!els.info.hidden);
+assert.equal(originalStop.parentElement,els.virtPlayerActions);assert.equal(originalPlus.parentElement,els.main);
 assert.equal(els.qualityAudioButton.parentElement,els.virt14RenduSlot);
 assert.equal(els.castAudioButton.parentElement,els.virt14CastSlot);
 assert.match(els.virt14AlbumTech.textContent,/16 bits \/ 24 bits/);
@@ -186,6 +200,13 @@ lastState={...lastState,active:false,transport:'STOPPED'};virt14SyncContext(last
 assert.deepEqual(visible(),['castAudioButton','qualityAudioButton']);
 lastState={...lastState,active:true,transport:'PAUSED_PLAYBACK'};virt14SyncContext(lastState);
 assert.equal(els.virt14AlbumButton.hidden,false);
+for(const v of ['playing-remote','renderer-queue','album']){
+ view=v;virt14PlaceContextControls();
+ assert.deepEqual(controls(),['miniPrev','minipp','virt14StopButton','miniNext','miniPlus']);
+ assert(els.info.hidden);assert.equal(originalStop.parentElement,els.group);assert.equal(originalPlus.parentElement,els.group);
+ assert.deepEqual(visible(),['virt14AlbumButton','virt14LyricsButton','playerVisualToggle','qualityAudioButton']);
+}
+view='artists';virt14PlaceContextControls();assert.deepEqual(controls(),['miniPrev','minipp','miniNext']);assert(!els.info.hidden);
 """
         node_case(self, code+script, harness)
 
@@ -325,9 +346,9 @@ function virt14RenderConsultation(){painted++}function virt14PaintConsultation()
         node_case(self, code+script, harness)
 
     def test_declared_grid_geometry_and_protected_transport(self):
-        css = part('/* 0.965-14 — one common playback strip', '</style>')
-        self.assertIn('--virt14-progress:33px;--virt14-main:44px;', css)
-        self.assertIn('grid-template-columns:minmax(0,1fr) 134px 44px', css)
+        css = part('/* 0.965-15 — compact strip for consultation', '</style>')
+        self.assertIn('--virt14-progress:23px;--virt14-main:43px;', css)
+        self.assertIn('grid-template-columns:minmax(0,1fr) 132px 44px', css)
         self.assertIn('grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)', css)
         self.assertIn('grid-template-columns:28px 16px minmax(0,1fr) 54px 40px', css)
         self.assertIn('width:54px', css)

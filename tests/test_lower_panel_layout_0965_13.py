@@ -10,14 +10,14 @@ P = pathlib.Path(__file__).resolve().parents[1] / 'app/src/main/python/fredplaye
 class LowerPanelLayoutTests(unittest.TestCase):
     def test_scoped_position_and_responsive_rules(self):
         src = P.read_text(encoding='utf-8')
-        css = src[src.index('/* 0.965-14 — one common playback strip'):src.index('</style>', src.index('/* 0.965-14 — one common playback strip'))]
+        css = src[src.index('/* 0.965-15 — compact strip for consultation'):src.index('</style>', src.index('/* 0.965-15 — compact strip for consultation'))]
         self.assertIn('--virt-lower-offset:0px', css)
         self.assertIn('.virt-mini-plus-open{--virt-lower-offset:var(--virt-lower-height)}', css)
         self.assertIn('bottom:calc(var(--virt-lower-offset) + var(--virt-bottom-safe))', css)
         self.assertIn('#miniPlusPanel{\n bottom:var(--virt-bottom-safe)', css)
         self.assertIn('min-height:48px', css)
-        self.assertIn('--virt14-progress:33px;--virt14-main:44px', css)
-        self.assertIn('grid-template-columns:minmax(0,1fr) 134px 44px', css)
+        self.assertIn('--virt14-progress:23px;--virt14-main:43px', css)
+        self.assertIn('grid-template-columns:minmax(0,1fr) 132px 44px', css)
         self.assertIn('flex-wrap:wrap', css)
         self.assertIn('overflow-x:hidden', css)
         self.assertIn('prefers-reduced-motion:reduce', css)

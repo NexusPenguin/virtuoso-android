@@ -5,7 +5,7 @@ from pathlib import Path
 import fredplayer_stitch_engine_v0_3 as stitch
 
 VERSION="Beta5.11"
-ANDROID_BUILD="APK_0.965-14"
+ANDROID_BUILD="APK_0.965-15"
 CA_IP_DEFAULT=""
 SERVER_UUID="4d696e69-8398-5721-0101-0018d56fe425"
 CONTENT_PATH=f"/upnp/dev/{SERVER_UUID}/svc/upnp-org/ContentDirectory/action"
@@ -7343,21 +7343,21 @@ body.virt-900.fp-album-view .head-identity #quickSourceMenu{display:none!importa
  }
 }
 
-/* 0.965-14 — one common playback strip in every orientation. The measured
-   contextual row is independent of the upper panel and the audio transport. */
-body.virt-900{--virt-lower-height:72px;--virt-lower-offset:0px;--virt-bottom-safe:env(safe-area-inset-bottom,0px);--virt14-progress:33px;--virt14-main:44px;--virt14-bar-height:85px}
+/* 0.965-15 — compact strip for consultation; large transport in Lecture.
+   One set of actual controls and progress, one measured contextual row. */
+body.virt-900{--virt-lower-height:72px;--virt-lower-offset:0px;--virt-bottom-safe:env(safe-area-inset-bottom,0px);--virt14-progress:23px;--virt14-main:43px;--virt14-bar-height:72px}
 body.virt-900.virt-mini-plus-open{--virt-lower-offset:var(--virt-lower-height)}
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer{
  position:fixed!important;z-index:140!important;bottom:calc(var(--virt-lower-offset) + var(--virt-bottom-safe))!important;
  left:0!important;right:0!important;top:auto!important;width:100%!important;max-width:none!important;
  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
  height:var(--virt14-bar-height)!important;min-height:var(--virt14-bar-height)!important;max-height:var(--virt14-bar-height)!important;
- gap:3px!important;padding:3px max(6px,env(safe-area-inset-right,0px)) 2px max(6px,env(safe-area-inset-left,0px))!important;
+ gap:3px!important;padding:1px max(6px,env(safe-area-inset-right,0px)) 1px max(6px,env(safe-area-inset-left,0px))!important;
  overflow:visible!important;transform:none!important;cursor:default!important;box-sizing:border-box!important;
  transition:bottom .18s ease,background .35s ease,border-color .35s ease!important;
 }
 body.virt-900 #miniplayer .virt14-main{
- display:grid!important;grid-template-columns:minmax(0,1fr) 134px 44px;gap:5px;align-items:stretch;min-width:0;height:var(--virt14-main);flex:none;
+ display:grid!important;grid-template-columns:minmax(0,1fr) 132px 44px;gap:4px;align-items:stretch;min-width:0;height:var(--virt14-main);flex:none;
 }
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .mini-seekzone{
  position:relative!important;grid-area:auto!important;inset:auto!important;transform:none!important;
@@ -7374,7 +7374,7 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #minip
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main #miniPlus{
  position:relative!important;inset:auto!important;transform:none!important;grid-area:auto!important;
  max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;
- border:1px solid #855270!important;border-radius:999px!important;background:#2b1b2c!important;color:#f7e9ef!important;
+ border:0!important;border-radius:0!important;background:transparent!important;color:#f7e9ef!important;
  height:var(--virt14-main)!important;min-height:var(--virt14-main)!important;max-height:var(--virt14-main)!important;
 }
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minileft{
@@ -7382,30 +7382,66 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #minip
 }
 body.virt-900 #miniplayer .virt14-artslot{position:relative;display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;overflow:hidden;border-radius:7px;background:#17191e;color:#aab0ba}
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .minileft .miniart{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:7px!important;object-fit:cover}
-body.virt-900 #miniplayer .minileft .miniart[hidden]{display:none!important}
+body.virt-900 #miniplayer .minileft .miniart[hidden],body.virt-900 #miniplayer .minileft[hidden]{display:none!important}
 body.virt-900 #miniplayer .minitext{min-width:0;flex:1;overflow:hidden;text-align:left}
 body.virt-900 #miniplayer .minititle{display:block!important;overflow:hidden!important;white-space:nowrap;line-height:1.15!important;font-size:clamp(.72rem,1.3vw,.92rem)!important;margin:0!important}
 body.virt-900 #miniplayer #minititle{display:inline-block;white-space:nowrap;min-width:max-content;transform:translateX(0)}
 body.virt-900 #miniplayer #minisub{display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;line-height:1.15;opacity:.8;margin:2px 0 0!important}
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-content:stretch;gap:0!important;width:134px!important;padding:0!important;overflow:visible!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-content:stretch;gap:0!important;width:132px!important;padding:0!important;overflow:visible!important;
 }
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols .minibtn{
  width:100%!important;min-width:0!important;max-width:none!important;height:42px!important;min-height:42px!important;
- display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;background:transparent!important;
- color:inherit!important;box-shadow:none!important;padding:0!important;margin:0!important;position:static!important;transform:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid transparent!important;background:transparent!important;
+ color:inherit!important;box-shadow:none!important;padding:0!important;margin:0!important;position:relative!important;transform:none!important;
 }
 body.virt-900 #miniplayer .minibtn:disabled{opacity:.42;cursor:default}
-body.virt-900 #miniplayer .minibtn .transport-icon{width:24px!important;height:24px!important}
+/* R14-01: an absolute SVG under a static button was centred in the group. */
+body.virt-900 #miniplayer .minibtn svg.transport-icon{position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:24px!important;height:24px!important;flex:none;pointer-events:none}
+body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols .minibtn.main{border-radius:50%!important;background:#2b202d!important;border-color:#80536e!important;color:#f7e9ef!important}
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main #miniPlus{
  display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;width:44px!important;min-width:44px!important;justify-self:end;
 }
 body.virt-900 #miniplayer #miniPlus::after{content:none!important}
 body.virt-900 #miniplayer #miniPlus .virt14-plus-symbol{font-size:23px;line-height:19px}
 body.virt-900 #miniplayer #miniPlus .virt14-plus-arrow{font-size:15px;line-height:10px}
-body.virt-900 #miniplayer #miniPlus[aria-expanded="true"]{background:#421c2c!important;border-color:#c17a9c!important}
+body.virt-900 #miniplayer #miniPlus[aria-expanded="true"]{background:#421c2c!important;border-color:#c17a9c!important;border-radius:999px!important}
 body.virt-900 #miniplayer #miniSeek{cursor:pointer}body.virt-900 #miniplayer.mini-idle #miniSeek{cursor:default}
 body.virt-900 #miniplayer.mini-idle .minileft{opacity:.7}
+/* Only the large historical controls and the time rail are visible in Lecture.
+   Reuse the original nodes (including Plus and Stop), not duplicate handlers. */
+body.virt-900.virt14-live{--virt14-main:50px;--virt14-bar-height:79px}
+body.virt-900.virt14-live #miniplayer .virt14-main{display:flex!important;justify-content:center;order:0}
+body.virt-900.virt14-live:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minileft{display:none!important}
+body.virt-900.virt14-live #miniplayer #miniSeek{order:1}
+body.virt-900.virt14-live #miniplayer .virt14-main .minicontrols{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;
+ width:min(100%,390px)!important;height:100%!important;gap:4px!important;
+}
+body.virt-900.virt14-live:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols button,
+body.virt-900.virt14-live:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols #miniPlus{
+ position:relative!important;inset:auto!important;transform:none!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ width:50px!important;height:50px!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+ padding:0!important;margin:0!important;border:1px solid #875979!important;border-radius:50%!important;
+ background:#2b202d!important;color:#f7e9ef!important;box-shadow:inset 0 1px 1px #ffffff1a!important;
+}
+body.virt-900.virt14-live #miniplayer .virt14-main .minicontrols button:disabled{opacity:.42}
+body.virt-900.virt14-live:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols #minipp{background:color-mix(in srgb,var(--accent) 25%,#2b202d)!important}
+body.virt-900.virt14-live #miniplayer .virt14-main .minicontrols #miniPlus{justify-self:center;gap:0!important}
+body.virt-900 #miniplayer #virt14StopButton .virt15-stop-label{display:none}
+body.virt-900 #miniplayer #virt14StopButton svg{display:block;width:24px;height:24px;pointer-events:none}
+body.virt-900 #miniplayer #virt14StopButton[hidden]{display:none!important}
+body.virt-900 .virt15-live-title{font-size:clamp(.95rem,2.4vw,1.22rem);font-weight:750;line-height:1.25;text-align:center;overflow-wrap:anywhere;min-width:0;margin:0;padding:2px 6px}
+body.virt-900 .virt15-live-title:empty{display:none}
+body.virt-900.fp-album-view.virt15-catalogue-live:not(.virt9651-phone) .head-identity #brand{pointer-events:auto!important;cursor:pointer!important}
+body.virt-900.fp-album-view.virt15-catalogue-live:not(.virt9651-phone) .head-identity #brand::after{content:"⌄"!important;display:inline!important;margin-left:6px;color:#ad7597}
+@media (orientation:landscape) and (max-height:450px){
+ body.virt-900.virt14-live{--virt14-main:44px;--virt14-bar-height:73px}
+ body.virt-900.virt14-live:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols button,
+body.virt-900.virt14-live:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniplayer .virt14-main .minicontrols #miniPlus{width:44px!important;height:44px!important}
+}
+
 body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniPlusPanel{
  bottom:var(--virt-bottom-safe)!important;height:auto!important;min-height:48px!important;
  max-height:45vh!important;max-height:max(72px,45dvh)!important;box-sizing:border-box!important;
@@ -7416,7 +7452,7 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) #miniP
 body.virt-900 #miniPlusPanel[hidden]{display:none!important}
 body.virt-900.virt-mini-plus-open #miniPlusPanel:not([hidden]){animation:virtLowerSlideIn .18s ease both}
 @keyframes virtLowerSlideIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
-body.virt-900 #miniPlusPanel #virtPlayerActions{display:flex!important;flex:1 1 100%!important;min-width:0!important;max-width:100%;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px!important}
+body.virt-900 #miniPlusPanel #virtPlayerActions{display:flex!important;flex:1 1 100%!important;min-width:0!important;max-width:100%;flex-wrap:wrap;justify-content:space-evenly!important;align-items:center;gap:6px!important}
 body.virt-900 #miniPlusPanel #virtPlayerActions button,body.virt-900 .virt965-actions button{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;transform:none!important;
  min-height:40px!important;min-width:0!important;width:auto!important;padding:7px 11px!important;gap:4px;
@@ -7443,7 +7479,10 @@ body.virt-900:is(.fp-album-view,.fp-library-navigation,.fp-playlist-view) .toast
 @media(max-width:700px) and (orientation:portrait){
  body.virt-900.fp-album-view.virt9651-phone .wrap{height:calc(100dvh - var(--virt14-bar-height) - var(--virt-lower-offset) - var(--virt-bottom-safe))!important;min-height:0!important;padding-bottom:8px!important}
  body.virt-900.fp-album-view.virt9651-phone .virt9651-player{height:auto!important;min-height:0!important;justify-content:flex-start!important;row-gap:8px!important;padding-bottom:10px!important}
- body.virt-900.fp-album-view.virt9651-phone .virt9651-tech{display:block!important;white-space:normal!important;margin:0!important}
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-volume{order:2!important}
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-track{order:3!important;font-size:clamp(1rem,4.2vw,1.25rem)!important;font-weight:750;white-space:normal;overflow-wrap:anywhere;min-height:0}
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-tech{order:4!important;display:block!important;white-space:normal!important;margin:0!important;min-height:0;opacity:.72}
+ body.virt-900.fp-album-view.virt9651-phone .virt9651-tech:empty{display:none!important}
 }
 body.virt-900 .virt965-album{max-width:1050px;margin:0 auto;padding:10px 6px 14px;min-width:0}
 body.virt-900 .virt965-summary{display:grid;grid-template-columns:minmax(0,1fr) min(33vw,145px);gap:10px;align-items:center}
@@ -7471,7 +7510,7 @@ body.virt-900 .virt965-track .virt14-see[hidden],body.virt-900 .virt965-track .v
 body.virt-900 .virt965-track .virt14-add{border:0;background:transparent;color:inherit;min-height:40px;font-size:1.1rem;cursor:pointer}
 body.virt-900 .virt965-disc{font-size:.78rem;font-weight:700;opacity:.8;padding:10px 3px 4px}
 body.virt-900 .virt14-remote-current{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px}
-body.virt-900 #virt14RemoteVolume{width:min(90%,350px);display:flex;justify-content:center}body.virt-900 #virt14RemoteVolume #mpf3-volume{display:flex!important;width:100%;align-items:center}
+body.virt-900 #virt14RemoteVolume,body.virt-900 #virt15QueueVolume{flex:none;align-self:center;width:min(90%,350px);display:flex;justify-content:center}body.virt-900 #virt14RemoteVolume #mpf3-volume,body.virt-900 #virt15QueueVolume #mpf3-volume{display:flex!important;width:100%;align-items:center}
 body.virt-900 .virt14-remote-current img{width:min(65vw,38dvh,350px);aspect-ratio:1;object-fit:contain;background:var(--panel);border-radius:12px}
 /* The upper Plus must not shrink or be covered by the adjacent controls.
    Compact the existing header at narrow widths without relocating its controls. */
@@ -7488,7 +7527,15 @@ body.virt-900.virt14-live #virtUnifiedNav>.virt-unified-lyrics-divider{display:n
  body.virt-900:is(.fp-album-view,.fp-library-navigation) #virtUnifiedNav>.virt-unified-plus{padding:7px 6px!important;font-size:.74rem!important}
  body.virt-900:is(.fp-album-view,.fp-library-navigation) #virtUnifiedNav>.virt-discography-button{max-width:78px;overflow:hidden;text-overflow:ellipsis}
 }
-body.virt-900.virt14-live #miniPlusPanel:not([hidden]) #virtPlayerActions,
+/* R14-03: evenly distribute the visible commands; consultation is the exception. */
+body.virt-900:not(.virt14-consult) #miniPlusPanel #virtPlayerActions>button:not([hidden]){
+ flex:0 1 auto;min-width:0!important;max-width:100%;
+}
+@media (orientation:portrait){
+ body.virt-900:not(.virt14-consult) #miniPlusPanel #virtPlayerActions>button:not([hidden]){
+  flex:1 1 0;min-width:max-content!important;
+ }
+}
 body.virt-900.virt14-consult #miniPlusPanel:not([hidden]) #virtPlayerActions{justify-content:flex-end!important}
 body.virt-900.virt-mini-plus-open.fp-album-view .wrap{height:calc(100dvh - var(--virt14-bar-height) - var(--virt-lower-offset) - var(--virt-bottom-safe))!important}
 @media(max-width:360px){body.virt-900 .virt965-summary{grid-template-columns:minmax(0,1fr) 92px}body.virt-900 .virt965-actions button{padding:5px 7px!important;font-size:.72rem!important}}
@@ -7499,7 +7546,7 @@ body.virt-900.virt-mini-plus-open.fp-album-view .wrap{height:calc(100dvh - var(-
 }
 </style></head><body><div class="wrap">
 <nav id="virtUnifiedNav" class="virt-unified-nav virt-910 virt-source-control" aria-label="Barre Virtuoso commune"><button type="button" id="virtUnifiedSourceButton" class="virt-unified-brand source-title" aria-label="Choisir une bibliothèque" aria-haspopup="true" aria-controls="virtUnifiedSourceMenu" aria-expanded="false" onclick="toggleQuickSources(event)"><span class="virt-unified-logo" aria-hidden="true"><svg viewBox="0 0 48 42" width="43" height="37" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10Q10 28 16 36Q21 17 29 12Q33 9 45 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12Q31 6 37 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg></span><span class="virt-unified-word">Virtuoso</span><span class="virt-unified-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedSourceMenu" class="quick-source-menu" role="group" aria-label="Bibliothèques musicales"></div><span class="virt-nav-separator" aria-hidden="true"></span><div class="virt-nav-pill" role="group" aria-label="Artistes ou Albums"><span class="virt-pill-glider" aria-hidden="true"></span><div class="virt-artist-control"><button type="button" class="virt-artist-button virt-selected" aria-pressed="true" aria-label="Artistes : un deuxième appui ouvre le classement" aria-haspopup="true" aria-expanded="false" aria-controls="virtUnifiedArtistMenu" data-virt-target="artists" onclick="virtArtistPress(event)">Artistes ▾</button><div id="virtUnifiedArtistMenu" class="virt-artist-menu" role="group" aria-label="Mode de classement des artistes"><button type="button" data-group="artist" onclick="chooseArtistGrouping('artist')">Artistes</button><button type="button" data-group="albumartist" onclick="chooseArtistGrouping('albumartist')">Artistes de l’album</button></div></div><button type="button" class="virt-albums-button" aria-pressed="false" data-virt-target="albums" onclick="virtUnifiedNavigateAlbums()">Albums</button></div><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-settings" aria-label="Réglages" title="Réglages" onclick="window.location.href='/settings'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21h-4v-.04A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H3v-4h.04A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88L4.2 7.06 7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.04V3h4v.04A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 20.96 10H21v4h-.04A1.7 1.7 0 0 0 19.4 15Z"/></svg></button><span class="virt-nav-separator" aria-hidden="true"></span><button type="button" class="virt-unified-search" aria-label="Rechercher" title="Recherche" onclick="virtOpenSearch()"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg></button><div id="virtUnifiedVolume" class="virt-unified-volume" aria-label="Volume de lecture"><div id="mpf3-volume" class="mpf3-volume"><span id="mpf3-vol-icon" aria-hidden="true">◖</span><input id="mpf3-volume-range" type="range" min="0" max="100" value="0" oninput="previewMpf3Volume(this.value)" onchange="commitMpf3Volume(this.value)" aria-label="Volume audio"><span id="mpf3-volume-value">—</span></div></div><div class="virt-unified-sort" role="group" aria-label="Trier les pochettes"><button type="button" class="virt-unified-sort-reverse" onclick="virtReverseSort()" title="Inverser le sens de tri" aria-label="Inverser le sens de tri">↕</button><span class="virt-unified-sort-label">Trier</span><button type="button" class="virt-unified-sort-mode" onclick="virtCycleUnifiedSort()" aria-label="Choisir le classement">Alpha</button></div><span class="virt-nav-separator virt-unified-sort-divider" aria-hidden="true"></span><div class="virt-unified-aspect"><button type="button" class="virt-unified-aspect-trigger" aria-label="Aspect des pochettes" aria-expanded="false" aria-controls="virtUnifiedAspectPanel" onclick="virtToggleVisual()">Aspect ▾</button><div id="virtUnifiedAspectPanel" class="virt-visual-pop virt-unified-aspect-panel" hidden><div class="virt-visual-size"><label for="virtUnifiedCoverRange">Taille des pochettes</label><input id="virtUnifiedCoverRange" type="range" min="90" max="250" step="5" value="150" oninput="virtSetCoverSize(this.value)"></div><div class="virt-visual-ratio"><label for="virtUnifiedRatioRange">Apparence des pochettes</label><input id="virtUnifiedRatioRange" type="range" min="100" max="128" step="1" value="107" oninput="virtSetCoverRatio(this.value)"></div></div></div><button type="button" id="virtDiscographyButton" class="virt-discography-button" onclick="virtToggleDiscography()" aria-pressed="false" title="Afficher la discographie de cet artiste">Discographie</button><span class="virt-nav-separator virt-discography-divider" aria-hidden="true"></span><button type="button" id="virtUnifiedLyrics" class="virt-unified-lyrics" onclick="virtToggleUnifiedLyrics()" disabled title="Vérification des paroles…">Paroles</button><span class="virt-nav-separator virt-unified-lyrics-divider" aria-hidden="true"></span><span class="virt-nav-separator virt-unified-plus-divider" aria-hidden="true"></span><button type="button" class="virt-unified-plus" aria-label="Afficher les informations complémentaires" title="Plus" aria-expanded="false" aria-controls="virtUnifiedExtraRow" onclick="virtToggleUnifiedPlus()">Plus <span class="virt-unified-plus-chevron" aria-hidden="true">▾</span></button><div id="virtUnifiedExtraRow" class="virt-unified-extra-row" hidden><div id="virtPlayerContextNav" class="virt-player-context-nav" aria-label="Navigation de la lecture"><button type="button" onclick="showSide('playlist')">File d’attente</button><button type="button" onclick="openPlaylist()">Playlists</button><button type="button" onclick="filtersSoon()">Filtres</button></div><div id="virtDiscographyTools" class="virt-discography-tools" hidden><div class="virt-discography-aspect"><button type="button" onclick="virtDiscographyToggleAspect()" aria-expanded="false" id="virtDiscographyAspectButton">Aspect ▾</button><div id="virtDiscographyAspectMenu" class="virt-discography-aspect-menu" hidden><label>Taille <input type="range" min="70" max="185" step="5" oninput="virtDiscographySetSize(this.value)" id="virtDiscographySize"></label><label>Proportions <input type="range" min="100" max="128" step="1" oninput="virtDiscographySetRatio(this.value)" id="virtDiscographyRatio"></label></div></div><button type="button" id="virtDiscographySortButton" onclick="virtDiscographyToggleSort()">Trier : Chrono ▾</button></div><button type="button" class="virt-unified-genres" onclick="virtGoGenres()" title="Afficher les genres musicaux">Genres ▾</button><div class="virt-unified-library-stats" aria-label="Informations sur la bibliothèque"><strong>Bibliothèque</strong><span>Artistes <b id="virtUnifiedStatArtists">—</b></span><span>Albums <b id="virtUnifiedStatAlbums">—</b></span><span>Titres <b id="virtUnifiedStatTracks">—</b></span><span>Durée <b id="virtUnifiedStatDuration">—</b></span></div></div></nav>
-<div class="head"><div class="head-identity"><button id="brand" class="brand source-title" type="button" aria-label="Choisir une source musicale" aria-haspopup="true" aria-expanded="false" aria-controls="quickSourceMenu" onclick="toggleQuickSources(event)">Virtuoso ▾</button><div id="quickSourceMenu" class="quick-source-menu" role="group" aria-label="Sources musicales"></div><div class="version">(Beta5.11 · APK_0.965-14)</div><div id="crumb" class="crumb">Artistes</div></div><div id="headAlbum" class="head-album"></div>
+<div class="head"><div class="head-identity"><button id="brand" class="brand source-title" type="button" aria-label="Choisir une source musicale" aria-haspopup="true" aria-expanded="false" aria-controls="quickSourceMenu" onclick="toggleQuickSources(event)">Virtuoso ▾</button><div id="quickSourceMenu" class="quick-source-menu" role="group" aria-label="Sources musicales"></div><div class="version">(Beta5.11 · APK_0.965-15)</div><div id="crumb" class="crumb">Artistes</div></div><div id="headAlbum" class="head-album"></div>
 <div class="top-center"><button id="artistViewToggle" class="navbtn artist-view-toggle" onclick="toggleArtistView()" title="Mode Mur" aria-label="Changer l’affichage des artistes">▦</button><button id="albumViewToggle" class="navbtn artist-view-toggle" onclick="toggleAlbumView()" title="Mode Liste" aria-label="Changer l’affichage des albums" style="display:none">☰</button><button class="navbtn on" data-nav="artists" id="artistGroupingNav" onclick="artists()">Artistes</button><button class="navbtn" data-nav="albums" onclick="contextualAlbums()">Albums</button><button class="navbtn" data-nav="playlist" onclick="openPlaylist()">Playlist</button><button class="navbtn" data-nav="filters" onclick="window.location.href='/filters'">Filtres</button><button id="filterQuickToggle" class="filter-state-capsule" onclick="toggleFiltersView(event)" title="Défiltrer" aria-label="Défiltrer"><svg class="funnel-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5.2l-4 2V13L3 5z" fill="currentColor"/><line class="filter-slash" x1="4" y1="3" x2="20" y2="21" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button></div>
 <div class="top-right"><div class="settings-wrap"><button class="btn header-gear" onclick="window.location.href='/settings'" title="Réglages">⚙</button><div id="settingsMenu" class="settings-menu"><div class="settings-title">Bibliothèque</div><div class="settings-library">CA1000T</div><div class="settings-title">Réglages</div><button id="artistGroupingChoice" onclick="toggleArtistGrouping()">Tu préfères voir tes artistes directement ? Clique ici…</button><button onclick="refreshLibrary()">Sésame, rafraîchis-toi !</button><button onclick="window.location.href='/upnp'">Sources et sorties audio</button><div class="settings-title">Apparence</div><button onclick="window.location.href='/appearance'">Couleurs et apparence</button><button onclick="showVersion();settingsMenu.classList.remove('show')">Version de FredPlayer</button></div></div></div></div>
 <div id="content"><div class="cs fp-library-wait fp-first-scan"><span class="spin"></span><div class="scan-panel"><div class="scan-title">Je découvre ta bibliothèque…</div><div class="scan-sub">Première indexation en cours. Merci pour ta patience : MP3F prépare les artistes, albums et pochettes pour les prochains démarrages.</div><div id="scanCounter" class="scan-counter">Préparation du scan…</div></div></div></div><div id="bottomnav" class="bottom-nav"></div></div>
@@ -7520,7 +7567,7 @@ body.virt-900.virt-mini-plus-open.fp-album-view .wrap{height:calc(100dvh - var(-
   <button id="virt14LyricsButton" type="button" onclick="virt14ToggleLyrics()">Paroles</button>
   <button id="playerVisualToggle" class="player-visual-toggle" type="button" onclick="virt14ToggleVu()" title="Afficher les VU-mètres">VU-mètres</button>
   <button id="castAudioButton" class="art-tool" data-virt-label="Cast" onclick="openCastDestinations(event)" title="Choisir une destination audio" aria-label="Cast et destinations"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="23" height="18" rx="2"/><path d="M5 19a8 8 0 0 1 8 8M5 13a14 14 0 0 1 14 14"/><circle cx="6" cy="26" r="1.4" fill="currentColor" stroke="none"/></svg><span id="virt14CastLabel">Cast</span></button><button id="qualityAudioButton" class="art-tool" onclick="openAudioQuality(event)" title="Rendu" aria-label="Rendu"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="3" fill="#171b20"/><circle cx="22" cy="16" r="3" fill="#171b20"/><circle cx="15" cy="23" r="3" fill="#171b20"/></svg><span>Rendu</span></button>
-  <button id="virt14StopButton" type="button" onclick="stopit()">Stop</button>
+  <button id="virt14StopButton" type="button" onclick="stopit()" aria-label="Arrêter"><span class="virt15-stop-label">Stop</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></svg></button>
  </div>
  <div id="virt14AlbumTech" aria-label="Informations techniques de l’album" hidden></div>
 </div><dialog id="virtSearchDialog" class="virt-search-dialog"><form onsubmit="return virtCommitSearch(event)"><strong id="virtSearchTitle">Rechercher dans la vue</strong><input id="virtSearchInput" placeholder="Artiste ou album…" autocomplete="off" aria-label="Rechercher"><button type="button" onclick="document.getElementById('virtSearchDialog').close()">Fermer</button></form></dialog><div id="toast" class="toast"></div><script>
@@ -7749,7 +7796,7 @@ function virtToggleMiniPlus(ev){
  virtSyncLowerPanelGeometry();virtLowerReset();void virtReadAudioEngine().catch(()=>{});
 }
 function fpIcon(name){const a={play:'<path d="M12 8.5 24 16 12 23.5Z" fill="currentColor" stroke="none"/>',pause:'<rect x="9.5" y="9.5" width="4.6" height="13" rx=".7" fill="currentColor" stroke="none"/><rect x="17.9" y="9.5" width="4.6" height="13" rx=".7" fill="currentColor" stroke="none"/>',prev:'<path d="M9 9v14" stroke-width="2.7"/><path d="M23 9.5 12 16 23 22.5Z" fill="currentColor" stroke="none"/>',next:'<path d="M23 9v14" stroke-width="2.7"/><path d="M9 9.5 20 16 9 22.5Z" fill="currentColor" stroke="none"/>',stop:'<rect x="9.5" y="9.5" width="13" height="13" rx=".8" fill="currentColor" stroke="none"/>',image:'<rect x="4" y="4" width="24" height="24" rx="3"/><circle cx="11" cy="11" r="2"/><path d="m5 23 7-7 5 5 4-4 7 7"/>',meter:'<path d="M5 23a11 11 0 0 1 22 0M16 23l7-12"/><circle cx="16" cy="23" r="1"/>',meterOff:'<path d="M5 23a11 11 0 0 1 22 0M16 23l7-12"/><circle cx="16" cy="23" r="1"/><path d="M4 28 28 4"/>',info:'<circle cx="16" cy="16" r="12"/><path d="M16 14v9M16 9v1"/>',tags:'<path d="M5 5h14l9 9-14 14-9-9z"/><circle cx="12" cy="12" r="2"/>'};return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="transport-icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(a[name]||'')+'</svg>'}
-const FP_VERSION='Beta5.11 · APK_0.965-14';
+const FP_VERSION='Beta5.11 · APK_0.965-15';
 // UI-only controls: no reindex, no changes to the audio engines.
 const virtCoverStorageKey='virtuoso900.cover-size.';
 function virtCoverView(){return view==='artists'?'artists':(view==='albums'?'artist-albums':'all-albums')}
@@ -7956,10 +8003,20 @@ function virtDiscographyClose(){
  if(button)button.setAttribute('aria-pressed','false');
  if(view==='album'){sideMode='playlist';renderSide();updateTrackVisualState(lastState||{});}
 }
+async function virt15DiscographyArtist(name){
+ if(!name)return null;
+ const matches=(a,b)=>String(a||'').trim().toLocaleLowerCase()===String(b||'').trim().toLocaleLowerCase();
+ if(playingArtistId&&matches(playingArtistName,name))return playingArtistId;
+ if(artistId&&matches(artistName,name))return artistId;
+ const response=await fetch('/api/artists?group=albumartist',{cache:'no-store'});
+ if(!response.ok)return null;
+ const rows=await response.json(),found=(Array.isArray(rows)?rows:[]).filter(a=>matches(a.title,name));
+ return found.length===1?found[0].id:null;
+}
 async function virtToggleDiscography(){
  if(view!=='album')return;
  if(virtDiscographyActive){virtDiscographyClose();virtDiscographySetTop(false);return}
- const aid=playingArtistId||artistId;
+ const name=albumInfo?.artist||lastState?.artist||'',gen=virtPresentationGeneration,request=++virtDiscographyRequest;
  virtDiscographyActive=true;virtDiscographyChosen=null;virtDiscographySort=localStorage.getItem('virtuoso.discography.sort')||'chrono';
  const shell=document.getElementById('playerVisualShell'),wall=document.getElementById('virtDiscographyWall'),tools=document.getElementById('virtDiscographyTools');
  if(shell)shell.hidden=true;if(wall){wall.hidden=false;wall.textContent='Chargement de la discographie…'}
@@ -7969,19 +8026,15 @@ async function virtToggleDiscography(){
  const menu=document.getElementById('virtDiscographyAspectMenu');if(menu)menu.hidden=true;
  virtDiscographySetTop(true);virtDiscographyResetIdle();
  try{
-  let artistKey=aid;
-  if(!artistKey&&albumInfo&&albumInfo.artist){
-   const artists=await fetch('/api/artists?group=albumartist',{cache:'no-store'}).then(r=>r.json());
-   const match=(Array.isArray(artists)?artists:[]).find(a=>String(a.title||'').toLocaleLowerCase()===String(albumInfo.artist).toLocaleLowerCase());
-   artistKey=match&&match.id;
-  }
+  const artistKey=await virt15DiscographyArtist(name);
+  if(request!==virtDiscographyRequest||gen!==virtPresentationGeneration||view!=='album'||!virtDiscographyActive)return;
   if(!artistKey)throw Error('Artiste introuvable pour cette discographie.');
   const response=await fetch('/api/albums?artist_id='+encodeURIComponent(artistKey)+'&sort=chrono&filters=0',{cache:'no-store'});
   const rows=await response.json();if(!response.ok||!Array.isArray(rows))throw Error('Discographie indisponible.');
-  if(!virtDiscographyActive)return;
+  if(request!==virtDiscographyRequest||gen!==virtPresentationGeneration||view!=='album'||!virtDiscographyActive)return;
   virtDiscographyRows=rows.filter(a=>!/\s*all\s+albums?\s*/i.test(String(a.title||'').replace(/[()\[\]_-]+/g,' ').trim()));
   virtDiscographyRenderWall();
- }catch(e){if(virtDiscographyActive&&wall)wall.innerHTML='<p class="virt-discography-empty">'+esc(String(e.message||e))+'</p>'}
+ }catch(e){if(request===virtDiscographyRequest&&gen===virtPresentationGeneration&&view==='album'&&virtDiscographyActive&&wall)wall.innerHTML='<p class="virt-discography-empty">'+esc(String(e.message||e))+'</p>'}
 }
 
 function virtSyncUnifiedLyrics(){
@@ -8427,9 +8480,18 @@ async function quickSwitchSource(key){
  }catch(e){toastMsg('Changement de bibliothèque impossible');await loadQuickSources()}
 }
 setTimeout(loadQuickSources,250);
-function setHeaderBrand(t){let b=document.getElementById('brand');if(b){b.textContent=document.body.classList.contains('fp-album-view')?(t||'Artiste'):'Virtuoso ▾';b.title=document.body.classList.contains('fp-album-view')?'Artiste : '+(t||''):'Bibliothèque : '+(t||'Bibliothèque')+' — choisir une source'}}
+function setHeaderBrand(t){
+ const b=document.getElementById('brand');if(!b)return;
+ const live=view==='album';
+ b.textContent=document.body.classList.contains('fp-album-view')?(t||'Artiste'):'Virtuoso ▾';
+ b.title=live?'Discographie de '+(t||'cet artiste'):(document.body.classList.contains('fp-album-view')?'Artiste : '+(t||''):'Bibliothèque : '+(t||'Bibliothèque')+' — choisir une source');
+ b.onclick=live?()=>virt9651HeaderDiscography():toggleQuickSources;
+ b.setAttribute('aria-label',live?'Afficher ou fermer la discographie de cet artiste':'Choisir une source musicale');
+ if(live){b.removeAttribute('aria-haspopup');b.removeAttribute('aria-controls');b.removeAttribute('aria-expanded')}
+ else{b.setAttribute('aria-haspopup','true');b.setAttribute('aria-controls','quickSourceMenu');b.setAttribute('aria-expanded','false')}
+}
 function setHeaderAlbum(t){let h=document.getElementById('headAlbum');if(h)h.textContent=t||''}
-function setMainViewClass(kind){if(mp3fQualityPopup)closeAudioQuality(false);if(mp3fCastPopup)closeCastDestinations();virt14RestoreContextControls();if(virtLowerAnchor&&virtLowerView!==view)virtCloseLowerPanel();{const v=document.getElementById('mpf3-volume'),slot=document.getElementById('virtUnifiedVolume');if(v&&slot&&v.parentElement!==slot)slot.appendChild(v)}document.body.classList.remove('virt9651-phone','virt9651-preview');document.body.classList.remove('fp-library-navigation','fp-album-view','fp-playlist-view','fp-artist-albums-view','fp-all-albums-view','fp-generic-header','artist-portrait-wall','artist-portrait-list','album-portrait-wall','album-portrait-list','player-scroll-compact');if(kind==='artists'||kind==='allalbums'||kind==='artist-albums')document.body.classList.add('fp-library-navigation');if(kind==='album')document.body.classList.add('fp-album-view');document.body.classList.toggle('virt14-consult',view==='album-preview');document.body.classList.toggle('virt14-live',view==='album'||view==='playing-remote'||view==='renderer-queue');if(kind==='playlist')document.body.classList.add('fp-playlist-view');if(kind==='artist-albums')document.body.classList.add('fp-artist-albums-view');if(kind==='allalbums')document.body.classList.add('fp-all-albums-view');if(kind==='artists'||kind==='allalbums')document.body.classList.add('fp-generic-header');if(view!=='album-preview')virt14PlaceContextControls();if(prefs){document.documentElement.style.setProperty('--accent',kind==='album'?(prefs.player_accent||prefs.accent||'#8b1e2d'):(prefs.nav_accent||prefs.accent||'#8b1e2d'));}setTimeout(()=>{updateArtistViewToggle();updateAlbumViewToggle();virtPaintPill()},0)}
+function setMainViewClass(kind){if(mp3fQualityPopup)closeAudioQuality(false);if(mp3fCastPopup)closeCastDestinations();virt14RestoreContextControls();if(virtLowerAnchor&&virtLowerView!==view)virtCloseLowerPanel();{const v=document.getElementById('mpf3-volume'),slot=document.getElementById('virtUnifiedVolume');if(v&&slot&&v.parentElement!==slot)slot.appendChild(v)}document.body.classList.remove('virt9651-phone','virt9651-preview');document.body.classList.remove('fp-library-navigation','fp-album-view','fp-playlist-view','fp-artist-albums-view','fp-all-albums-view','fp-generic-header','artist-portrait-wall','artist-portrait-list','album-portrait-wall','album-portrait-list','player-scroll-compact');if(kind==='artists'||kind==='allalbums'||kind==='artist-albums')document.body.classList.add('fp-library-navigation');if(kind==='album')document.body.classList.add('fp-album-view');document.body.classList.toggle('virt14-consult',view==='album-preview');document.body.classList.toggle('virt14-live',virt15LiveView());document.body.classList.toggle('virt15-catalogue-live',view==='album');if(kind==='playlist')document.body.classList.add('fp-playlist-view');if(kind==='artist-albums')document.body.classList.add('fp-artist-albums-view');if(kind==='allalbums')document.body.classList.add('fp-all-albums-view');if(kind==='artists'||kind==='allalbums')document.body.classList.add('fp-generic-header');if(view!=='album-preview')virt14PlaceContextControls();else{virt15ArrangePlaybackControls(false);virt14SyncContext(lastState)}if(prefs){document.documentElement.style.setProperty('--accent',kind==='album'?(prefs.player_accent||prefs.accent||'#8b1e2d'):(prefs.nav_accent||prefs.accent||'#8b1e2d'));}setTimeout(()=>{updateArtistViewToggle();updateAlbumViewToggle();virtPaintPill()},0)}
 function openPlayerSettings(ev){if(ev)ev.stopPropagation();let m=document.getElementById('playerSettingsMenu');if(m)m.classList.toggle('show');updateOrientationChoice();updateArtistGroupingChoice();syncSettingsLibraryLabels()}
 function closePlayerSettings(){let m=document.getElementById('playerSettingsMenu');if(m)m.classList.remove('show')}
 function setupArtistCoverObserver(){if(artistCoverObserver)artistCoverObserver.disconnect();artistCoverObserver=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;artistCoverObserver.unobserve(img);const i=Number(img.dataset.index),x=artistRows[i];if(x)img.src='/api/artist-cover?id='+encodeURIComponent(x.id)+'&sort='+encodeURIComponent(sort)+'&v='+artistCoverGeneration}},{root:null,rootMargin:'500px 0px',threshold:.01});document.querySelectorAll('img.artist-cover').forEach(img=>artistCoverObserver.observe(img))}
@@ -8648,7 +8710,7 @@ function virt9651ApplyPlayer(){
  document.body.classList.add('virt9651-phone');virt9651Central='cover';
  const host=document.createElement('section');host.className='virt9651-player';
  host.innerHTML='<div class="virt9651-ident"><button type="button" id="virt9651Artist" class="virt9651-artist" onclick="void virt9651ShowDiscography()" aria-label="Afficher la discographie de cet artiste" aria-pressed="false" title="Discographie de cet artiste"></button><div id="virt9651Album" class="virt9651-album"></div></div>'+
- '<div id="virt9651Central" class="virt9651-central"></div><div id="virt9651Tech" class="virt9651-tech">—</div><div id="virt9651Volume" class="virt9651-volume"></div>';
+ '<div id="virt9651Central" class="virt9651-central"></div><div id="virt9651Volume" class="virt9651-volume"></div><div id="virt9651Track" class="virt9651-track virt15-live-title" aria-label="Piste en cours"></div><div id="virt9651Tech" class="virt9651-tech" aria-label="Informations techniques de la piste"></div>';
  content.prepend(host);
  const legacyPortraitTabs=content.querySelector('.mobile-player-topnav');
  if(legacyPortraitTabs)legacyPortraitTabs.remove();
@@ -8713,7 +8775,7 @@ function virt9659ChooseDiscoSort(mode){
 }
 async function virt9651ShowDiscography(){
  if(virt9651Central==='disco'){virt9651Switch('cover');return}
- const artist=playingArtistId||artistId,artistNameNow=(lastState&&lastState.artist)||albumInfo?.artist||artistName||'';
+ const artistNameNow=(lastState&&lastState.active&&lastState.artist)||albumInfo?.artist||'',gen=virtPresentationGeneration,request=++virtDiscographyRequest;
  const wall=document.getElementById('virtDiscographyWall');if(!wall)return;
  const row=document.getElementById('virtUnifiedExtraRow');
  virt9659DiscoOpenedTop=!!(row&&row.hidden);
@@ -8733,22 +8795,23 @@ async function virt9651ShowDiscography(){
  }
  wall.innerHTML='<p class="cs">Chargement de la discographie…</p>';
  try{
-  let key=artist;
-  if(!key){const ar=await fetch('/api/artists?group=albumartist',{cache:'no-store'}).then(x=>x.json());key=(Array.isArray(ar)?ar:[]).find(x=>String(x.title||'').toLocaleLowerCase()===artistNameNow.toLocaleLowerCase())?.id}
+  const key=await virt15DiscographyArtist(artistNameNow);
+  if(request!==virtDiscographyRequest||gen!==virtPresentationGeneration||view!=='album'||virt9651Central!=='disco')return;
   if(!key)throw Error('Artiste introuvable');
   const r=await fetch('/api/albums?artist_id='+encodeURIComponent(key)+'&sort=chrono&filters=0',{cache:'no-store'});
   const rows=await r.json();if(!r.ok||!Array.isArray(rows))throw Error('Discographie indisponible');
-  if(virt9651Central!=='disco')return;
+  if(request!==virtDiscographyRequest||gen!==virtPresentationGeneration||view!=='album'||virt9651Central!=='disco')return;
   virt9651DiscoRows=rows;virt9651DiscoArtist=artistNameNow;
   virt9659RenderDiscography();
   wall.onclick=ev=>{const b=ev.target.closest('[data-album-id]');if(b){const album=rows.find(a=>String(a.id)===String(b.dataset.albumId));if(album){artistId=key;artistName=artistNameNow;albumRows=rows;void virtOpenPortraitAlbum(album.id)}}};
- }catch(e){if(virt9651Central==='disco')wall.innerHTML='<p class="cs">'+esc(String(e.message||e))+'</p>'}
+ }catch(e){if(request===virtDiscographyRequest&&gen===virtPresentationGeneration&&view==='album'&&virt9651Central==='disco')wall.innerHTML='<p class="cs">'+esc(String(e.message||e))+'</p>'}
 }
 function virt9651Refresh(s){
  if(!document.body.classList.contains('virt9651-phone'))return;
  const put=(id,value)=>{const e=document.getElementById(id);if(e)e.textContent=value||''};
  put('virt9651Artist',(s&&s.active&&s.artist)||albumInfo?.artist||'');
  put('virt9651Album',(s&&s.active&&s.album)||albumInfo?.album||'');
+ put('virt9651Track',virt15PlayingTitle(s));
  put('virt9651Tech',virt14TrackTechText(s));
  const vol=document.getElementById('virt9651Volume');if(vol)vol.hidden=!!(s&&s.audio_engine==='virtuoso')||(mpf3VolumeLast&&mpf3VolumeLast.available===false);
 }
@@ -9318,7 +9381,7 @@ function virtWatchPlayerCover(){
  virtPlayerCoverResizeObserver.observe(row);
  requestAnimationFrame(()=>virtFitPlayerCover());
 }
-function renderAlbum(){virtCloseLowerPanel();if(virtDiscographyActive)virtDiscographyClose();setMainViewClass('album');if(adaptiveMode!=='off'&&albumInfo&&albumInfo.art)applyAdaptiveFromArt(albumInfo.art);else applyPlayerPalette(null);setHeaderBrand(albumInfo.artist||'FredPlayer');let albumLine=(albumInfo.year?esc(albumInfo.year)+' — ':'')+esc(albumInfo.album);setHeaderAlbum((albumInfo.year?albumInfo.year+' — ':'')+(albumInfo.album||''));crumb.textContent='';content.innerHTML=`<div class="mobile-player-topnav"><button class="tab" onclick="contextualAlbums()">Albums</button><span class="mobile-nav-gap" aria-hidden="true"></span><button class="tab" onclick="artists()">Artistes</button><button class="tab" onclick="filtersSoon()">Filtres</button></div><div class="player-layout"><section class="left"><div class="mode-row"><div id="pstate" class="state">STOPPED</div></div><div class="cover-nav-row"><div id="playerVisualShell" class="cover-shell"><img id="playerCover" class="cover" draggable="false" src="${esc(albumInfo.art)}"><div id="vuView" class="vu-view" aria-label="VU-mètre analogique"><button id="vuColor" class="vu-color on" onclick="toggleVuColor(event)" title="Couleurs VU basées sur la pochette"><svg viewBox="0 0 32 32" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="12"/><path d="M16 4a12 12 0 0 0 0 24c3 0 3-5 6-6s6-2 6-6"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="10" r="1"/></svg></button><div id="vuAnalysisStatus" class="vu-analysis-status"></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostL" class="vu-needle vu-ghost"></div><div id="vuNeedleL" class="vu-needle"></div><div class="vu-channel">L</div><div class="vu-brand">MPF3</div></div><div id="vuTech" class="vu-tech"><div class="vu-tech-item"><div class="k">Format</div><div id="vuCodec" class="v">—</div></div><div class="vu-tech-item"><div class="k">Résolution</div><div id="vuBits" class="v">—</div></div><div class="vu-tech-item"><div class="k">Fréquence</div><div id="vuRate" class="v">—</div></div></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostR" class="vu-needle vu-ghost"></div><div id="vuNeedleR" class="vu-needle"></div><div class="vu-channel r">R</div><div class="vu-brand">MPF3</div></div></div></div><div id="virtDiscographyWall" class="virt-discography-wall" hidden aria-label="Discographie de l’artiste"></div><div class="art-tools"></div><div class="mobile-cover-controls"><div class="mobile-mode-choices"><button id="mobileModeNormal" class="tab mobile-mode-btn" onclick="setPlaybackMode('normal')">Lecture normale</button><button id="mobileModeGapless" class="tab mobile-mode-btn" onclick="setPlaybackMode('gapless')">Lecture Gapless</button></div><div class="mobile-side-choices"><button id="mobileQueueBtn" class="tab queue-window read-ready" onclick="toggleReadPurge()" title="File d’attente">File d’attente</button><button id="mobileTabLyrics" class="tab" onclick="showSide('lyrics')" disabled title="Vérification des paroles…">Paroles</button></div></div></div><div class="meta"><div id="virt14TrackTech" class="virt14-tracktech" aria-label="Informations techniques de la piste"></div><div id="gaplessPrep" class="gapless-prep"><div id="gaplessPrepTitle" class="gapless-prep-title"></div><div id="gaplessPrepDetail" class="gapless-prep-detail"></div><button id="listenNow" class="listen-now" onclick="listenNow(event)" style="display:none">Écouter maintenant avec un petit blanc</button></div></div></section><div class="divider"></div><section class="side"><div id="sidepanel" class="panel"></div></section></div>`;virtPlacePlayerVolume();virtPlacePlayerActions();renderSide();setupPlayerPanelScroll();updateLyricsAvailability(true);renderPlaybackBasics(lastState||{});loadPlayerVisualMode();applyPlayerVisualMode();virtWatchPlayerCover();applyVuCoverColor();updateVuTech(lastState||{});syncMpf3Volume();virt9651ApplyPlayer()}
+function renderAlbum(){virtCloseLowerPanel();if(virtDiscographyActive)virtDiscographyClose();setMainViewClass('album');if(adaptiveMode!=='off'&&albumInfo&&albumInfo.art)applyAdaptiveFromArt(albumInfo.art);else applyPlayerPalette(null);setHeaderBrand(albumInfo.artist||'FredPlayer');let albumLine=(albumInfo.year?esc(albumInfo.year)+' — ':'')+esc(albumInfo.album);setHeaderAlbum((albumInfo.year?albumInfo.year+' — ':'')+(albumInfo.album||''));crumb.textContent='';content.innerHTML=`<div class="mobile-player-topnav"><button class="tab" onclick="contextualAlbums()">Albums</button><span class="mobile-nav-gap" aria-hidden="true"></span><button class="tab" onclick="artists()">Artistes</button><button class="tab" onclick="filtersSoon()">Filtres</button></div><div class="player-layout"><section class="left"><div class="mode-row"><div id="pstate" class="state">STOPPED</div></div><div class="cover-nav-row"><div id="playerVisualShell" class="cover-shell"><img id="playerCover" class="cover" draggable="false" src="${esc(albumInfo.art)}"><div id="vuView" class="vu-view" aria-label="VU-mètre analogique"><button id="vuColor" class="vu-color on" onclick="toggleVuColor(event)" title="Couleurs VU basées sur la pochette"><svg viewBox="0 0 32 32" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="12"/><path d="M16 4a12 12 0 0 0 0 24c3 0 3-5 6-6s6-2 6-6"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="10" r="1"/></svg></button><div id="vuAnalysisStatus" class="vu-analysis-status"></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostL" class="vu-needle vu-ghost"></div><div id="vuNeedleL" class="vu-needle"></div><div class="vu-channel">L</div><div class="vu-brand">MPF3</div></div><div id="vuTech" class="vu-tech"><div class="vu-tech-item"><div class="k">Format</div><div id="vuCodec" class="v">—</div></div><div class="vu-tech-item"><div class="k">Résolution</div><div id="vuBits" class="v">—</div></div><div class="vu-tech-item"><div class="k">Fréquence</div><div id="vuRate" class="v">—</div></div></div><div class="vu-meter"><div class="vu-scale"><span class="s1">−40</span><span class="s2">−30</span><span class="s3">−20</span><span class="s4">−10</span><span class="s5">0</span></div><div class="vu-red"></div><div id="vuGhostR" class="vu-needle vu-ghost"></div><div id="vuNeedleR" class="vu-needle"></div><div class="vu-channel r">R</div><div class="vu-brand">MPF3</div></div></div></div><div id="virtDiscographyWall" class="virt-discography-wall" hidden aria-label="Discographie de l’artiste"></div><div class="art-tools"></div><div class="mobile-cover-controls"><div class="mobile-mode-choices"><button id="mobileModeNormal" class="tab mobile-mode-btn" onclick="setPlaybackMode('normal')">Lecture normale</button><button id="mobileModeGapless" class="tab mobile-mode-btn" onclick="setPlaybackMode('gapless')">Lecture Gapless</button></div><div class="mobile-side-choices"><button id="mobileQueueBtn" class="tab queue-window read-ready" onclick="toggleReadPurge()" title="File d’attente">File d’attente</button><button id="mobileTabLyrics" class="tab" onclick="showSide('lyrics')" disabled title="Vérification des paroles…">Paroles</button></div></div></div><div class="meta"><div id="virt15TrackTitle" class="virt15-live-title" aria-label="Piste en cours"></div><div id="virt14TrackTech" class="virt14-tracktech" aria-label="Informations techniques de la piste"></div><div id="gaplessPrep" class="gapless-prep"><div id="gaplessPrepTitle" class="gapless-prep-title"></div><div id="gaplessPrepDetail" class="gapless-prep-detail"></div><button id="listenNow" class="listen-now" onclick="listenNow(event)" style="display:none">Écouter maintenant avec un petit blanc</button></div></div></section><div class="divider"></div><section class="side"><div id="sidepanel" class="panel"></div></section></div>`;virtPlacePlayerVolume();virtPlacePlayerActions();renderSide();setupPlayerPanelScroll();updateLyricsAvailability(true);renderPlaybackBasics(lastState||{});loadPlayerVisualMode();applyPlayerVisualMode();virtWatchPlayerCover();applyVuCoverColor();updateVuTech(lastState||{});syncMpf3Volume();virt9651ApplyPlayer();virt14SetText(document.getElementById('virt15TrackTitle'),virt15PlayingTitle(lastState));virt14SetText(document.getElementById('virt14TrackTech'),virt14TrackTechText(lastState))}
 function showSide(m){if(m==='lyrics'&&!lyricsAvailable)return;sideMode=m;if(m==='lyrics'){lyricsIndex=-1;lyricsAlbumId=''}renderSide();let ml=document.getElementById('mobileTabLyrics');if(ml)ml.classList.toggle('on',m==='lyrics');let p=document.getElementById('sidepanel');if(p)p.scrollTop=0;document.body.classList.remove('player-scroll-compact');setupPlayerPanelScroll()}
 /* Navigation is presentation only. The Renderer owns its queue. */
 function virt14Active(s){return !!(s&&s.active&&['PLAYING','PAUSED_PLAYBACK','TRANSITIONING'].includes(s.transport))}
@@ -9379,7 +9442,7 @@ function virt14RenderUnmatched(s){
  ++virtPresentationGeneration;
  view='playing-remote';bottomnav.style.display='none';sideMode='playlist';albumId=null;
  setMainViewClass('album');setHeaderBrand(s.artist||'Virtuoso');setHeaderAlbum(s.album||'Lecture en cours');
- content.innerHTML='<section class="virt14-remote-current"><img id="virt14RemoteCover" alt="Pochette de la piste en cours" hidden><div id="virt14RemoteArtist"></div><strong id="virt14RemoteTitle"></strong><div id="virt14RemoteAlbum"></div><div id="virt14RemoteTech" class="virt14-tracktech"></div><div id="virt14RemoteVolume" class="virt9651-volume"></div><div class="cs">Piste en cours · album non identifié dans le catalogue</div></section>';
+ content.innerHTML='<section class="virt14-remote-current"><div id="virt14RemoteArtist"></div><div id="virt14RemoteAlbum"></div><img id="virt14RemoteCover" alt="Pochette de la piste en cours" hidden><div id="virt14RemoteVolume" class="virt9651-volume"></div><strong id="virt14RemoteTitle" class="virt15-live-title"></strong><div id="virt14RemoteTech" class="virt14-tracktech"></div><div class="cs">Piste en cours · album non identifié dans le catalogue</div></section>';
  const volume=document.getElementById('mpf3-volume'),slot=document.getElementById('virt14RemoteVolume');if(volume&&slot)slot.appendChild(volume);
  virt14RefreshCurrentView(s);virt14PlaceContextControls();virt14SyncContext(s);void syncMpf3Volume();
 }
@@ -9559,16 +9622,17 @@ async function showRendererQueue(){
         // A three-cell row makes CSS allocate the title a near-zero width.
         discGroups.push(`<div class="track fp-track ${i===queue.index?'fp-current':''}" data-renderer-jump="${i}" role="button" tabindex="0" title="Lire ce morceau"><div class="fp-eq" aria-hidden="true"><span></span><span></span><span></span></div><div class="num">${Number(t.track)||i+1}</div><div class="fp-track-title" title="${esc(t.title||'Piste '+(i+1))}">${esc(t.title||'Piste '+(i+1))}</div><div class="dur">${Number(t.duration)>0?fmtTime(t.duration):(i===queue.index&&Number(activeState.duration)>0?fmtTime(activeState.duration):'—')}</div><span class="track-add" aria-hidden="true"></span></div>`);
     }
-    content.innerHTML=`<div class="player-layout renderer-album-layout"><section class="left"><div class="mode-row"><button class="btn" type="button" onclick="artists()" title="Revenir à la bibliothèque sans interrompre la lecture USB">← Bibliothèque</button><div class="mode-center"><span class="btn mode-choice on">Renderer Virtuoso</span></div></div><div class="cover-nav-row"><div class="cover-shell"><img id="rendererAlbumCover" class="cover" src="${esc(art)}" alt="Pochette de l’album"></div></div></section><div class="divider"></div><section class="side"><div class="tabs"><span class="tab">${queue.complete?'File reçue':'Piste courante'} · ${entries.length} piste(s)</span><button class="tab" onclick="showRendererQueue()">Actualiser</button></div><div class="panel">${discGroups.join('')||'<div class="playlist-empty">Aucune piste</div>'}</div></section></div>`;
+    content.innerHTML=`<div class="player-layout renderer-album-layout"><section class="left"><div class="mode-row"><button class="btn" type="button" onclick="artists()" title="Revenir à la bibliothèque sans interrompre la lecture USB">← Bibliothèque</button><div class="mode-center"><span class="btn mode-choice on">Renderer Virtuoso</span></div></div><div class="cover-nav-row"><div class="cover-shell"><img id="rendererAlbumCover" class="cover" src="${esc(art)}" alt="Pochette de l’album"></div></div><div id="virt15QueueVolume" aria-label="Volume de lecture"></div><div id="virt15QueueTitle" class="virt15-live-title"></div><div id="virt15QueueTech" class="virt14-tracktech"></div></section><div class="divider"></div><section class="side"><div class="tabs"><span class="tab">${queue.complete?'File reçue':'Piste courante'} · ${entries.length} piste(s)</span><button class="tab" onclick="showRendererQueue()">Actualiser</button></div><div class="panel">${discGroups.join('')||'<div class="playlist-empty">Aucune piste</div>'}</div></section></div>`;
     document.getElementById("rendererQueueLayoutCSS")?.remove();
     content.insertAdjacentHTML("beforeend", '<style id="rendererQueueLayoutCSS">\n/* 0.864: Renderer — columns remain independent; album cover stays centred. */\nbody:not(.force-portrait) .renderer-album-layout{height:calc(100dvh - 160px)!important;max-height:calc(100dvh - 160px)!important;min-height:0!important;align-items:stretch!important;overflow:hidden!important}\nbody:not(.force-portrait) .renderer-album-layout>.left{height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}\nbody:not(.force-portrait) .renderer-album-layout>.left .mode-row{flex:0 0 auto!important}\nbody:not(.force-portrait) .renderer-album-layout>.left .cover-nav-row{flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:0!important;margin:0!important;padding:0!important}\nbody:not(.force-portrait) .renderer-album-layout>.left .cover-shell{flex:0 1 auto!important;float:none!important;margin:auto!important;align-self:center!important;width:min(100%,calc(100dvh - 300px))!important;max-width:100%!important;max-height:calc(100dvh - 300px)!important;aspect-ratio:1!important}\nbody:not(.force-portrait) .renderer-album-layout>.side{height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}\nbody:not(.force-portrait) .renderer-album-layout>.side>.tabs{flex:0 0 auto!important}\nbody:not(.force-portrait) .renderer-album-layout>.side>.panel{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;padding-bottom:115px!important}\n</style>');
+    const volume=document.getElementById('mpf3-volume'),volumeSlot=document.getElementById('virt15QueueVolume');if(volume&&volumeSlot)volumeSlot.appendChild(volume);
     const cover=document.getElementById('rendererAlbumCover');
     if(cover){
         cover.onerror=()=>{cover.onerror=null;if(activeState.art&&cover.src!==activeState.art)cover.src=activeState.art;};
 
     }
     setupPlayerPanelScroll();
-    syncRendererQueueHighlight(activeState);virt14PlaceContextControls();virt14SyncContext(activeState);
+    syncRendererQueueHighlight(activeState);virt14PlaceContextControls();virt14SyncContext(activeState);virt14RefreshCurrentView(activeState);
 }
 
 // 0.869: the native USB playback state, not a cached queue snapshot,
@@ -9635,6 +9699,22 @@ function syncRemoteLyricsAction(s){
 
 /* Contextual controls, actual metadata and bounded title animation.
    Existing transport/popup functions are reused, never duplicated. */
+function virt15LiveView(){return view==='album'||view==='playing-remote'||view==='renderer-queue'}
+function virt15ArrangePlaybackControls(live){
+ const strip=document.getElementById('miniplayer');if(!strip)return;
+ const main=strip.querySelector('.virt14-main'),group=strip.querySelector('.minicontrols'),info=strip.querySelector('.minileft');
+ const plus=document.getElementById('miniPlus'),stop=document.getElementById('virt14StopButton'),next=document.getElementById('miniNext'),holder=document.getElementById('virtPlayerActions');
+ if(!main||!group||!info||!plus||!stop||!next||!holder)return;
+ info.hidden=live;
+ if(live){
+  if(stop.parentElement!==group)group.insertBefore(stop,next);
+  if(plus.parentElement!==group)group.appendChild(plus);
+ }else{
+  if(stop.parentElement!==holder)holder.appendChild(stop);
+  if(plus.parentElement!==main)main.appendChild(plus);
+ }
+ strip.setAttribute('aria-label',live?'Commandes de lecture':'Mini-lecteur');
+}
 function virt14RestoreContextControls(){
  const holder=document.getElementById('virtPlayerActions');if(!holder)return;
  for(const id of ['castAudioButton','qualityAudioButton']){
@@ -9649,9 +9729,10 @@ function virt14PlaceContextControls(){
  if(view==='album-preview'){
   const r=document.getElementById('virt14RenduSlot'),c=document.getElementById('virt14CastSlot');
   if(r&&quality)r.appendChild(quality);if(c&&cast)c.appendChild(cast);
- }else if(view==='album'||view==='playing-remote'||view==='renderer-queue'){
-  holder.append(album,lyrics,vu,quality,stop,cast);
+ }else if(virt15LiveView()){
+  holder.append(album,lyrics,vu,quality,cast);
  }else holder.append(album,cast,quality,lyrics,vu,stop);
+ virt15ArrangePlaybackControls(virt15LiveView());
  virt14SyncContext(lastState);
 }
 function virt14SyncContext(s){
@@ -9750,7 +9831,7 @@ function virt14PaintConsultation(s,scroll=false){
   if(r.top<top||r.bottom>bottom)current.scrollIntoView({block:'center',behavior:'auto'});
  })}
 }
-function virt14TrackTechText(s){return virt14Active(s)?[s.codec&&s.codec!=='Audio'?s.codec:'',s.bits?s.bits+' bits':'',s.sample_rate?fmtRate(s.sample_rate):'',s.bitrate?s.bitrate+' kb/s':''].filter(Boolean).join(' · '):''}
+function virt14TrackTechText(s){return virt14Active(s)?[s.codec&&s.codec!=='Audio'?s.codec:'',Number.isFinite(Number(s.bits))&&Number(s.bits)>0?Number(s.bits)+' bits':'',Number.isFinite(Number(s.sample_rate))&&Number(s.sample_rate)>0?fmtRate(Number(s.sample_rate)):'',Number.isFinite(Number(s.bitrate))&&Number(s.bitrate)>0?Number(s.bitrate).toLocaleString('fr-FR')+' kb/s':''].filter(Boolean).join(' · '):''}
 function virt14SetArt(img,url){
  if(!img)return;
  const value=String(url||'');
@@ -9767,8 +9848,13 @@ function virt14PlayingArt(s){
  const info=virt14VerifiedPlaying(s,virtPlayingAlbum)?virtPlayingAlbum:(virt14VerifiedPlaying(s,albumInfo)?albumInfo:null);
  return info?.art||'';
 }
+function virt15PlayingTitle(s){
+ return virt14Active(s)?(s.title||'—'):(s&&(s.transport==='TRANSITIONING'||s.gapless_prepare_state==='preparing'||s.smb_start_running)?'Préparation…':'');
+}
 function virt14RefreshCurrentView(s){
- virt14SetText(document.getElementById('virt14TrackTech'),virt14TrackTechText(s));
+ const title=virt15PlayingTitle(s),tech=virt14TrackTechText(s);
+ for(const id of ['virt15TrackTitle','virt15QueueTitle','virt9651Track'])virt14SetText(document.getElementById(id),title);
+ for(const id of ['virt14TrackTech','virt15QueueTech','virt9651Tech'])virt14SetText(document.getElementById(id),tech);
  if(view==='playing-remote'){
   const art=virt14Active(s)?s.artist:'',album=virt14Active(s)?s.album:'';
   const header=document.getElementById('brand'),headAlbum=document.getElementById('headAlbum');
@@ -9776,7 +9862,7 @@ function virt14RefreshCurrentView(s){
   if(headAlbum&&headAlbum.textContent!==(album||'Lecture en cours'))setHeaderAlbum(album||'Lecture en cours');
   virt14SetArt(document.getElementById('virt14RemoteCover'),virt14PlayingArt(s));
   virt14SetText(document.getElementById('virt14RemoteArtist'),virt14Active(s)?s.artist:'');
-  virt14SetText(document.getElementById('virt14RemoteTitle'),virt14Active(s)?s.title:'Aucune lecture en cours');
+  virt14SetText(document.getElementById('virt14RemoteTitle'),title||'Aucune lecture en cours');
   virt14SetText(document.getElementById('virt14RemoteAlbum'),virt14Active(s)?s.album:'');
   virt14SetText(document.getElementById('virt14RemoteTech'),virt14TrackTechText(s));
  }
@@ -9795,11 +9881,11 @@ function virt14CancelTitle(){
 function virt14ScheduleTitle(){
  virt14CancelTitle();
  const title=document.getElementById('minititle');
- if(!title||!title.isConnected||document.hidden||virt14ReducedMotion.matches||typeof title.animate!=='function')return;
+ if(!title||!title.isConnected||title.parentElement.clientWidth<=0||document.hidden||virt14ReducedMotion.matches||typeof title.animate!=='function')return;
  const gen=virt14TitleGeneration,overflow=Math.ceil(title.scrollWidth-title.parentElement.clientWidth);
  if(overflow<=1)return;
  const cycle=()=>{
-  if(gen!==virt14TitleGeneration||document.hidden||virt14ReducedMotion.matches||!title.isConnected)return;
+  if(gen!==virt14TitleGeneration||document.hidden||virt14ReducedMotion.matches||!title.isConnected||title.parentElement.clientWidth<=0)return;
   const distance=Math.max(0,title.scrollWidth-title.parentElement.clientWidth);
   if(distance<=1)return;
   const duration=Math.max(1200,distance*24);

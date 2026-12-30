@@ -19,7 +19,9 @@ class RenderSelectorTests(unittest.TestCase):
         self.assertIn('mini-idle', markup)
         self.assertIn('virtSyncLowerPlusAnchors(true)', markup)
         self.assertNotIn('id="miniPlusPortrait"', markup)
-        self.assertIn('holder.append(album,lyrics,vu,quality,stop,cast)', markup)
+        self.assertIn('holder.append(album,lyrics,vu,quality,cast)', markup)
+        self.assertIn('group.insertBefore(stop,next)', markup)
+        self.assertIn('group.appendChild(plus)', markup)
         self.assertIn('if(r&&quality)r.appendChild(quality);if(c&&cast)c.appendChild(cast)', markup)
         self.assertIn('onclick="openAudioQuality(event)"', markup)
 
